@@ -1,0 +1,89 @@
+/* Aprendes W2.2: capa de lectura, independent de LaTeXML. */
+html.aprendes-ready { --aprendes-bar: 3.25rem; --aprendes-side: 19rem; --aprendes-ink: #23344a; --aprendes-line: #d5dce5; --aprendes-bg: #f5f7fa; --aprendes-accent: #215789; scroll-padding-top: calc(var(--aprendes-bar) + 0.8rem); }
+.aprendes-toolbar { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: center; background: white; color: var(--aprendes-ink); border-bottom: 1px solid var(--aprendes-line); padding: .45rem .8rem; font: 15px/1.35 system-ui, sans-serif; }
+.aprendes-toolbar button, .aprendes-toolbar a { font: inherit; color: inherit; background: white; border: 1px solid var(--aprendes-line); border-radius: .3rem; padding: .45rem .65rem; text-decoration: none; cursor: pointer; }
+.aprendes-toolbar button:hover, .aprendes-toolbar a:hover { background: #e9f0f7; }
+.aprendes-toolbar a[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.aprendes-toolbar .aprendes-brand { font-weight: 700; letter-spacing: .02em; }
+.aprendes-toolbar .aprendes-spacer { flex: 1; }
+.aprendes-toolbar :focus-visible, .aprendes-toc :focus-visible { outline: 2px solid #215789; outline-offset: 2px; }
+.aprendes-toc { position: fixed; z-index: 25; inset: var(--aprendes-bar) auto 0 0; width: var(--aprendes-side); box-sizing: border-box; overflow: auto; overscroll-behavior: contain; background: var(--aprendes-bg); color: var(--aprendes-ink); border-right: 1px solid var(--aprendes-line); padding: .9rem .7rem 2rem; font: 14px/1.45 system-ui, sans-serif; text-align: left; }
+.aprendes-toc[hidden] { display: none !important; }
+.aprendes-toc .ltx_title_contents { font: 700 1rem/1.4 system-ui, sans-serif; margin: 0 .4rem .8rem; text-align: left; }
+.aprendes-toc ol { margin: 0; padding: 0; list-style: none; }
+.aprendes-toc ol ol { margin: .2rem 0 .4rem .6rem; padding-left: .5rem; border-left: 1px solid var(--aprendes-line); }
+.aprendes-toc li { position: relative; margin: .12rem 0; list-style: none; }
+.aprendes-toc li.aprendes-collapsed > ol { display: none; }
+.aprendes-toc li.aprendes-branch > a { padding-left: 1.9rem; }
+.aprendes-toc a { display: block; color: inherit; padding: .32rem .45rem; border-radius: .25rem; text-decoration: none; overflow-wrap: anywhere; }
+.aprendes-toc a:hover { background: #e4eaf2; }
+.aprendes-toc a[aria-current="location"] { color: #143c68; background: #dce9f6; font-weight: 600; }
+.aprendes-toc .aprendes-expand { position: absolute; top: .1rem; left: .05rem; border: 0; background: transparent; color: inherit; cursor: pointer; width: 1.65rem; height: 1.7rem; font: 16px/1 system-ui, sans-serif; }
+.aprendes-toc .aprendes-expand::before { content: '▸'; }
+.aprendes-toc .aprendes-expand[aria-expanded="true"]::before { content: '▾'; }
+html.aprendes-ready body { margin: 0; }
+html.aprendes-ready .ltx_page_main { box-sizing: border-box; max-width: 76rem; padding: 1.2rem clamp(1rem, 3vw, 2.5rem) 3rem; }
+html.aprendes-ready.aprendes-open .ltx_page_main { margin-left: var(--aprendes-side); margin-right: auto; max-width: min(76rem, calc(100% - var(--aprendes-side))); }
+html.aprendes-ready .ltx_page_content { min-width: 0; }
+@media (min-width: 1080px) {
+ html.aprendes-ready.aprendes-open .ltx_page_main { margin-left: max(var(--aprendes-side), calc((100% + var(--aprendes-side) - 76rem) / 2)); }
+}
+@media (max-width: 900px) {
+ html.aprendes-ready.aprendes-open .ltx_page_main { margin: 0 auto; max-width: 76rem; }
+ .aprendes-toc { width: min(88vw, var(--aprendes-side)); box-shadow: .3rem 0 1.2rem #0002; }
+ html.aprendes-ready .ltx_page_main { padding: .8rem .85rem 2rem; }
+ html.aprendes-ready .ltx_page_content { overflow-x: auto; }
+ .aprendes-toolbar { gap: .3rem; padding: .35rem .45rem; }
+ .aprendes-toolbar .aprendes-brand { display: none; }
+ .aprendes-toolbar button, .aprendes-toolbar a { padding: .38rem .5rem; font-size: .85rem; }
+}
+@media print {
+ .aprendes-toolbar { display: none !important; }
+ .aprendes-toc, .aprendes-toc[hidden] { display: block !important; position: static; width: auto; overflow: visible; background: none; color: black; border: 0; box-shadow: none; }
+ .aprendes-toc li.aprendes-collapsed > ol { display: block; }
+ .aprendes-expand { display: none; }
+ html.aprendes-ready.aprendes-open .ltx_page_main, html.aprendes-ready .ltx_page_main { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Controls accessibles, amb àrees tàctils i cerca que es plega. */
+.aprendes-toolbar .aprendes-font-controls { display: inline-flex; gap: .2rem; }
+.aprendes-toolbar .aprendes-font-controls button { min-width: 44px; }
+.aprendes-toolbar button:disabled { opacity:.45; cursor:default; }
+.aprendes-toolbar .aprendes-search { flex: 1 0 100%; min-width: 0; display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; }
+.aprendes-toolbar .aprendes-search[hidden] { display:none !important; }
+.aprendes-search input { font:inherit; color:inherit; background:white; border:1px solid var(--aprendes-line); border-radius:.3rem; min-width:0; flex:1 1 12rem; padding:.55rem; box-sizing:border-box; }
+.aprendes-search-status { font-size:.9em; min-width: 0; }
+.aprendes-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.aprendes-search-hit { outline: 2px solid #b67a18; outline-offset: 3px; background-color: #fff4d6; }
+@media (max-width:900px) {
+ .aprendes-toolbar button,.aprendes-toolbar a,.aprendes-search input { box-sizing:border-box; min-height:44px; }
+ .aprendes-toolbar button,.aprendes-toolbar a { display:inline-flex; align-items:center; justify-content:center; }
+ .aprendes-toolbar .aprendes-font-controls { flex-shrink:0; }
+ .aprendes-toc .aprendes-expand { width:2.75rem; height:2.75rem; }
+ .aprendes-toc li.aprendes-branch > a { padding-left:2.85rem; }
+ .aprendes-toc a { box-sizing:border-box; min-height:44px; display:flex; align-items:center; }
+ .aprendes-search input { font-size:16px; }
+}
+@media print { .aprendes-search-hit { outline:none; background:none; } }
+
+/* W2.3: una filera de controls sempre que l'amplada ho permeti. */
+.aprendes-toolbar { gap: .3rem; padding: .35rem .5rem; }
+.aprendes-toolbar > button, .aprendes-toolbar > a,
+.aprendes-toolbar .aprendes-font-controls > button { white-space: nowrap; flex-shrink: 0; box-sizing: border-box; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: .35rem .55rem; }
+.aprendes-toolbar .aprendes-font-controls { flex: 0 0 auto; gap: .2rem; }
+.aprendes-toolbar .aprendes-spacer { display: none; }
+.aprendes-toolbar .aprendes-brand { margin-right: .35rem; }
+@media (max-width: 1050px) { .aprendes-toolbar .aprendes-brand { display: none; } }
+@media (max-width: 480px) {
+ .aprendes-toolbar { gap: .25rem; padding: .25rem; }
+ .aprendes-toolbar > button, .aprendes-toolbar > a { padding: .3rem .45rem; }
+}
+
+/* W2.4: avís sobre la traducció automàtica, dins la barra i tancable. */
+.aprendes-toolbar .aprendes-notice { flex: 1 0 100%; min-width: 0; box-sizing: border-box; display: flex; align-items: flex-start; gap: .6rem; background: #fff4d6; border: 1px solid #e3c98a; border-radius: .3rem; padding: .4rem .4rem .4rem .7rem; font-size: .9em; }
+.aprendes-notice .aprendes-notice-text { flex: 1; min-width: 0; }
+.aprendes-notice p { margin: .1rem 0; }
+.aprendes-toolbar .aprendes-notice a { display: inline; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--aprendes-accent); text-decoration: underline; font-size: inherit; white-space: nowrap; }
+.aprendes-toolbar .aprendes-notice a:hover { background: none; }
+.aprendes-toolbar .aprendes-notice-close { flex-shrink: 0; min-width: 2.2rem; padding: .2rem .5rem; background: transparent; border-color: #e3c98a; line-height: 1.2; }
+@media (max-width: 900px) { .aprendes-toolbar .aprendes-notice { font-size: .82em; } .aprendes-toolbar .aprendes-notice-close { min-width: 44px; } }

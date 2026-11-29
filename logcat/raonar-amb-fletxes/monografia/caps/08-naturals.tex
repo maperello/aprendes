@@ -1,0 +1,1108 @@
+\chapter{Els nombres naturals}
+\label{cap:naturals}
+
+Des del primer capítol hem fet servir els nombres com a exemple: la taula del
+$7$, els residus, els mesos numerats. Però no n'hem dit res. Amb els axiomes
+que tenim sabem construir conjunts de dos, de tres o de dotze elements, sumant
+còpies de $\Un$; el que no tenim és un conjunt que els contingui tots, el
+conjunt on viuen $0,1,2,3,\dots$
+
+La teoria clàssica el presenta fet, $\N=\{0,1,2,3,\dots\}$, i en dona unes
+propietats, els postulats de Peano, entre les quals hi ha el principi
+d'inducció. Nosaltres farem com sempre: no preguntarem què \emph{són} els
+nombres naturals, sinó què \emph{permeten fer}. La resposta és curta. Serveixen
+per comptar, i comptar és repetir un pas, una vegada i una altra. D'aquesta
+sola idea, dita amb fletxes, en sortiran els postulats de Peano, la inducció,
+la suma i el producte.
+
+\section{Comptar és repetir}
+
+\subsection*{El calendari}
+
+Avui és dilluns. Quin dia de la setmana serà d'aquí a $n$ dies? Per respondre
+no cal cap fórmula: n'hi ha prou de saber \emph{on comencem} i \emph{com es
+passa d'un dia al següent}.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l*{9}{c}@{}}
+d'aquí a\dots & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$\\\hline
+serà & dl & dt & dc & dj & dv & ds & dg & dl & dt
+\end{tabular}
+\end{center}
+Diguem-ho amb fletxes. Sigui $D$ el conjunt dels set dies de la setmana. Tenim
+un element global, $\mathrm{dl}\colon\Un\to D$, el punt de partida, i una
+aplicació $d\colon D\to D$, \enquote{l'endemà}, que envia dilluns a dimarts,
+dimarts a dimecres, i diumenge a dilluns. La taula és una aplicació que surt
+dels nombres i arriba a $D$; comença a dilluns, i cada vegada que el nombre
+avança un pas, el dia avança un dia.
+
+\subsection*{Un punt de partida i un pas}
+
+La mateixa forma apareix pertot arreu:
+\begin{itemize}
+\item \emph{El full doblegat.} Un full té un gruix d'un full. Cada vegada que
+el dobleguem, el gruix es duplica: $1,2,4,8,16,\dots$ Punt de partida, $1$;
+pas, \enquote{el doble}.
+\item \emph{La guardiola.} Hi ha $20$ euros, i cada setmana n'hi posem $5$:
+$20,25,30,\dots$ Punt de partida, $20$; pas, \enquote{sumar $5$}.
+\item \emph{L'interruptor.} El llum és encès, i cada vegada que premem
+l'interruptor canvia d'estat: encès, apagat, encès, apagat\dots\ Punt de
+partida, \enquote{encès}; pas, \enquote{canviar}.
+\end{itemize}
+
+\begin{definicio}\label{def:sistema-recursiu}
+Un \textbf{sistema recursiu} és un conjunt $A$ amb un element global
+$a\colon\Un\to A$, el \textbf{punt de partida}, i una aplicació
+$t\colon A\to A$, el \textbf{pas}:
+\[
+\Un\xrightarrow{\;a\;}A\xrightarrow{\;t\;}A .
+\]
+L'escrivim $(A,a,t)$.
+\end{definicio}
+
+Un sistema recursiu produeix una llista: $a$, $t(a)$, $t(t(a))$\dots\ Per dir
+quin és \enquote{el terme que fa $n$} necessitem un conjunt que faci de
+\emph{comptador}. El comptador és, ell mateix, un sistema recursiu: té un punt
+de partida, el zero, i un pas, \enquote{el següent}. I ha de poder comptar els
+passos de \emph{qualsevol} altre sistema, d'una sola manera.
+
+\section{L'axioma dels nombres naturals}
+
+\begin{axioma}[Nombres naturals]\label{ax:naturals}
+En el món de les aplicacions hi ha un sistema recursiu
+\[
+\Un\xrightarrow{\;0\;}\N\xrightarrow{\;s\;}\N
+\]
+amb la propietat següent: per a tot sistema recursiu $(A,a,t)$ hi ha una
+\emph{única} aplicació $u\colon\N\to A$ tal que
+\[
+u\circ0=a\qquad\text{i}\qquad u\circ s=t\circ u .
+\]
+\end{axioma}
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Un \arrow[r,"0"] \arrow[rd,"a"'] & \N \arrow[r,"s"] \arrow[d,dashed,"u"] & \N \arrow[d,dashed,"u"]\\
+& A \arrow[r,"t"'] & A
+\end{tikzcd}
+\]
+De $\N$ en diem el conjunt dels \textbf{nombres naturals}, de $0$ el
+\textbf{zero} i de $s$ el \textbf{successor}.\footnote{A \emph{Conjunts} és
+l'axioma 18, i de $\N$, amb $0$ i $s$, se'n diu un \emph{objecte dels nombres
+naturals}.} De l'aplicació $u$ en
+diem l'aplicació \textbf{definida per recursió} pel sistema $(A,a,t)$, i
+l'escrivim $u=\rec(a,t)$; també se'n diu la \emph{recursora} del sistema. A
+batxillerat, de definir una successió d'aquesta manera se'n sol dir
+\emph{definir-la per recurrència}: és el mateix.
+
+Les dues igualtats es llegeixen millor amb elements. La primera diu que
+$u(0)=a$: \emph{$u$ comença al punt de partida}. La segona diu que, per a tot
+element $n\in_X\N$, en qualsevol estadi,
+\[
+u(s(n))=t(u(n)) :
+\]
+\emph{quan el comptador avança un pas, el sistema fa un pas}. Posem nom als
+primers nombres: $1\coloneqq s\circ0$, $2\coloneqq s\circ1$,
+$3\coloneqq s\circ2$, i així successivament. D'aquests elements globals de
+$\N$, escrits un per un, en direm \textbf{numerals}. Aleshores
+\[
+u(0)=a,\qquad u(1)=t(a),\qquad u(2)=t(t(a)),\qquad u(3)=t(t(t(a))),\ \dots
+\]
+El valor $u(n)$ és el que s'obté fent $n$ vegades el pas $t$ a partir de $a$.
+
+\begin{ideaclau}
+$\N$ no es defineix per com està fet, sinó pel que fa: és el \emph{comptador
+universal}. Donar un punt de partida i un pas determina una única aplicació
+que surt de $\N$: la que es defineix per recursió.
+\end{ideaclau}
+
+El recíproc no és cert: no tota aplicació $u\colon\N\to A$ ve d'un pas
+$t\colon A\to A$. Si $u$ pren el mateix valor en dos llocs i després continua
+de dues maneres diferents, cap pas no la pot produir. Per exemple, la
+successió de valors de veritat $\Ff,\Ff,\Vv,\dots$ no és de la forma
+$\rec(a,t)$: el pas hauria d'enviar $\Ff$ a $\Ff$ i també a $\Vv$. Més
+endavant veurem com es defineixen les successions en què el pas depèn del
+lloc (teorema \ref{prop:comptador}).
+
+\begin{exemple}[El calendari]\label{ex:calendari}
+El sistema $(D,\mathrm{dl},d)$ defineix l'aplicació
+$u=\rec(\mathrm{dl},d)\colon\N\to D$ de la taula. Calculem-ne un valor, només
+amb les dues igualtats:
+\[
+u(3)=u(s(2))=d(u(2))=d(d(u(1)))=d(d(d(u(0))))=d(d(d(\mathrm{dl})))=\mathrm{dj} .
+\]
+Si avui és dilluns, d'aquí a tres dies serà dijous. Si avui fos dijous, el sistema seria
+$(D,\mathrm{dj},d)$: el mateix pas, un altre punt de partida, una altra
+aplicació.
+\end{exemple}
+
+\begin{exemple}[La paritat]\label{ex:paritat}
+L'interruptor és el sistema $(\Dos,\Vv,\lnot)$: comença a $\Vv$, i el pas és
+la negació. L'aplicació que defineix,
+\[
+\mathrm{par}\coloneqq\rec(\Vv,\lnot)\colon\N\longrightarrow\Dos ,
+\qquad\mathrm{par}(0)=\Vv,\quad\mathrm{par}(s(n))=\lnot\,\mathrm{par}(n),
+\]
+és un predicat sobre $\N$: val $\Vv,\Ff,\Vv,\Ff,\dots$ En diem \enquote{ser
+\textbf{parell}}, i de la seva negació,
+$\mathrm{sen}\coloneqq\lnot\circ\mathrm{par}$, \enquote{ser \textbf{senar}}.
+Dues conseqüències immediates:
+\begin{itemize}
+\item \emph{Tot nombre és parell o senar, i cap no és les dues coses.} Per les
+lleis $a\lor\lnot a=\Vv$ i $a\land\lnot a=\Ff$ del capítol
+\ref{cap:veritat}, i el teorema de substitució,
+$\mathrm{par}\lor\mathrm{sen}=\Vv\circ\bang_\N$ i
+$\mathrm{par}\land\mathrm{sen}=\Ff\circ\bang_\N$.
+\item \emph{La paritat alterna.} Com que $\lnot\circ\lnot=\id_\Dos$ (exemple
+\ref{ex:negacio}),
+$\mathrm{par}\circ s\circ s=\lnot\circ\lnot\circ\mathrm{par}=\mathrm{par}$: un
+nombre i el que ve dos llocs després tenen la mateixa paritat.
+\end{itemize}
+Atenció: hem definit \enquote{parell} repetint la negació, no pas com
+\enquote{el doble d'un altre nombre}. Que les dues idees coincideixen s'ha de
+demostrar (exercicis \ref{exr:doble-parell} i \ref{exr:parells-senars}).
+\end{exemple}
+
+Com tot el que es defineix per una propietat universal, el conjunt dels
+nombres naturals és únic llevat d'isomorfisme. La demostració és la de sempre,
+i és el model de gairebé totes les d'aquest capítol.
+
+\begin{teorema}[Unicitat dels nombres naturals]\label{teo:unicitat-N}
+Si $(N',0',s')$ també compleix l'axioma, hi ha un únic isomorfisme
+$\varphi\colon\N\to N'$ amb $\varphi\circ0=0'$ i
+$\varphi\circ s=s'\circ\varphi$.
+\end{teorema}
+
+\begin{prova}
+La propietat de $\N$, aplicada al sistema $(N',0',s')$, dona una única
+$\varphi$ amb $\varphi\circ0=0'$ i $\varphi\circ s=s'\circ\varphi$. La de
+$N'$, aplicada a $(\N,0,s)$, dona $\psi\colon N'\to\N$ amb $\psi\circ0'=0$ i
+$\psi\circ s'=s\circ\psi$. La composició $\psi\circ\varphi\colon\N\to\N$
+compleix
+\[
+(\psi\circ\varphi)\circ0=\psi\circ0'=0,\qquad
+(\psi\circ\varphi)\circ s=\psi\circ s'\circ\varphi=s\circ(\psi\circ\varphi) .
+\]
+És a dir, $\psi\circ\varphi$ és l'aplicació definida per recursió pel
+sistema $(\N,0,s)$. Però la identitat també compleix $\id_\N\circ0=0$ i
+$\id_\N\circ s=s\circ\id_\N$, i d'aplicació que ho compleixi només n'hi ha
+una. Per tant $\psi\circ\varphi=\id_\N$. Igualment,
+$\varphi\circ\psi=\id_{N'}$.
+\end{prova}
+
+\begin{ideaclau}
+\textbf{El principi d'unicitat.} Dues aplicacions que surten de $\N$, comencen
+al mateix lloc i avancen amb el mateix pas són iguals. Per demostrar que
+$f=g$ n'hi ha prou de trobar un sistema recursiu $(A,a,t)$ amb
+$f\circ0=a=g\circ0$, $f\circ s=t\circ f$ i $g\circ s=t\circ g$.
+\end{ideaclau}
+
+\section{Zero, successor i res més}
+
+Quins nombres hi ha? El zero, i els que venen després d'un altre. La intuïció
+diu que no n'hi ha més, i que el zero no ve després de ningú. Ho podem dir amb
+una suma: un nombre natural és \emph{o bé} el zero, \emph{o bé} el successor
+d'un nombre natural.
+
+\begin{teorema}\label{teo:N-suma}
+L'aplicació $e\coloneqq\copar{0}{s}\colon\Un+\N\to\N$ és un isomorfisme. És a
+dir: $\N$, amb $0$ i $s$, és una suma de $\Un$ i $\N$.
+\end{teorema}
+
+\begin{prova}
+Siguin $i_1\colon\Un\to\Un+\N$ i $i_2\colon\N\to\Un+\N$ les injeccions. Per
+definició de $e$, tenim $e\circ i_1=0$ i $e\circ i_2=s$. Construirem la
+inversa de $e$ per recursió.
+
+Considerem el sistema recursiu $(\Un+\N,\ i_1,\ i_2\circ e)$, i sigui
+$p\colon\N\to\Un+\N$ l'aplicació que defineix:
+\[
+p\circ0=i_1,\qquad p\circ s=i_2\circ e\circ p .
+\]
+
+\emph{Primer pas: $e\circ p=\id_\N$.} L'aplicació $e\circ p\colon\N\to\N$
+compleix
+\[
+(e\circ p)\circ0=e\circ i_1=0,\qquad
+(e\circ p)\circ s=e\circ i_2\circ e\circ p=s\circ(e\circ p) .
+\]
+Comença a $0$ i avança amb $s$, com la identitat. Pel principi d'unicitat,
+$e\circ p=\id_\N$.
+
+\emph{Segon pas: $p\circ e=\id_{\Un+\N}$.} Pel primer pas,
+$p\circ s=i_2\circ(e\circ p)=i_2$. Per tant
+\[
+(p\circ e)\circ i_1=p\circ0=i_1,\qquad(p\circ e)\circ i_2=p\circ s=i_2 ,
+\]
+i com que les injeccions determinen (proposició \ref{prop:inj-determinen}),
+$p\circ e=\id_{\Un+\N}$.
+\end{prova}
+
+Ara les propietats del capítol \ref{cap:caracteristiques} sobre les sumes es
+converteixen en propietats dels nombres.
+
+\begin{teorema}[Propietats de Peano]\label{teo:peano}
+\begin{enumerate}
+\item \emph{El zero no és el successor de ningú.} Si un element $n\in_X\N$
+compleix $s\circ n=0\circ\bang_X$, l'estadi $X$ és inicial. En particular,
+$s(n)\neq0$ per a tot element global $n$.
+\item \emph{El successor no confon.} L'aplicació $s$ és un monomorfisme: si
+$s(m)=s(n)$, aleshores $m=n$.
+\item \emph{No hi ha res més.} Tota aplicació que surt de $\N$ queda
+determinada pel seu valor en el zero i pels seus valors en els successors: si
+$h\circ0=k\circ0$ i $h\circ s=k\circ s$, aleshores $h=k$.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+Sigui $p$ la inversa de $e$, amb $p\circ0=i_1$ i $p\circ s=i_2$.
+
+(1) Si $s\circ n=0\circ\bang_X$, component amb $p$ obtenim
+$i_2\circ n=i_1\circ\bang_X$. Pel lema dels sumands separats (lema
+\ref{lem:separats}), $X$ és inicial. I $\Un$ no és inicial (axioma
+\ref{ax:nodeg}).
+
+(2) Considerem l'aplicació
+\[
+\pred\coloneqq\copar{0}{\id_\N}\circ p\colon\N\longrightarrow\N .
+\]
+Aleshores $\pred\circ s=\copar{0}{\id_\N}\circ i_2=\id_\N$. El successor té
+retracció, i per la proposició \ref{prop:seccio-mono} és un monomorfisme.
+
+(3) Si $h\circ0=k\circ0$ i $h\circ s=k\circ s$, les aplicacions $h\circ e$ i
+$k\circ e$ coincideixen sobre les dues injeccions, i per tant $h\circ e=k\circ e$.
+Com que $e$ és un isomorfisme, $h=k$.
+\end{prova}
+
+De l'aplicació $\pred$ en diem el \textbf{predecessor}. Compleix
+$\pred(s(n))=n$ i $\pred(0)=0$: desfà un pas, i al zero, que no en té cap per
+desfer, s'hi queda. És la primera aplicació que definim \emph{per casos} sobre
+$\N$, i el teorema \ref{teo:N-suma} diu que sempre es pot fer: per donar una
+aplicació $\N\to A$ n'hi ha prou de dir què val en $0$ i què val en $s(n)$,
+en funció de $n$.
+
+\begin{exemple}
+Al calendari de l'exemple \ref{ex:calendari}, d'aquí a $0$ dies és dilluns i
+d'aquí a $7$ dies també: l'aplicació $u\colon\N\to D$ confon nombres
+diferents. No hi ha cap contradicció: és el sistema $(D,\mathrm{dl},d)$, que
+torna al punt de partida. El comptador no hi torna mai, i això és el que
+diuen les propietats (1) i (2).
+\end{exemple}
+
+\section{La inducció}
+
+\subsection*{Les fitxes de dòmino}
+
+Posem fitxes de dòmino dretes, en fila. Si fem caure la primera, i cada fitxa
+que cau fa caure la següent, cauen totes. O una escala: si puc posar el peu al
+primer graó, i de cada graó puc pujar al següent, puc arribar a qualsevol
+graó.
+
+Totes dues imatges diuen el mateix dels nombres naturals: \emph{una part de
+$\N$ que conté el zero i que, amb cada nombre, conté el següent, és tota
+$\N$}. En la teoria clàssica és un postulat. Aquí és un teorema, i la seva
+demostració és, una vegada més, el principi d'unicitat.
+
+\begin{teorema}[Principi d'inducció]\label{teo:induccio}
+Sigui $m\colon K\hookrightarrow\N$ una part de $\N$ tal que
+\begin{enumerate}
+\item el zero pertany a $m$, i
+\item per a tot element $n\in_X\N$, en qualsevol estadi: si $n\in_X m$,
+aleshores $s(n)\in_X m$.
+\end{enumerate}
+Aleshores $m$ és la part total de $\N$: és un isomorfisme, i tot element de
+$\N$ hi pertany.
+\end{teorema}
+
+\begin{prova}
+La idea és que les dues hipòtesis fan de $K$ un sistema recursiu.
+
+Per (1), hi ha un element global $k_0$ de $K$ amb $m\circ k_0=0$. Per (2),
+aplicada a l'element $m\in_K\N$, que pertany a la part $m$ perquè
+$m=m\circ\id_K$, l'element $s\circ m$ també hi pertany: hi ha una aplicació
+$\tau\colon K\to K$ amb
+\[
+s\circ m=m\circ\tau .
+\]
+Sigui $v=\rec(k_0,\tau)\colon\N\to K$. L'aplicació $m\circ v\colon\N\to\N$
+compleix
+\[
+(m\circ v)\circ0=m\circ k_0=0,\qquad
+(m\circ v)\circ s=m\circ\tau\circ v=s\circ(m\circ v) .
+\]
+Pel principi d'unicitat, $m\circ v=\id_\N$. Aleshores
+$m\circ(v\circ m)=m=m\circ\id_K$, i com que $m$ és un monomorfisme,
+$v\circ m=\id_K$. Per tant $m$ és un isomorfisme, amb inversa $v$. I tot
+element $n\in_X\N$ pertany a $m$, perquè $n=m\circ(v\circ n)$.
+\end{prova}
+
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Un \arrow[r,"0"] \arrow[rd,"k_0"'] & \N \arrow[r,"s"] \arrow[d,dashed,"v"] & \N \arrow[d,dashed,"v"]\\
+& K \arrow[r,"\tau"'] \arrow[d,hook,"m"] & K \arrow[d,hook,"m"]\\
+& \N \arrow[r,"s"'] & \N
+\end{tikzcd}
+\]
+
+La demostració no ha mirat cap nombre en concret, ni ha passat pels elements
+globals: val en tots els estadis. Amb les fitxes: $K$ són les fitxes que
+cauen, $k_0$ és la primera, i $\tau$ és \enquote{fer caure la següent}.
+
+\subsection*{Amb predicats}
+
+Una part de $\N$ és el mateix que un predicat sobre $\N$ (capítol
+\ref{cap:caracteristiques}), i a la pràctica la inducció es fa servir amb
+predicats.
+
+\begin{corollari}[Inducció amb predicats]\label{cor:induccio}
+Sigui $P\colon\N\to\Dos$ un predicat. Si
+\begin{enumerate}
+\item $P(0)=\Vv$ (\textbf{cas base}), i
+\item per a tot element $n\in_X\N$: si $n$ compleix $P$, aleshores $s(n)$
+compleix $P$ (\textbf{pas inductiu}),
+\end{enumerate}
+aleshores $P=\Vv\circ\bang_\N$: tot element de $\N$ compleix $P$.
+\end{corollari}
+
+\begin{prova}
+Sigui $m$ la part de $\N$ que $P$ representa. Un element pertany a $m$ si i
+només si compleix $P$; per tant, (1) i (2) són les hipòtesis del teorema. La
+part $m$ és total, i la característica de la part total és
+$\Vv\circ\bang_\N$ (proposició \ref{prop:carac-basiques}).
+\end{prova}
+
+La condició (2) es pot dir d'una altra manera. Demana que la part $m$ estigui
+inclosa en la imatge inversa $s^{-1}(m)$, que és la part del predicat
+$P\circ s$; i, pel teorema \ref{teo:implicacio-tautologia}, \enquote{implicar
+és incloure}. El pas inductiu diu, doncs, que
+\[
+P\models P\circ s :
+\]
+el predicat \enquote{si $P(n)$, aleshores $P(n+1)$} és cert per a tothom.
+
+Moltes vegades el que volem demostrar és una igualtat.
+
+\begin{corollari}[Inducció per a igualtats]\label{cor:induccio-igualtats}
+Siguin $f,g\colon\N\to A$. Si $f(0)=g(0)$ i, per a tot element $n\in_X\N$,
+\[
+f(n)=g(n)\quad\Longrightarrow\quad f(s(n))=g(s(n)) ,
+\]
+aleshores $f=g$.
+\end{corollari}
+
+\begin{prova}
+Sigui $\delta_A\colon A\times A\to\Dos$ la característica de la diagonal, i
+$P\coloneqq\delta_A\circ\parell{f}{g}$. Per la proposició \ref{prop:diagonal},
+un element $n\in_X\N$ compleix $P$ si i només si $f(n)=g(n)$. Les hipòtesis
+són les del corol·lari \ref{cor:induccio}, i per tant tot element compleix
+$P$; en particular l'element $\id_\N\in_\N\N$. Això diu que $f=g$.
+\end{prova}
+
+\begin{observacio}[Inducció i unicitat]
+El principi d'unicitat i la inducció per a igualtats serveixen per al mateix.
+El primer demana trobar un pas $t$ comú, amb $f\circ s=t\circ f$ i
+$g\circ s=t\circ g$; la segona demana només que, on $f$ i $g$ coincideixen,
+continuïn coincidint un pas més enllà. Quan el pas comú es veu, la unicitat
+és més curta; quan no es veu, la inducció és més còmoda. En farem servir totes
+dues.
+\end{observacio}
+
+\section{Recursió amb paràmetres: sumar}
+
+\subsection*{Sumar és fer passos}
+
+Què vol dir $5+3$? Començar a $5$ i fer tres passos: $6$, $7$, $8$. Sumar $n$
+és \emph{fer $n$ vegades el pas del successor}. Amb el $5$ fixat, és una
+recursió com les d'abans: el sistema $(\N,5,s)$ defineix l'aplicació
+\enquote{sumar a $5$}.
+
+Però la suma és una aplicació de \emph{dues} variables, $\N\times\N\to\N$: el
+punt de partida, $m$, també varia. És un \textbf{paràmetre}. L'axioma no en
+parla, de paràmetres. El capítol \ref{cap:conj-aplicacions} ens dona la manera
+d'afegir-los-hi: una taula de dues entrades es pot llegir per files. En lloc
+de definir, per a cada $m$, l'aplicació \enquote{sumar a $m$}, definirem per
+recursió una sola aplicació, amb valors en un conjunt d'aplicacions.
+
+\begin{teorema}[Recursió amb paràmetres]\label{teo:rec-parametres}
+Siguin $a\colon X\to A$ i $t\colon X\times A\to A$ dues aplicacions. Hi ha una
+única aplicació $u\colon X\times\N\to A$ tal que, per a tots els elements
+$x\in_Y X$ i $n\in_Y\N$, en qualsevol estadi $Y$,
+\[
+u(x,0)=a(x)\qquad\text{i}\qquad u(x,s(n))=t\bigl(x,u(x,n)\bigr) .
+\]
+\end{teorema}
+
+El conjunt $X$ és el dels paràmetres. Per a cada valor del paràmetre $x$ hi
+ha un punt de partida, $a(x)$, i un pas, $t(x,-)$, que també pot dependre de
+$x$.
+
+\begin{prova}
+\emph{Existència.} Treballem en el conjunt d'aplicacions $A^X$, i recordem que
+per a $\varphi\in_Y A^X$ i $x\in_Y X$ escrivim
+$\varphi(x)=\mathrm{ev}\circ\parell{\varphi}{x}$. Sigui
+$T\colon A^X\to A^X$ la transposada de l'aplicació
+$t\circ\parell{p_2}{\mathrm{ev}}\colon A^X\times X\to A$. Per la definició de
+transposada,
+\[
+T(\varphi)(x)=t\bigl(x,\varphi(x)\bigr) :
+\]
+$T$ aplica el pas a tots els valors del paràmetre alhora. El punt de partida
+és el nom de $a$. Tenim un sistema recursiu
+$(A^X,\ulcorner a\urcorner,T)$, sense paràmetres, i l'axioma dona
+$v=\rec(\ulcorner a\urcorner,T)\colon\N\to A^X$. Definim
+\[
+u(x,n)\coloneqq v(n)(x) ,
+\qquad\text{és a dir,}\qquad
+u\coloneqq\mathrm{ev}\circ\parell{v\circ p_2}{p_1} .
+\]
+Aleshores, pel teorema \ref{teo:noms} i per les igualtats de $v$,
+\begin{align*}
+u(x,0)&=v(0)(x)=a(x) ,\\
+u(x,s(n))&=v(s(n))(x)=T(v(n))(x)=t\bigl(x,v(n)(x)\bigr)=t\bigl(x,u(x,n)\bigr) .
+\end{align*}
+
+\emph{Unicitat.} Sigui $u'$ una altra aplicació amb les dues propietats, i
+$v'\colon\N\to A^X$ la transposada de
+$u'\circ\parell{p_2}{p_1}\colon\N\times X\to A$, de manera que
+$v'(n)(x)=u'(x,n)$. Dos elements de $A^X$ en un mateix estadi que donen el
+mateix valor en tots els elements de $X$, després de qualsevol canvi
+d'estadi, són iguals, per la unicitat de la transposada. I
+\begin{align*}
+v'(0)(x)&=u'(x,0)=a(x) ,\\
+v'(s(n))(x)&=u'(x,s(n))=t\bigl(x,v'(n)(x)\bigr)=T(v'(n))(x) .
+\end{align*}
+Per tant $v'\circ0=\ulcorner a\urcorner$ i $v'\circ s=T\circ v'$. Pel principi
+d'unicitat, $v'=v$, i d'aquí $u'=u$.
+\end{prova}
+
+Com abans, la part d'unicitat del teorema és una eina de demostració:
+\emph{dues aplicacions $X\times\N\to A$ que compleixen la mateixa recursió
+amb paràmetres són iguals}. I també la inducció admet paràmetres.
+
+\begin{corollari}[Inducció amb paràmetres]\label{cor:induccio-parametres}
+Sigui $P\colon X\times\N\to\Dos$ un predicat. Si, per a tots els elements
+$x\in_Y X$ i $n\in_Y\N$,
+\begin{enumerate}
+\item $\parell{x}{0}$ compleix $P$, i
+\item si $\parell{x}{n}$ compleix $P$, aleshores $\parell{x}{s(n)}$ compleix
+$P$,
+\end{enumerate}
+aleshores $P=\Vv\circ\bang_{X\times\N}$. En particular, dues aplicacions
+$f,g\colon X\times\N\to A$ amb $f(x,0)=g(x,0)$ i tals que $f(x,n)=g(x,n)$
+impliqui $f(x,s(n))=g(x,s(n))$ són iguals.
+\end{corollari}
+
+\begin{prova}
+És la demostració del teorema \ref{teo:induccio}, amb la recursió amb
+paràmetres en lloc de l'axioma. Sigui $m\colon K\hookrightarrow X\times\N$ la
+part que $P$ representa. Per (1), amb $x=\id_X$, hi ha $k_0\colon X\to K$ amb
+$m\circ k_0=\parell{\id_X}{0\circ\bang_X}$. Per (2), aplicada a l'element
+$m$, hi ha $\tau\colon K\to K$ amb $(\id_X\times s)\circ m=m\circ\tau$. El
+teorema \ref{teo:rec-parametres} dona $v\colon X\times\N\to K$ amb
+$v(x,0)=k_0(x)$ i $v(x,s(n))=\tau(v(x,n))$. Aleshores l'aplicació $m\circ v$
+i la identitat de $X\times\N$ compleixen la mateixa recursió: valen
+$\parell{x}{0}$ en $\parell{x}{0}$, i el seu pas és $\id_X\times s$. Per la
+unicitat, $m\circ v=\id$, i com en el teorema, $m$ és un isomorfisme. La
+segona afirmació s'obté amb el predicat $\delta_A\circ\parell{f}{g}$, com en
+el corol·lari \ref{cor:induccio-igualtats}.
+\end{prova}
+
+A la pràctica, el corol·lari diu que podem demostrar per inducció sobre $n$
+un enunciat on hi ha altres lletres, i tractar-les com a fixes durant tota la
+demostració.
+
+\subsection*{La suma i el producte}
+
+\begin{definicio}[Suma]\label{def:suma}
+La \textbf{suma} és l'aplicació ${+}\colon\N\times\N\to\N$ que el teorema
+\ref{teo:rec-parametres} defineix amb el punt de partida $a=\id_\N$ i el pas
+$t=s\circ p_2$. Escrivim $m+n$ en lloc de ${+}\circ\parell{m}{n}$. Així,
+\[
+m+0=m\qquad\text{i}\qquad m+s(n)=s(m+n) .
+\]
+\end{definicio}
+
+La primera igualtat diu que sumar zero és no fer cap pas. La segona, que fer
+un pas més és fer un pas més. Per exemple,
+\[
+2+2=2+s(1)=s(2+1)=s(2+s(0))=s(s(2+0))=s(s(2))=4 .
+\]
+I $m+1=m+s(0)=s(m+0)=s(m)$: \emph{el successor és sumar $1$}. A partir d'ara
+escriurem $n+1$ en lloc de $s(n)$ sempre que sigui més clar.
+
+\begin{teorema}[Lleis de la suma]\label{teo:lleis-suma}
+Per a tots els elements $l,m,n$ de $\N$ en un mateix estadi:
+\begin{enumerate}
+\item $0+n=n$;
+\item $s(m)+n=s(m+n)$;
+\item $(l+m)+n=l+(m+n)$ \quad(associativa).
+\end{enumerate}
+\end{teorema}
+
+La definició diu què passa quan el zero o el successor són a la
+\emph{dreta}. Les lleis (1) i (2) diuen el mateix a l'esquerra, i no són la
+definició: s'han de demostrar.
+
+\begin{prova}
+Totes tres per inducció sobre $n$, amb les altres lletres com a paràmetres.
+
+(1) \emph{Cas base:} $0+0=0$, per la definició. \emph{Pas inductiu:} suposem
+que $0+n=n$. Aleshores $0+s(n)=s(0+n)=s(n)$.
+
+(2) \emph{Cas base:} $s(m)+0=s(m)=s(m+0)$. \emph{Pas inductiu:} suposem que
+$s(m)+n=s(m+n)$. Aleshores
+\[
+s(m)+s(n)=s\bigl(s(m)+n\bigr)=s\bigl(s(m+n)\bigr)=s\bigl(m+s(n)\bigr) .
+\]
+
+(3) \emph{Cas base:} $(l+m)+0=l+m=l+(m+0)$. \emph{Pas inductiu:} suposem que
+$(l+m)+n=l+(m+n)$. Aleshores
+\[
+(l+m)+s(n)=s\bigl((l+m)+n\bigr)=s\bigl(l+(m+n)\bigr)=l+s(m+n)=l+\bigl(m+s(n)\bigr) .
+\qedhere
+\]
+\end{prova}
+
+La llei commutativa, $m+n=n+m$, surt de (1) i (2), i la deixem com a exercici
+(exercici \ref{exr:commutativa}).
+
+\begin{definicio}[Producte]\label{def:producte}
+El \textbf{producte} és l'aplicació ${\cdot}\colon\N\times\N\to\N$ definida
+per recursió amb el punt de partida $a=0\circ\bang_\N$ i el pas
+$t(m,x)=x+m$:
+\[
+m\cdot0=0\qquad\text{i}\qquad m\cdot s(n)=m\cdot n+m .
+\]
+\end{definicio}
+
+Multiplicar per $n$ és sumar $n$ vegades: $m\cdot3=((0+m)+m)+m$. Aquí el pas
+sí que depèn del paràmetre. Les lleis del producte (distributiva,
+associativa, commutativa) es demostren amb les mateixes eines, i són als
+exercicis, en l'ordre en què s'han de fer.
+
+\subsection*{Successions, i recursions que depenen de $n$}
+
+\begin{definicio}
+Una \textbf{successió} en un conjunt $A$ és una aplicació $u\colon\N\to A$.
+De $u(n)$ en diem el \textbf{terme} $n$, i sovint l'escrivim $u_n$.
+\end{definicio}
+
+L'aplicació definida per recursió per un sistema $(A,a,t)$ és una
+successió: $u_0=a$ i $u_{n+1}=t(u_n)$. Però hi ha recursions en què el pas
+depèn també del lloc on som. El \emph{factorial}, per exemple:
+\[
+0!=1,\qquad(n+1)!=(n+1)\cdot n! .
+\]
+Per passar de $n!$ a $(n+1)!$ cal saber $n$. La solució és \emph{portar el
+comptador amb nosaltres}: treballar amb parells $(n,x)$, on la primera
+component recorda en quin pas som.
+
+\begin{teorema}[Recursió que depèn de l'índex]\label{prop:comptador}
+Siguin $a$ un element global de $A$ i $t\colon\N\times A\to A$ una aplicació.
+Hi ha una única successió $u\colon\N\to A$ tal que
+\[
+u(0)=a\qquad\text{i}\qquad u(s(n))=t\bigl(n,u(n)\bigr)
+\]
+per a tot element $n\in_X\N$.
+\end{teorema}
+
+\begin{prova}
+Considerem el sistema recursiu
+$\bigl(\N\times A,\ \parell{0}{a},\ \tau\bigr)$ amb
+$\tau\coloneqq\parell{s\circ p_1}{t}$, és a dir, $\tau(n,x)=(s(n),t(n,x))$, i
+sigui $w=\rec(\parell{0}{a},\tau)\colon\N\to\N\times A$.
+
+\emph{La primera component és el comptador.} L'aplicació $p_1\circ w$ compleix
+$p_1\circ w\circ0=0$ i
+$p_1\circ w\circ s=p_1\circ\tau\circ w=s\circ(p_1\circ w)$. Pel principi
+d'unicitat, $p_1\circ w=\id_\N$.
+
+\emph{Existència.} Sigui $u\coloneqq p_2\circ w$, de manera que
+$w=\parell{\id_\N}{u}$. Aleshores $u\circ0=a$ i
+$u\circ s=p_2\circ\tau\circ w=t\circ\parell{\id_\N}{u}$.
+
+\emph{Unicitat.} Si $u'$ compleix les dues igualtats,
+$w'\coloneqq\parell{\id_\N}{u'}$ compleix $w'\circ0=\parell{0}{a}$ i
+$w'\circ s=\parell{s}{t\circ w'}=\tau\circ w'$. Per tant $w'=w$, i $u'=u$.
+\end{prova}
+
+\begin{exemple}\label{ex:factorial}
+\begin{itemize}
+\item \emph{El factorial} és la successió del teorema amb $a=1$ i
+$t(n,x)=s(n)\cdot x$. Els parells que recorre $w$ són
+$(0,1),(1,1),(2,2),(3,6),(4,24),\dots$
+\item \emph{La suma dels primers nombres,} $S(n)=0+1+\cdots+n$, és la
+successió amb $a=0$ i $t(n,x)=x+s(n)$: \ $S(0)=0$ i $S(n+1)=S(n)+(n+1)$. Els
+punts suspensius de $0+1+\cdots+n$ són una abreviatura d'aquesta recursió.
+\end{itemize}
+\end{exemple}
+
+\begin{exemple}[Complementari: dos valors alhora]\label{ex:fibonacci}
+La successió de Fibonacci és $F_0=0$, $F_1=1$ i $F_{n+2}=F_{n+1}+F_n$:
+$0,1,1,2,3,5,8,13,\dots$ Cada terme depèn dels \emph{dos} anteriors, i cap
+dels teoremes que tenim no parla d'això. Però la idea del comptador serveix
+igual: si un sol valor no és prou memòria, en portem dos. Considerem el
+sistema recursiu
+\[
+\bigl(\N\times\N,\ \parell{0}{1},\ \tau\bigr),\qquad\tau(x,y)=(y,\,x+y) ,
+\]
+i sigui $w=\rec(\parell{0}{1},\tau)$. Els parells que recorre són
+\[
+(0,1),\ (1,1),\ (1,2),\ (2,3),\ (3,5),\ (5,8),\ \dots
+\]
+Cada parell és \enquote{el terme d'ara i el següent}, $(F_n,F_{n+1})$, i el
+pas el converteix en $(F_{n+1},F_n+F_{n+1})$. La successió de Fibonacci és la
+primera component, $F=p_1\circ w$. És l'axioma, sense res més: el producte
+$\N\times\N$ fa de memòria. Amb un producte de tres factors definiríem
+successions en què cada terme depèn dels tres anteriors.
+\end{exemple}
+
+\section{Com es demostra per inducció}
+\label{sec:com-induccio}
+
+Al capítol \ref{cap:demostracions} vam deixar pendent una estratègia de
+demostració: la que serveix per als enunciats de la forma \enquote{per a tot
+nombre natural $n$, \dots}. Ara la tenim justificada. Aquest apartat no conté
+cap resultat nou: explica com es fa servir. Només cal recordar una cosa: en
+el desenvolupament formal, la propietat $P(n)$ que volem demostrar ha d'estar
+representada per un predicat $P\colon\N\to\Dos$, com al corol·lari
+\ref{cor:induccio}. Totes les propietats que escriurem ho estan: són
+igualtats entre aplicacions, o es construeixen amb predicats i connectius.
+
+\subsection*{L'esquema}
+
+\begin{llenguatge}
+\textbf{Demostració per inducció sobre $n$.}
+\begin{enumerate}
+\item \textbf{L'enunciat.} Escriviu amb precisió la propietat $P(n)$ que voleu
+demostrar per a tot $n$, i digueu sobre quina lletra feu la inducció.
+\item \textbf{El cas base.} Demostreu $P(0)$.
+\item \textbf{El pas inductiu.} Preneu un $n$ qualsevol, suposeu $P(n)$ (és
+la \textbf{hipòtesi d'inducció}) i demostreu $P(n+1)$.
+\item \textbf{La conclusió.} Digueu-ho: \enquote{per inducció, $P(n)$ val per
+a tot $n$}.
+\end{enumerate}
+\end{llenguatge}
+
+Per què funciona? Pel corol·lari \ref{cor:induccio}: els nombres que compleixen
+$P$ formen una part de $\N$ que conté el zero i que, amb cada nombre, conté el
+següent. Són les fitxes de dòmino: el cas base fa caure la primera, i el pas
+inductiu assegura que cada fitxa fa caure la següent.
+
+Dues observacions sobre el pas inductiu, que és on hi ha la feina.
+\begin{itemize}
+\item \emph{És un enunciat universal, i es demostra com tots.} El pas diu
+\enquote{per a tot $n$, si $P(n)$ aleshores $P(n+1)$}. Segons les regles del
+capítol \ref{cap:demostracions}, prenem un $n$ \emph{arbitrari}, del qual no
+sabem res, afegim $P(n)$ a les hipòtesis, i la tesi és $P(n+1)$.
+\item \emph{La hipòtesi d'inducció no és el que volem demostrar.} Volem
+demostrar \enquote{per a tot $n$, $P(n)$}. El que suposem és $P(n)$ per a
+\emph{un} $n$, i només per deduir-ne $P(n+1)$. No suposem que les fitxes
+cauen: demostrem que, si en cau una, cau la següent.
+\end{itemize}
+
+\subsection*{Una demostració, comentada}
+
+Demostrem la llei (1) del teorema \ref{teo:lleis-suma}: \emph{per a tot nombre
+natural $n$, $0+n=n$}. A l'esquerra, el que escriuríem; a la dreta, per què.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\small\begin{tabular}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
+\textbf{Què escric} & \textbf{Per què}\\\hline
+Demostrarem per inducció sobre $n$ que $0+n=n$. &
+Anuncio el mètode i la lletra. La propietat $P(n)$ és \enquote{$0+n=n$}.\\
+\emph{Cas base.} Per a $n=0$: $0+0=0$, per la definició de la suma. &
+És $P(0)$. La definició diu $m+0=m$ per a tot $m$, i la faig servir amb
+$m=0$.\\
+\emph{Pas inductiu.} Sigui $n$ un nombre natural, i suposem que $0+n=n$. &
+Prenc un $n$ arbitrari i escric la hipòtesi d'inducció, $P(n)$.\\
+Volem veure que $0+s(n)=s(n)$. &
+Escric la tesi, $P(n+1)$, per saber on vaig.\\
+Per la definició de la suma, $0+s(n)=s(0+n)$. &
+Faig aparèixer $0+n$, que és on puc fer servir la hipòtesi.\\
+Per la hipòtesi d'inducció, $s(0+n)=s(n)$. &
+Aquí, i només aquí, faig servir $P(n)$.\\
+Per tant $0+s(n)=s(n)$. &
+He arribat a la tesi.\\
+Per inducció, $0+n=n$ per a tot $n$. &
+La conclusió.
+\end{tabular}
+\end{center}
+Fixeu-vos en la línia central: el pas inductiu gairebé sempre consisteix a
+\emph{reescriure $P(n+1)$ fins que hi aparegui $P(n)$}. Si en una demostració
+per inducció no heu fet servir la hipòtesi d'inducció enlloc, o bé no calia
+la inducció, o bé hi ha un error.
+
+\subsection*{Un segon model}
+
+Sigui $\mathrm{dob}\colon\N\to\N$ el \textbf{doble}, definit per recursió
+pel sistema $(\N,0,s\circ s)$: \ $\mathrm{dob}(0)=0$ i
+$\mathrm{dob}(n+1)=s(s(\mathrm{dob}(n)))$.
+
+\begin{proposicio}\label{prop:doble-parell}
+El doble de qualsevol nombre natural és parell:
+$\mathrm{par}(\mathrm{dob}(n))=\Vv$ per a tot $n$.
+\end{proposicio}
+
+\begin{prova}
+Per inducció sobre $n$.
+
+\emph{Cas base.} $\mathrm{dob}(0)=0$, i $\mathrm{par}(0)=\Vv$.
+
+\emph{Pas inductiu.} Suposem que $\mathrm{par}(\mathrm{dob}(n))=\Vv$.
+Aleshores
+\[
+\mathrm{par}(\mathrm{dob}(n+1))=\mathrm{par}\bigl(s(s(\mathrm{dob}(n)))\bigr)
+=\lnot\lnot\,\mathrm{par}(\mathrm{dob}(n))=\lnot\lnot\Vv=\Vv ,
+\]
+per la definició del doble, la de la paritat (dues vegades) i la hipòtesi
+d'inducció.
+
+Per inducció, el doble de tot nombre natural és parell.
+\end{prova}
+
+\subsection*{Errors freqüents}
+
+\begin{itemize}
+\item \textbf{Oblidar el cas base.} Considerem la propietat $P(n)$:
+\enquote{$n=n+1$}. El pas inductiu es pot demostrar: si $n=s(n)$, aplicant $s$
+a tots dos costats, $s(n)=s(s(n))$. Però $P(0)$ diu $0=s(0)$, que és fals
+(teorema \ref{teo:peano}), i de fet $P(n)$ és fals per a tot $n$ (exercici
+\ref{exr:no-fix}). Cada fitxa faria caure la següent, però ningú no ha fet
+caure la primera.
+\item \textbf{Fer servir el que es vol demostrar.} En el pas inductiu es pot
+fer servir $P(n)$, no $P(n+1)$. Un senyal d'alarma: començar per la tesi i
+acabar en una cosa certa, com $0=0$. Això demostra que la tesi implica
+$0=0$, que no és el que volíem. Cal partir d'un costat de la igualtat i
+arribar a l'altre, o partir de la hipòtesi i arribar a la tesi.
+\item \textbf{Un pas que no val per a tots els $n$.} El pas inductiu s'ha de
+poder fer per a \emph{qualsevol} $n$, també per als primers. Si l'argument
+necessita, per exemple, que $n$ sigui almenys $2$, la cadena es trenca al
+principi i no hi ha demostració. Al capítol \ref{cap:comptar} en veurem un
+exemple cèlebre.
+\end{itemize}
+
+\subsection*{Variants}
+
+\begin{itemize}
+\item \textbf{Començar més endavant.} Per demostrar $P(n)$ per a tot $n$ a
+partir d'un cert $n_0$, el cas base és $P(n_0)$, i el pas inductiu es fa per
+als $n$ a partir de $n_0$. No cal cap teorema nou: és la inducció ordinària
+aplicada al predicat $Q(n)$: \enquote{$P(n_0+n)$}.
+\item \textbf{La inducció completa.} De vegades, per demostrar $P(n+1)$ no
+n'hi ha prou amb $P(n)$, i cal suposar $P$ per a \emph{tots} els nombres
+anteriors. Aquesta forma de la inducció necessita l'ordre dels nombres
+naturals, i la demostrarem al capítol següent (teorema
+\ref{teo:induccio-completa}).
+\end{itemize}
+
+\section{L'ordre dels naturals}
+
+\enquote{$3$ és més petit o igual que $8$} vol dir que de $3$ es pot arribar a
+$8$ fent passos: $8=3+5$. En general, voldríem dir que $m\le n$ quan
+\emph{hi ha} un $k$ amb $m+k=n$. Aquest \enquote{hi ha} és un quantificador
+existencial, i al capítol \ref{cap:quantificadors} vam veure què és un
+existencial amb fletxes: una imatge.
+
+\begin{definicio}[Ordre dels nombres naturals]\label{def:ordre-N}
+Sigui $F\coloneqq\parell{p_1}{+}\colon\N\times\N\to\N\times\N$, l'aplicació
+que envia $(m,k)$ a $(m,m+k)$. La relació
+\textbf{\enquote{ser més petit o igual}} és la imatge de $F$,
+\[
+{\le}\colon L\hookrightarrow\N\times\N ,
+\]
+una relació en $\N$. Per a dos elements $m,n\in_X\N$ escrivim $m\le_X n$ si
+el parell $\parell{m}{n}$ hi pertany, i $m\le n$ quan són globals.
+\end{definicio}
+
+La imatge existeix pel teorema \ref{teo:imatge-quantificadors}.
+
+\begin{proposicio}\label{prop:ordre-testimoni}
+Siguin $m,n\in_X\N$. Si hi ha un element $k\in_X\N$ amb $m+k=n$, aleshores
+$m\le_X n$. En particular, per a tot $m$ i tot $n$:
+\[
+m\le m,\qquad m\le s(m),\qquad 0\le n .
+\]
+\end{proposicio}
+
+\begin{prova}
+Si $m+k=n$, aleshores $\parell{m}{n}=F\circ\parell{m}{k}$, i $F$ passa per la
+seva imatge. Les tres desigualtats tenen els testimonis $k=0$, $k=1$ i,
+per la llei $0+n=n$, $k=n$.
+\end{prova}
+
+De l'element $k$ en diem un \textbf{testimoni} de la desigualtat. I el
+recíproc? Per a una imatge qualsevol, pertànyer-hi no assegura que hi hagi un
+testimoni \emph{en aquell mateix estadi} (observació
+\ref{obs:imatge-estadis}). Per a aquesta sí: al capítol següent veurem que
+$F$ és un monomorfisme, i que si $m\le_X n$ hi ha un testimoni en l'estadi
+$X$, i només un (proposició \ref{prop:testimoni-unic}).
+
+No anirem més enllà. Que $\le$ és una relació d'ordre, que dos nombres sempre
+es poden comparar i que tota part no buida de $\N$ té un element mínim són
+el contingut del capítol següent, on l'ordre de $\N$ serà el primer exemple i
+el més important.
+
+\section{Lectura clàssica}
+
+\begin{lectura}
+\textbf{Els nombres.} Els elements globals $0$, $1=s(0)$, $2=s(1)$,
+$3=s(2)$\dots\ són els nombres naturals de sempre, i són tots diferents:
+si dos coincidissin, traient successors dels dos costats (el successor no
+confon) arribaríem a $0=s(n)$, que no pot ser. Pel teorema \ref{teo:N-suma} i
+el corol·lari \ref{cor:globals-suma}, tot element global de $\N$ és el zero o
+el successor d'un únic element global, i no les dues coses.
+
+\textbf{Els postulats de Peano.} Clàssicament, $\N$ es presenta amb cinc
+postulats: (P1) $0$ és un nombre natural; (P2) tot nombre natural $n$ té un
+successor $s(n)$; (P3) $0$ no és el successor de cap nombre; (P4) si
+$s(m)=s(n)$, aleshores $m=n$; (P5) el principi d'inducció. Els dos primers són
+les dades de l'axioma, $0$ i $s$. Els altres tres són teoremes: el teorema
+\ref{teo:peano} i el teorema \ref{teo:induccio}.
+
+\textbf{La inducció.} Per la separació global, un predicat és constant $\Vv$
+quan val $\Vv$ en tots els elements globals (teorema
+\ref{teo:quantificadors}). Per això, en la lectura clàssica, n'hi ha prou de
+comprovar el pas inductiu sobre els nombres: \emph{si $P(0)$ és cert i, per a
+tot nombre natural $n$, $P(n)$ implica $P(n+1)$, aleshores $P(n)$ és cert per
+a tot nombre natural $n$.}
+
+\textbf{La recursió.} L'aplicació $\rec(a,t)$ és la successió
+$a,\ t(a),\ t(t(a)),\dots$: el terme $n$ s'obté aplicant $n$ vegades $t$. Que
+una successió queda ben definida donant el primer terme i la manera de passar
+de cada terme al següent és el \emph{teorema de recursió} de Dedekind; aquí és
+l'axioma.
+
+\textbf{L'ordre.} Per a dos nombres naturals $m$ i $n$: $m\le n$ si i només
+si hi ha un nombre natural $k$ amb $m+k=n$ (proposició
+\ref{prop:testimoni-unic}).
+\end{lectura}
+
+\begin{ideaclau}
+On la presentació clàssica posa cinc postulats sobre el zero i el successor,
+aquí n'hi ha un de sol: es pot definir per recursió, d'una sola manera. Les
+propietats de Peano, la inducció, la suma i el producte en són
+conseqüències.
+\end{ideaclau}
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+Escriviu el sistema recursiu que defineix la successió $u_0=1$,
+$u_{n+1}=2\cdot u_n+1$, i calculeu-ne els cinc primers termes.
+\end{exercici}
+
+\begin{solucio}
+El conjunt és $\N$, el punt de partida és $1$ i el pas és
+$t(x)=2\cdot x+1$: el sistema $(\N,1,t)$. Els termes són $u_0=1$,
+$u_1=t(1)=3$, $u_2=t(3)=7$, $u_3=15$ i $u_4=31$. El pas no depèn de $n$, i
+per això n'hi ha prou amb l'axioma, sense portar el comptador.
+\end{solucio}
+
+\begin{exercici}
+Demostreu que $0+n=n$ pel principi d'unicitat, sense inducció.
+\end{exercici}
+
+\begin{solucio}
+Sigui $f\colon\N\to\N$ l'aplicació $f(n)=0+n$, és a dir,
+$f={+}\circ\parell{0\circ\bang_\N}{\id_\N}$. Per la definició de la suma,
+$f(0)=0+0=0$ i $f(s(n))=0+s(n)=s(0+n)=s(f(n))$: comença a $0$ i avança amb
+$s$. La identitat de $\N$ també. Pel principi d'unicitat, $f=\id_\N$. Aquí el
+pas comú es veu de seguida, i la unicitat és més curta que la inducció.
+\end{solucio}
+
+\begin{exercici}\label{exr:no-fix}
+Demostreu que cap nombre natural no és el seu propi successor: $s(n)\neq n$
+per a tot nombre natural $n$.
+\end{exercici}
+
+\begin{solucio}
+Per inducció sobre $n$, amb $P(n)$: \enquote{$s(n)\neq n$}. \emph{Cas base:}
+$s(0)\neq0$, perquè el zero no és el successor de ningú. \emph{Pas inductiu:}
+suposem que $s(n)\neq n$, i vegem que $s(s(n))\neq s(n)$. Pel contrarecíproc:
+si fos $s(s(n))=s(n)$, com que el successor no confon, tindríem $s(n)=n$,
+contra la hipòtesi d'inducció. Per inducció, $s(n)\neq n$ per a tot $n$.
+
+Aquesta és la demostració clàssica, sobre els nombres. La mateixa idea, amb
+fletxes: sigui $P\coloneqq\lnot\circ\delta_\N\circ\parell{s}{\id_\N}$. Com que
+$s$ és un monomorfisme, $s(x)=s(y)$ si i només si $x=y$, i per tant
+$\delta_\N\circ(s\times s)=\delta_\N$. D'aquí $P\circ s=P$. A més,
+$P(0)=\Vv$. Tant $P$ com $\Vv\circ\bang_\N$ comencen a $\Vv$ i avancen amb el
+pas $\id_\Dos$: pel principi d'unicitat, $P=\Vv\circ\bang_\N$.
+\end{solucio}
+
+\begin{exercici}
+Demostreu que $n+n=\mathrm{dob}(n)$ per a tot nombre natural $n$.
+\end{exercici}
+
+\begin{solucio}
+Per inducció sobre $n$. \emph{Cas base:} $0+0=0=\mathrm{dob}(0)$. \emph{Pas
+inductiu:} suposem que $n+n=\mathrm{dob}(n)$. Aleshores
+\[
+s(n)+s(n)=s\bigl(s(n)+n\bigr)=s\bigl(s(n+n)\bigr)=s\bigl(s(\mathrm{dob}(n))\bigr)
+=\mathrm{dob}(s(n)) ,
+\]
+per la definició de la suma, la llei (2) del teorema \ref{teo:lleis-suma}, la
+hipòtesi d'inducció i la definició del doble. Fixeu-vos que la definició sola
+no n'hi havia prou: ha calgut la llei $s(m)+n=s(m+n)$.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}[Transferència]
+Un rellotge d'agulles marca les dotze. Descriviu el sistema recursiu que
+respon la pregunta \enquote{quina hora marcarà d'aquí a $n$ hores?}. Quin
+conjunt, quin punt de partida, quin pas? Què val l'aplicació definida per
+recursió en $14$?
+\end{exercici}
+
+\begin{exercici}[Transferència]
+Per a cadascuna d'aquestes successions, digueu si el pas depèn només del terme
+anterior o també de $n$, i escriviu el punt de partida i el pas: (a)
+$3,7,11,15,\dots$; (b) $1,2,4,8,\dots$; (c) $1,1,2,6,24,\dots$; (d)
+$0,1,3,6,10,\dots$
+\end{exercici}
+
+\begin{exercici}
+Calculeu, desplegant les definicions pas a pas: (a) $3+2$; (b) $2\cdot2$; (c)
+$\mathrm{par}(3)$; (d) $\pred(2)$.
+\end{exercici}
+
+\begin{exercici}
+Comproveu que $\pred\circ s=\id_\N$, i demostreu que, en canvi,
+$s\circ\pred\neq\id_\N$. Quin és l'únic nombre on fallen?
+\end{exercici}
+
+\begin{exercici}
+Definiu per casos l'aplicació $z\colon\N\to\Dos$ \enquote{ser zero}, amb
+$z(0)=\Vv$ i $z(s(n))=\Ff$. Definiu-la també per recursió, amb un sistema
+sobre $\Dos$, i demostreu que les dues definicions donen la mateixa
+aplicació.
+\end{exercici}
+
+\begin{exercici}\label{exr:commutativa}
+Demostreu que la suma és commutativa: $m+n=n+m$. \emph{Indicació:} inducció
+sobre $n$, amb $m$ com a paràmetre. El cas base és la llei (1) del teorema
+\ref{teo:lleis-suma}, i en el pas inductiu cal la llei (2).
+\end{exercici}
+
+\begin{exercici}
+Demostreu que es pot simplificar: si $m+n=m'+n$, aleshores $m=m'$.
+\emph{Indicació:} inducció sobre $n$; en el pas inductiu, el successor no
+confon.
+\end{exercici}
+
+\begin{exercici}\label{exr:producte-1}
+Demostreu: (a) $m\cdot1=m$; (b) $0\cdot n=0$; (c) $s(m)\cdot n=m\cdot n+n$.
+\emph{Indicació:} (a) surt de la definició; (b) i (c), per inducció sobre $n$.
+A (c) caldran l'associativa i la commutativa de la suma.
+\end{exercici}
+
+\begin{exercici}\label{exr:distributiva}
+Demostreu la llei distributiva, $l\cdot(m+n)=l\cdot m+l\cdot n$, per inducció
+sobre $n$, i després l'associativa del producte,
+$(l\cdot m)\cdot n=l\cdot(m\cdot n)$.
+\end{exercici}
+
+\begin{exercici}[Ampliació]\label{exr:producte-commutatiu}
+Demostreu que el producte és commutatiu, $m\cdot n=n\cdot m$, i deduïu-ne
+l'altra llei distributiva, $(l+m)\cdot n=l\cdot n+m\cdot n$.
+\emph{Indicació:} inducció sobre $n$, amb l'exercici \ref{exr:producte-1}.
+\end{exercici}
+
+\begin{exercici}
+Definiu per recursió la \emph{potència} $m^n$, amb $m^0=1$, i demostreu que
+$m^{a+b}=m^a\cdot m^b$. Quin és el punt de partida i quin és el pas? El pas
+depèn del paràmetre?
+\end{exercici}
+
+\begin{exercici}
+Sigui $S(n)=0+1+\cdots+n$ la successió de l'exemple \ref{ex:factorial}.
+Demostreu per inducció que
+\[
+2\cdot S(n)=n\cdot(n+1) .
+\]
+Indiqueu a cada línia quina llei de la suma o del producte feu servir
+(exercicis \ref{exr:distributiva} i \ref{exr:producte-commutatiu}). Per què
+l'enunciat no s'ha escrit amb una fracció?
+\end{exercici}
+
+\begin{exercici}
+Com a l'exemple \ref{ex:fibonacci}, construïu amb un sistema recursiu sobre
+$\N\times\N$ la successió $u_0=1$, $u_1=1$, $u_{n+2}=u_{n+1}+2\cdot u_n$.
+Escriviu el punt de partida i el pas, calculeu els sis primers parells i
+digueu quina component és $u_n$. Demostreu que la segona component de $w$ és
+$u\circ s$.
+\end{exercici}
+
+\begin{exercici}\label{exr:doble-parell}
+Demostreu que el successor del doble de qualsevol nombre és senar:
+$\mathrm{sen}(s(\mathrm{dob}(n)))=\Vv$. Demostreu-ho dues vegades: per
+inducció, i sense inducció a partir de la proposició \ref{prop:doble-parell}.
+\end{exercici}
+
+\begin{exercici}[Ampliació: parells i senars]\label{exr:parells-senars}
+Volem demostrar que tot nombre és el doble d'un altre o el successor d'un
+doble, i només una de les dues coses. Sigui
+$c\coloneqq\copar{\mathrm{dob}}{s\circ\mathrm{dob}}\colon\N+\N\to\N$.
+\begin{enumerate}
+\item Sigui $\sigma\coloneqq\copar{i_2}{i_1\circ s}\colon\N+\N\to\N+\N$, i
+$q\colon\N\to\N+\N$ l'aplicació definida per recursió pel sistema
+$(\N+\N,\ i_1\circ0,\ \sigma)$. Calculeu $q(0),q(1),q(2),q(3)$ i expliqueu què
+fa $q$.
+\item Comproveu que $c\circ\sigma=s\circ c$, i deduïu que
+$c\circ q=\id_\N$.
+\item Comproveu que $\sigma\circ\sigma\circ i_1=i_1\circ s$, i deduïu, pel
+principi d'unicitat, que $q\circ\mathrm{dob}=i_1$. Deduïu-ne que
+$q\circ s\circ\mathrm{dob}=i_2$.
+\item Conclogueu que $c$ és un isomorfisme: $\N\cong\N+\N$.
+\item Comproveu que
+$\mathrm{par}\circ c=\copar{\Vv\circ\bang_\N}{\Ff\circ\bang_\N}$, amb la
+proposició \ref{prop:doble-parell} i l'exercici \ref{exr:doble-parell}.
+Deduïu-ne que $\mathrm{dob}$ és la part de $\N$ que representa el predicat
+$\mathrm{par}$, i $s\circ\mathrm{dob}$ la que representa $\mathrm{sen}$.
+\emph{Indicació:} si un element $x\in_X\N$ compleix $\mathrm{par}$,
+descomponeu l'estadi $X$ segons els dos sumands (teorema
+\ref{teo:descomposicio}) i feu servir el lema dels sumands separats per veure
+que el tros dels senars és inicial.
+\end{enumerate}
+El conjunt dels nombres naturals és la suma de dues còpies de si mateix: els
+parells i els senars. I les dues definicions de \enquote{parell} coincideixen:
+els nombres que tenen paritat $\Vv$ són exactament els dobles. Els quatre
+primers passos es fan servir al capítol \ref{cap:comptar}, on trobareu la
+demostració escrita (teorema \ref{teo:N-doble}): proveu de fer-los abans de
+mirar-la.
+\end{exercici}
+
+\begin{exercici}
+Demostreu, donant-ne testimonis: (a) $m\le m+k$; (b) si $n=m+k$ i $r=n+j$,
+aleshores $m\le r$. Quina llei de la suma heu fet servir a (b)?
+\end{exercici}
+
+\begin{exercici}
+En Pau vol demostrar per inducció que $n+1=1+n$. Escriu: \enquote{Cas base:
+$0+1=1+0$. Pas inductiu: volem $s(n)+1=1+s(n)$. Per la definició,
+$1+s(n)=s(1+n)$, i per la llei (2), $s(n)+1=s(n+1)$. Per tant la tesi diu
+$s(n+1)=s(1+n)$, que és cert.} El resultat és cert, però la redacció té dos
+defectes. Trobeu-los, i escriviu la demostració ben redactada. \emph{Pista:}
+ha justificat el cas base? On ha fet servir la hipòtesi d'inducció?
+\end{exercici}
+
+\subsection*{Problemes de la lectura clàssica}
+
+\noindent\emph{Aquests problemes venen dels materials clàssics de batxillerat. Es
+resolen en la lectura clàssica, amb elements globals, i fan servir els nombres
+enters, racionals i reals de sempre.}
+
+\begin{exercici}
+Demostreu per inducció: (a) $1+3+\cdots+(2n-1)=n^2$ per a tot $n\ge1$; (b)
+$5$ divideix $n^5-n$ per a tot nombre natural $n$. Feu (a) també pel principi
+d'unicitat: quin sistema recursiu defineix la successió de l'esquerra?
+\end{exercici}
+
+\begin{exercici}
+Sigui $u_0=0$ i $u_{k+1}=3\cdot u_k+3^k$. Demostreu que $u_n=n\cdot3^{n-1}$
+per a tot $n\ge1$. El pas d'aquesta recursió depèn de l'índex? Escriviu el
+sistema recursiu que la defineix.
+\end{exercici}

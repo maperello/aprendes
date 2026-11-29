@@ -1,0 +1,969 @@
+\chapter{Aplicacions}
+\label{cap:punts}
+
+Al capítol anterior hem conegut quatre mons de fletxes: els dos metros, les
+bosses i el teclat. I també hem vist quines regles de joc governen aquests mons.
+Aquest capítol presenta el cinquè, que és el d'aquesta monografia: el món de les aplicacions. Ja no hem de començar de zero.
+Sabem què és un món de fletxes i quines regles compleix. Començarem a
+caracteritzar aquest món mitjançant els axiomes que el distingeixen dels
+exemples anteriors.
+
+\section{Conjunts i aplicacions}
+
+En aquest món, les fletxes s'anomenen \textbf{aplicacions}, i les identitats,
+que fan d'objectes, s'anomenen \textbf{conjunts}. El vam veure néixer al final
+del capítol anterior: quan d'una bossa n'oblidem què són les coses, en queda
+un conjunt abstracte, i quan d'una correspondència n'oblidem el mateix, en
+queda una aplicació.
+
+Com que és un món de fletxes, tot el que vam demostrar amb les regles del joc
+hi val sense tocar res. Una aplicació $f$ té un domini i un codomini, que són
+conjunts, i escrivim $f\colon A\to B$. Dues aplicacions que encaixen es
+componen. Cada conjunt $A$ té la seva identitat, $\id_A$. I de dos conjunts no
+ens preguntem si són iguals, sinó si són isomorfs: si són el mateix
+estructuralment. Com amb les bosses, entre dos conjunts hi pot haver moltes
+aplicacions, una de sola o cap.
+
+En un aspecte, però, aquest món és diferent de tots els altres. Al metro sabíem
+quan dos trajectes eren el mateix mirant el bitllet; amb les bosses, mirant el
+dibuix de línies; al teclat, mirant el text. D'un conjunt abstracte no en sabem
+què té a dins, i per tant d'una aplicació no hi ha res per mirar. Com sabrem,
+doncs, quan dues aplicacions són iguals?\footnote{La teoria clàssica ho respon amb la relació de pertinença, \enquote{$x$ és un
+element de $A$}. Amb ella, un conjunt és la seva \emph{extensió}, la col·lecció
+dels elements que hi pertanyen; dos conjunts són iguals quan tenen els
+mateixos elements, i dues funcions, quan prenen el mateix valor en cada
+element. Nosaltres no tenim la relació de pertinença, i no podem parlar de
+l'extensió d'un conjunt. Hem de respondre amb el que tenim: aplicacions, que
+són fletxes, i conjunts, que són objectes.}
+
+\section{Posar una fletxa al davant}
+
+Tenim dues fletxes que surten del mateix lloc i arriben al mateix lloc, i no
+podem mirar a dins de res. L'única cosa que sabem fer amb una fletxa és
+encadenar-la amb una altra. Fem-ho, doncs: \emph{posem a totes dues una
+mateixa fletxa al davant, i comparem què en surt}. D'aquesta fletxa en direm,
+de moment, un \emph{testimoni}.
+
+Assagem el mètode en dos mons on ja sabem quina ha de ser la resposta.
+
+\subsection*{Al teclat}
+
+Comparem dues accions. La primera és \emph{esborrar l'última lletra i escriure
+una a}. La segona és \emph{no fer res}. Ja sabem que no són la mateixa: si el
+text és \emph{sol}, la primera el converteix en \emph{soa}. Vegem si el mètode
+ho descobreix.
+
+Busquem un testimoni. Provem primer d'escriure una \emph{a} abans de cada una. Amb la primera,
+escrivim una \emph{a}, l'esborrem i escrivim una \emph{a}: en total, hem
+escrit una \emph{a}. Amb la segona, escrivim una \emph{a} i no fem res més: en
+total, hem escrit una \emph{a}. Aquest testimoni no les distingeix.
+
+Provem-ne un altre: abans de cada una, escrivim una \emph{s}. Amb la primera,
+escrivim una \emph{s}, l'esborrem i escrivim una \emph{a}: en total, hem escrit
+una \emph{a}. Amb la segona, en total hem escrit una \emph{s}. Aquest sí que
+testimonia que les dues accions no són la mateixa.
+
+En traiem dues lliçons. Que dues fletxes donin el mateix amb \emph{un}
+testimoni no vol dir que siguin iguals. I n'hi ha prou amb \emph{un} testimoni
+que les distingeixi per saber que són diferents.
+
+Fixeu-vos que el quadre de text, l'únic objecte d'aquest món, no té res
+\enquote{a dins}. I tanmateix hem pogut trobar un testimoni. Els testimonis no són
+coses que hi ha dins d'un objecte: són fletxes que hi arriben.
+
+\subsection*{Entre bosses}
+
+Tornem a les bosses de l'Anna (llapis, goma, clau) i d'en Biel (poma, moneda,
+anell), i comparem dues correspondències de l'una a l'altra. La primera és
+l'aparellament del capítol anterior: al llapis li correspon la moneda, a la
+goma la poma, i a la clau l'anell. La segona fa el mateix amb el llapis i la
+goma, però a la clau li fa correspondre la poma.
+
+Per trobar un testimoni que provi que són diferents ens cal una correspondència que arribi a la bossa de l'Anna.
+Fem servir la classe: demanem a cada alumne que triï una cosa de la bossa de
+l'Anna. Això és una correspondència, que fa correspondre a cada alumne la cosa
+que ha triat (els alumnes de la classe també fan de bossa). Encadenada amb
+cadascuna de les dues, dona una correspondència de la classe a la bossa d'en
+Biel: a cada alumne, la cosa d'en Biel que correspon a la que ha triat.
+\begin{itemize}
+\item Si tots els alumnes trien el llapis o la goma, les dues correspondències
+donen el mateix: aquest testimoni no les distingeix.
+\item Si algun alumne tria la clau, a aquell alumne li correspon l'anell amb
+la primera i la poma amb la segona: aquest testimoni les distingeix.
+\end{itemize}
+
+El que ha triat la classe no és \emph{una cosa} de la bossa de l'Anna. És una
+cosa \emph{per a cada alumne}: una cosa que varia quan canviem d'alumne.
+
+\subsection*{El testimoni que ho veu tot}
+
+Hi ha un testimoni que val més que tots els altres: la fletxa que \emph{no mou
+res}. Posar-la al davant d'una fletxa no la canvia. Per tant, si dues fletxes
+donen el mateix amb aquest testimoni, és que ja eren la mateixa. A les bosses és
+el testimoni en què cada cosa de la bossa de l'Anna es tria a si mateixa; al
+teclat, la de no escriure res abans.
+
+\section{Posem-hi símbols: els elements}
+
+Siguin $f$ i $g$ dues fletxes amb el mateix domini $A$ i el mateix codomini
+$B$. Un testimoni és una fletxa $x$ que arriba a $A$, des d'un objecte qualsevol
+$X$, i el que comparem són les composicions $f\circ x$ i $g\circ x$:
+\[
+X\xrightarrow{\;\;x\;\;}A\xrightarrow{\;\;f\;\;}B,
+\qquad\qquad
+X\xrightarrow{\;\;x\;\;}A\xrightarrow{\;\;g\;\;}B .
+\]
+Aquestes fletxes de testimoni tenen un nom, i és un nom que ja coneixeu.
+
+\begin{definicio}
+Un \textbf{element} de $A$ en l'\textbf{estadi} $X$ és una fletxa
+$x\colon X\to A$. Ho escrivim
+\[
+x\in_X A .
+\]
+Quan vulguem remarcar que l'estadi pot ser qualsevol, en direm \textbf{element
+generalitzat} de $A$.
+\end{definicio}
+
+\begin{definicio}
+Si $f\colon A\to B$ i $x\in_X A$, el \textbf{valor} de $f$ en $x$ és la
+composició
+\[
+f(x)\coloneqq f\circ x ,
+\]
+que és un element de $B$ en el mateix estadi: $f(x)\in_X B$.
+\end{definicio}
+
+Per què en diem \emph{element}? Perquè fa la feina que la teoria clàssica
+encarrega als elements: una aplicació $f$ transforma elements de $A$ en
+elements de $B$, i, com veurem de seguida, queda determinada pels valors que
+pren. Però no és la mateixa mena de cosa.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\small\begin{tabular}{@{}p{0.46\textwidth}p{0.46\textwidth}@{}}
+\textbf{Un element, en la teoria clàssica} & \textbf{Un element, aquí}\\\hline
+és una cosa que hi ha \emph{a dins} del conjunt & és una fletxa que \emph{arriba} al conjunt\\
+és fix: hi és o no hi és & es mira des d'un estadi, i cada estadi en mostra uns de diferents\\
+és la noció de partida, i les funcions es defineixen amb elements & és una fletxa com les altres, i no cal cap noció nova\\
+un conjunt és la col·lecció dels seus elements & un conjunt és una identitat, i ella mateixa n'és un element
+\end{tabular}
+\end{center}
+
+Atenció a l'última fila. Que $\id_A$ sigui un element de $A$ en l'estadi $A$,
+$\id_A\in_A A$, no vol dir que $A$ pertanyi a $A$ en el sentit clàssic: vol dir
+només que la identitat és una fletxa que arriba a $A$.
+
+
+\begin{exemple}[Elements en els quatre mons]
+\begin{itemize}
+\item \emph{Bosses.} El que ha triat la classe és un element de la bossa de
+l'Anna en l'estadi \enquote{la classe}. Si l'estadi és una bossa amb una sola
+cosa, un element és una tria única: una cosa de la bossa, com en la teoria
+clàssica.
+\item \emph{Teclat.} Els elements del quadre de text són totes les accions: el
+que hàgim pogut fer abans.
+\item \emph{Metro amb recorreguts.} Un element d'Hospital en l'estadi Sants és
+un recorregut de Sants a Hospital. N'hi ha infinits.
+\item \emph{Primer metro.} Cada parada té exactament un element en cada
+estadi.
+\end{itemize}
+La mateixa línia de metro, amb les mateixes parades, té uns elements o uns
+altres segons quines fletxes hi hagi. Els elements no són a dins de les
+parades.
+\end{exemple}
+
+\begin{exemple}[Elements que varien]
+Un element de $A$ en l'estadi $X$ es pot pensar com un element de $A$ que
+\emph{depèn d'un paràmetre} que varia en $X$:
+\begin{itemize}
+\item una aplicació de la classe en un conjunt de fruites, com \enquote{la
+fruita preferida}, és una fruita per a cada alumne;
+\item una aplicació $\N\to\R$ és una successió de nombres reals,
+$a_0,a_1,a_2,\dots$: un nombre real per a cada natural;
+\item una aplicació $\R\to\R^2$ assigna una posició del pla a cada instant de
+temps; si és contínua, descriu una corba parametritzada.
+\end{itemize}
+\end{exemple}
+
+Entre tots els elements de $A$ n'hi ha un que no depèn de cap tria: la
+identitat $\id_A$, que és un element de $A$ en l'estadi $A$. És el testimoni que ho
+veu tot. Per a tota $f\colon A\to B$,
+\[
+f(\id_A)=f\circ\id_A=f :
+\]
+el valor de $f$ en aquest element és $f$ mateixa.
+
+La regla habitual per calcular el valor d'una composició és ara un teorema, i
+no és res més que l'associativitat.
+
+\begin{teorema}\label{teo:avaluacio}
+Si $f\colon A\to B$, $g\colon B\to C$ i $x\in_X A$, aleshores
+$(g\circ f)(x)=g(f(x))$.
+\end{teorema}
+
+\begin{prova}
+$(g\circ f)(x)=(g\circ f)\circ x=g\circ(f\circ x)=g(f(x))$, per
+l'associativitat.
+\end{prova}
+
+\section{Quan dues aplicacions són iguals}
+
+Ara podem respondre la pregunta del principi.
+
+\begin{teorema}[Igualtat d'aplicacions]\label{teo:igualtat}
+Siguin $f,g\colon A\to B$. Aleshores $f=g$ si i només si $f(x)=g(x)$ per a tot
+estadi $X$ i tot element $x\in_X A$.
+\end{teorema}
+
+\begin{prova}
+Si $f=g$, és clar que $f\circ x=g\circ x$ per a qualsevol $x$. Recíprocament,
+suposem que $f\circ x=g\circ x$ per a tot estadi $X$ i tot $x\in_X A$. Prenem
+l'estadi $X=A$ i l'element $x=\id_A$. Per l'axioma de neutralitat,
+\[
+f=f\circ\id_A=g\circ\id_A=g .
+\]
+\end{prova}
+
+Aquest teorema marca una diferència amb la teoria clàssica.\footnote{En la teoria clàssica, que dues funcions amb els mateixos valors siguin la
+mateixa funció no es demostra: descansa sobre un axioma, el d'extensionalitat.
+Aquí és un teorema, i la demostració ocupa una línia. El preu és que cal
+considerar els elements de \emph{tots} els estadis; el guany, que no ha calgut
+cap noció nova ni cap axioma nou.}
+
+\begin{observacio}[Per a què serveix]
+La demostració fa servir un sol element, $\id_A$, i comprovar que
+$f(\id_A)=g(\id_A)$ és comprovar que $f=g$. El teorema no és, doncs, una recepta
+per estalviar feina. Serveix per a una altra cosa: ens autoritza a
+\emph{pensar i definir amb elements} sense sortir del llenguatge de les
+fletxes. A partir d'ara, les propietats de les aplicacions les direm sovint
+així: què fa una aplicació amb els elements, en qualsevol estadi.
+\end{observacio}
+
+Vegem-ne un primer cas. Al capítol anterior vam dir que una correspondència
+entre bosses és un isomorfisme quan aparella les coses. Ara ho podem dir, i
+demostrar, en qualsevol món de fletxes.
+
+\begin{teorema}[Els isomorfismes aparellen els elements]\label{teo:iso-elements}
+Una aplicació $f\colon A\to B$ és un isomorfisme si i només si, per a tot
+estadi $X$ i tot element $y\in_X B$, hi ha un únic element $x\in_X A$ tal que
+$f(x)=y$.
+\end{teorema}
+
+\begin{prova}
+Suposem que $f$ és un isomorfisme, amb inversa $g$, i sigui $y\in_X B$.
+L'element $x=g\circ y$ compleix $f\circ x=f\circ g\circ y=\id_B\circ y=y$. I és
+l'únic: si $f\circ x'=y$, aleshores
+$x'=\id_A\circ x'=g\circ f\circ x'=g\circ y=x$.
+
+Recíprocament, suposem la condició. L'apliquem a l'estadi $B$ i a l'element
+$\id_B\in_B B$: hi ha un element $s\in_B A$, és a dir, una aplicació
+$s\colon B\to A$, amb $f\circ s=\id_B$. Vegem que també $s\circ f=\id_A$. Tant
+$s\circ f$ com $\id_A$ són elements de $A$ en l'estadi $A$, i $f$ pren el
+mateix valor en tots dos:
+\[
+f\circ(s\circ f)=(f\circ s)\circ f=\id_B\circ f=f=f\circ\id_A .
+\]
+Com que només hi pot haver un element $x\in_A A$ amb $f(x)=f$, tenim
+$s\circ f=\id_A$. Per tant, $f$ és un isomorfisme.
+\end{prova}
+
+\begin{ideaclau}
+Tenim tres maneres de demostrar que dues aplicacions són iguals, i totes tres
+parlen només de fletxes:
+\begin{itemize}
+\item \emph{calculant amb fletxes}, mitjançant les lleis d'associativitat i de
+neutralitat, com al capítol \ref{cap:fletxes};
+\item \emph{amb diagrames}, dibuixant les aplicacions i llegint les igualtats
+en els camins d'un diagrama commutatiu, també com al capítol
+\ref{cap:fletxes};
+\item \emph{amb elements}, comprovant que prenen el mateix valor en tot
+element, de qualsevol estadi.
+\end{itemize}
+\end{ideaclau}
+
+\section{Objectes terminals i inicials}
+
+Abans de dir què té de particular el món de les aplicacions, ens calen dues nocions
+que tenen sentit en qualsevol món de fletxes.
+
+\subsection*{Objectes terminals}
+
+Al primer metro, la parada de Diagonal té aquesta propietat: des de
+\emph{qualsevol} parada s'hi pot arribar, i amb un sol trajecte.
+
+\begin{definicio}
+En un món de fletxes, un objecte $T$ és \textbf{terminal} si per a cada objecte
+$X$ hi ha una i només una fletxa $X\to T$.
+\end{definicio}
+
+Dit amb elements: un objecte és terminal quan té \emph{exactament un element
+en cada estadi}.
+
+Diagonal és terminal en el primer metro. I Sants també, i totes les altres:
+allà, totes les parades són terminals. En el metro amb recorreguts, en canvi,
+no n'hi ha cap (de Sants a Diagonal hi ha molts trajectes). Al teclat tampoc:
+de l'únic objecte a ell mateix hi ha infinites accions. Entre les bosses sí que
+n'hi ha: una bossa amb una sola cosa és terminal, perquè des de qualsevol altra
+bossa només hi ha una correspondència possible, la que ho envia tot a aquella
+cosa. Tenir un objecte terminal és, doncs, una propietat que uns mons tenen i
+uns altres no.
+
+Pot passar que en un món hi hagi molts objectes terminals. El teorema següent
+diu que, si n'hi ha més d'un, tots són el mateix estructuralment, i encara
+una cosa més: que només hi ha \emph{una} manera d'identificar-los. La
+demostració fa servir l'argument que ja coneixem del metro: per veure que dues
+fletxes són iguals, n'hi ha prou de saber que només n'hi pot haver una.
+
+\begin{teorema}[Unicitat del terminal]\label{teo:unicitat-terminal}
+Si $T$ i $T'$ són terminals, existeix un únic isomorfisme $T\to T'$.
+\end{teorema}
+
+\begin{prova}
+Com que $T'$ és terminal, hi ha una única fletxa $u\colon T\to T'$; com que
+$T$ és terminal, hi ha una única fletxa $v\colon T'\to T$. La composició
+$v\circ u$ és una fletxa $T\to T$. Però $\id_T$ també és una fletxa
+$T\to T$, i com que $T$ és terminal, només n'hi ha una. Per tant
+$v\circ u=\id_T$. Amb el mateix argument, $u\circ v=\id_{T'}$. Així, $u$ és
+un isomorfisme, i és l'únic perquè és l'única fletxa $T\to T'$.
+\end{prova}
+
+\begin{observacio}[Isomorfs, i isomorfs d'una sola manera]\label{obs:unic-iso}
+El teorema diu més que \enquote{$T$ i $T'$ són isomorfs}. Recordeu les bosses
+de l'Anna i d'en Biel: són isomorfes, però hi ha sis aparellaments entre elles,
+i cap no és millor que els altres. Per identificar-les cal \emph{triar-ne} un,
+i tries diferents donen identificacions diferents. Amb dos objectes terminals
+no hi ha res a triar: l'isomorfisme és únic.
+
+Aquesta diferència és la que ens permetrà parlar \emph{de} l'objecte terminal,
+com si només n'hi hagués un. Si en canviem un per un altre, tot el que hàgim
+construït amb el primer es trasllada al segon d'una sola manera. D'un
+isomorfisme així, que no depèn de cap tria, se'n diu \textbf{canònic}; continua
+sent un isomorfisme, i no una igualtat. I d'una construcció direm que està ben
+determinada, o que és \textbf{única llevat d'un únic isomorfisme compatible},
+quan passi això: no quan dos resultats siguin només isomorfs, sinó quan ho
+siguin per un únic isomorfisme que respecti la construcció.
+\end{observacio}
+
+\subsection*{Girar les fletxes: el dual}
+
+Tot el que diem en aquesta teoria ho diem amb tres frases: domini, codomini i
+composició. Prenem un enunciat qualsevol i fem-hi aquests canvis:
+\begin{itemize}
+\item on diu \emph{domini}, hi posem \emph{codomini}, i a l'inrevés;
+\item on diu $g\circ f$, hi posem $f\circ g$.
+\end{itemize}
+En un dibuix, això és \emph{girar totes les fletxes}: on hi havia una fletxa de
+$A$ a $B$, n'hi posem una de $B$ a $A$. L'enunciat que en resulta s'anomena el
+\textbf{dual} del primer.
+
+Compte amb el que vol dir. No girem cap fletxa del món: una aplicació
+$f\colon A\to B$ continua anant de $A$ a $B$, i no ha guanyat cap inversa. El
+que transformem és la \emph{frase}. La frase nova parla d'unes altres fletxes,
+i pot ser certa o falsa.
+
+Ja hem trobat nocions duals sense dir-ho. La definició de secció,
+$r\circ s=\id$ mirat des de $s$, es converteix en la de retracció, el mateix
+mirat des de $r$. I la definició d'isomorfisme és dual d'ella mateixa: girant
+les fletxes, $g\circ f=\id_A$ i $f\circ g=\id_B$ s'intercanvien.
+
+El que fa útil aquesta idea és que \emph{les regles del joc són duals d'elles
+mateixes}. Si girem les fletxes en l'associativitat, tornem a obtenir
+l'associativitat; si les girem en la neutralitat, les dues lleis
+s'intercanvien. Per tant:
+\begin{center}
+\emph{si un enunciat es demostra només amb les regles del joc, el seu dual
+també es demostra, girant les fletxes en cada pas de la demostració.}
+\end{center}
+Cada teorema ens en dona, doncs, un altre de franc.
+
+\subsection*{Un exemple: els objectes inicials}
+
+Apliquem-ho a la definició de terminal. Deia: \enquote{per a cada objecte $X$
+hi ha una i només una fletxa $X\to T$}. Girant la fletxa obtenim una noció
+nova.
+
+\begin{definicio}
+En un món de fletxes, un objecte $I$ és \textbf{inicial} si per a cada objecte
+$X$ hi ha una i només una fletxa $I\to X$.
+\end{definicio}
+
+Dit amb elements: un objecte inicial és un estadi en el qual \emph{tot objecte
+té exactament un element}.
+
+Entre les bosses, la bossa buida és inicial: d'ella a qualsevol altra només hi
+ha la correspondència que no assigna res. Al primer metro, totes les parades
+són inicials, a més de terminals. Al metro amb recorreguts i al teclat no n'hi
+ha cap.
+
+El teorema \ref{teo:unicitat-terminal} es va demostrar només amb les regles
+del joc. El seu dual és, doncs, també un teorema:
+
+\begin{teorema}[Unicitat de l'inicial]\label{teo:unicitat-inicial}
+Si $I$ i $I'$ són inicials, existeix un únic isomorfisme $I\to I'$.
+\end{teorema}
+
+\begin{prova}
+És la demostració del teorema \ref{teo:unicitat-terminal} amb les fletxes
+girades. Hi ha una única fletxa $u\colon I\to I'$, perquè $I$ és inicial, i una
+única $v\colon I'\to I$, perquè $I'$ és inicial. La composició $v\circ u$ i
+$\id_I$ són totes dues fletxes $I\to I$, i com que $I$ és inicial només n'hi ha
+una; per tant, $v\circ u=\id_I$. Igualment, $u\circ v=\id_{I'}$.
+\end{prova}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\small\begin{tabular}{@{}p{0.4\textwidth}p{0.4\textwidth}@{}}
+\textbf{Una noció} & \textbf{La seva dual}\\\hline
+domini & codomini\\
+$g\circ f$ & $f\circ g$\\
+secció & retracció\\
+objecte terminal & objecte inicial\\
+isomorfisme & isomorfisme
+\end{tabular}
+\end{center}
+
+\section{Dos conjunts especials: \texorpdfstring{$\Un$ i $\Zero$}{1 i 0}}
+
+Tornem al món de les aplicacions i comencem a dir què té, axioma a axioma, i sempre
+amb fletxes. Els dos primers axiomes són duals l'un de l'altre.
+
+\begin{axioma}[Conjunt terminal]\label{ax:terminal}
+Existeix un conjunt terminal.
+\end{axioma}
+
+\begin{axioma}[Conjunt inicial]\label{ax:inicial}
+Existeix un conjunt inicial.
+\end{axioma}
+
+Fixem un conjunt terminal i l'anomenem $\Un$, i un conjunt inicial, que
+anomenem $\Zero$. Pels dos teoremes anteriors, tant se val quins triem: qualsevol
+altre conjunt terminal és isomorf a $\Un$, i qualsevol altre d'inicial, a
+$\Zero$, en tots dos casos per un únic isomorfisme. Per a cada conjunt $X$, l'única aplicació $X\to\Un$ l'escriurem
+$\bang_X$ (es llegeix \enquote{l'única de $X$}).
+
+Al primer metro, totes les parades són alhora terminals i inicials. Volem que
+el món de les aplicacions no sigui tan pobre, i ho demanem amb un axioma.
+
+\begin{axioma}[No-degeneració]\label{ax:nodeg}
+El conjunt inicial no és isomorf al conjunt terminal: $\Zero\not\cong\Un$.
+\end{axioma}
+
+\begin{teorema}\label{teo:zero-sense-punts}
+No hi ha cap aplicació $\Un\to\Zero$. És a dir, $\Zero$ no té cap element en
+l'estadi $\Un$.
+\end{teorema}
+
+\begin{prova}
+Ho demostrarem per reducció a l'absurd: suposem que hi ha una aplicació
+$x\colon\Un\to\Zero$ i arribarem a una contradicció.
+
+Com que $\Zero$ és inicial, hi ha una única aplicació $y\colon\Zero\to\Un$. La
+composició $x\circ y$ és una aplicació $\Zero\to\Zero$; com que $\Zero$ és
+inicial, de $\Zero$ a $\Zero$ només n'hi ha una, i per tant
+$x\circ y=\id_\Zero$. La composició $y\circ x$ és una aplicació $\Un\to\Un$;
+com que $\Un$ és terminal, només n'hi ha una, i per tant $y\circ x=\id_\Un$.
+Així, $x$ seria un isomorfisme i tindríem $\Zero\cong\Un$, cosa que contradiu
+l'axioma de no-degeneració.
+\end{prova}
+
+\begin{observacio}[Un conjunt sense elements?]
+El conjunt $\Zero$ no té cap element en l'estadi $\Un$. Però sí que en té un
+en l'estadi $\Zero$: la seva identitat, $\id_\Zero$. Tot conjunt té elements,
+perquè tot conjunt té identitat. El que pot passar és que no en tingui en
+algun estadi concret. Mirar un sol estadi dona, doncs, menys informació que
+mirar-los tots.
+
+I compte amb el recíproc. Hem demostrat que el conjunt inicial no té elements
+globals. No hem demostrat, i amb els axiomes que tenim no es pot, que un
+conjunt sense elements globals hagi de ser inicial. A l'exemple
+\ref{ex:monedes} en veurem un cas en un altre món: la bossa de la moneda no té
+elements globals i no és inicial.
+\end{observacio}
+
+\section{Lectura clàssica: els elements globals}
+
+Tot el que hem fet fins aquí és independent de la teoria clàssica de conjunts.
+Aquesta secció fa de pont: explica com es recuperen, amb fletxes, els elements
+de sempre, i quin axioma cal afegir perquè es comportin com en la teoria
+clàssica.
+
+\begin{definicio}
+Un \textbf{element global}, o \textbf{punt}, d'un conjunt $A$ és un element de
+$A$ en l'estadi $\Un$: una aplicació $x\colon\Un\to A$. En aquest cas escrivim
+simplement $x\in A$.
+\end{definicio}
+
+Per què l'estadi $\Un$? Perquè és l'estadi on no hi ha res a triar: $\Un$ té
+exactament un element en cada estadi. Entre les bosses, un element global de
+la bossa de l'Anna és la tria d'una sola cosa.
+
+\begin{exemple}[El delegat de la classe]
+Sigui $C$ el conjunt dels alumnes d'una classe. Designar el delegat és donar
+una aplicació $d\colon\Un\to C$, que \enquote{assenyala} un alumne. Si
+$f\colon C\to B$ és l'aplicació \enquote{fruita preferida}, la fruita preferida
+del delegat és $f(d)=f\circ d$, un element global de $B$.
+\end{exemple}
+
+\begin{proposicio}\label{prop:un-punt}
+El conjunt $\Un$ té exactament un element global, que és $\id_\Un$.
+\end{proposicio}
+
+\begin{prova}
+Un element global de $\Un$ és una aplicació $\Un\to\Un$. Com que $\Un$ és
+terminal, només n'hi ha una, i $\id_\Un$ n'és una.
+\end{prova}
+
+\subsection*{Aplicacions constants}
+
+Sigui $b$ un element global de $B$. Per a cada conjunt $X$ podem formar la
+composició
+\[
+X\xrightarrow{\;\bang_X\;}\Un\xrightarrow{\;b\;}B ,
+\]
+que s'anomena l'\textbf{aplicació constant} de valor $b$. El nom està
+justificat:
+
+\begin{proposicio}\label{prop:constant}
+Per a tot element global $x$ de $X$, $(b\circ\bang_X)(x)=b$.
+\end{proposicio}
+
+\begin{prova}
+$(b\circ\bang_X)\circ x=b\circ(\bang_X\circ x)$. Ara bé, $\bang_X\circ x$ és
+una aplicació $\Un\to\Un$, i com que $\Un$ és terminal només n'hi ha una,
+$\id_\Un$. Per tant, $(b\circ\bang_X)\circ x=b\circ\id_\Un=b$.
+\end{prova}
+
+\subsection*{N'hi ha prou amb els elements globals?}
+
+El teorema \ref{teo:igualtat} diu que dues aplicacions són iguals quan prenen
+el mateix valor en els elements de \emph{tots} els estadis. La teoria clàssica
+en demana menys: només mira els elements globals. Amb les regles que tenim,
+això no es pot demostrar, ni tan sols en un món que tingui objecte terminal.
+
+\begin{exemple}[Un món on els elements globals no basten]\label{ex:monedes}
+Pensem en bosses de coses que es poden \emph{girar}: en girar una cosa
+n'obtenim una de la mateixa bossa, que pot ser ella mateixa (una bola, girada,
+és la mateixa bola) o una altra (una moneda té dues cares, i en girar la cara
+surt la creu). Les fletxes d'aquest món són les correspondències que respecten
+el gir: si a una cosa li correspon una altra, a la primera girada li correspon
+la segona girada.
+
+Aquest món té objecte terminal: la bossa amb una sola bola. Un element global
+d'una bossa tria, doncs, una cosa que girada sigui ella mateixa, perquè la
+bola ho és. Mirem ara la bossa de la moneda, amb les seves dues coses, la cara
+i la creu. No té cap element global, perquè ni la cara ni la creu queden
+iguals en girar-les. I tanmateix té dues fletxes diferents cap a ella mateixa:
+la que no fa res i la que gira la moneda. Les dues prenen el mateix valor en
+tots els elements globals, perquè no n'hi ha cap, i no són iguals.
+\end{exemple}
+
+Si volem que al món de les aplicacions els elements globals bastin, ho hem
+d'afegir, doncs, com a axioma.
+
+\begin{axioma}[Separació global]\label{ax:separacio}
+Siguin $f,g\colon A\to B$. Si $f(x)=g(x)$ per a tot element global $x$ de $A$,
+aleshores $f=g$.
+\end{axioma}
+
+Amb aquest axioma, una aplicació queda determinada pels valors que pren en
+els elements globals.\footnote{La separació global és la definició clàssica d'igualtat de funcions: $f=g$ si
+i només si $f(x)=g(x)$ per a tot $x$. Per exemple, les aplicacions
+$f,g\colon\R\to\R$ donades per $f(x)=(x+1)^2$ i $g(x)=x^2+2x+1$ són la mateixa
+aplicació, perquè prenen el mateix valor en cada punt, encara que les hàgim
+escrit de maneres diferents.} Fixeu-vos en el sentit de la frase: l'aplicació hi és
+primer, i els elements globals serveixen per reconèixer-la.
+
+\begin{ideaclau}
+\textbf{Unicitat, no existència.} La separació global diu que \emph{hi ha com
+a màxim una} aplicació amb uns valors donats. No diu que n'hi hagi alguna. No
+diem que una aplicació \emph{sigui} una llista de valors, ni que qualsevol
+llista de valors doni una aplicació. En aquesta teoria, les aplicacions no es
+fabriquen punt per punt: les que necessitem ens les donaran els axiomes dels
+capítols següents, cadascuna amb la propietat que la caracteritza. Tindrem
+present aquesta distinció cada vegada que vulguem construir una aplicació.
+\end{ideaclau}
+
+\begin{observacio}
+A \emph{Conjunts}, la separació global és
+també un axioma a part: l'axioma 9.
+\end{observacio}
+
+\subsection*{Dibuixos}
+
+Gràcies a la separació global, una aplicació queda descrita del tot quan diem
+on envia cada element global. Per tant, podem representar
+\begin{itemize}
+\item un conjunt, amb una marca per a cada un dels seus elements globals,
+envoltades d'una línia;
+\item una aplicació $f\colon A\to B$, amb una fletxa que va de la marca de cada
+$x$ a la marca de $f\circ x$.
+\end{itemize}
+Però recordeu què dibuixem: cada marca és una fletxa $\Un\to A$. El dibuix
+ensenya els elements d'un sol estadi.
+
+\begin{exemple}\label{ex:fruita}
+Sigui $A$ un conjunt amb tres elements globals, que anomenem Anna, Biel i
+Carla (tres alumnes de la classe), i $B$ un altre conjunt amb tres elements globals, que
+representen tres fruites. L'aplicació $f$ assigna a cada alumne la seva fruita
+preferida:
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw[conjel] (0,0) ellipse (1.4 and 1.5);
+  \draw[conjel] (5,0) ellipse (1.4 and 1.5);
+  \node at (0,-1.9) {$A$}; \node at (5,-1.9) {$B$};
+  \node[punt,label=left:{\small Anna}]  (a) at (0.6,0.8) {};
+  \node[punt,label=left:{\small Biel}]  (b) at (0.6,0) {};
+  \node[punt,label=left:{\small Carla}] (c) at (0.6,-0.8) {};
+  \node[punt,label=right:{\small poma}]   (p) at (4.4,0.8) {};
+  \node[punt,label=right:{\small pera}]   (q) at (4.4,0) {};
+  \node[punt,label=right:{\small plàtan}] (r) at (4.4,-0.8) {};
+  \draw[fl] (a) -- (p); \draw[fl] (b) -- (p); \draw[fl] (c) -- (r);
+  \node at (2.5,1.3) {$f$};
+\end{tikzpicture}
+\end{center}
+Observeu que dues fletxes poden arribar al mateix punt de $B$ (l'Anna i en
+Biel prefereixen la poma), i que hi pot haver punts de $B$ als quals no arriba
+cap fletxa (ningú no prefereix la pera). Cap d'aquestes dues coses no està
+prohibida.
+\end{exemple}
+
+En el dibuix d'una aplicació, \emph{de cada marca del domini surt exactament
+una fletxa}. No és una condició que imposem: és que, per a cada $x$, la
+composició $f\circ x$ existeix i és única. Per això els dos dibuixos següents
+\emph{no} representen cap aplicació de $A$ en $B$: en el primer, d'una marca no
+en surt cap fletxa; en el segon, d'una marca en surten dues.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \begin{scope}
+  \draw[conjel] (0,0) ellipse (0.8 and 1.3); \draw[conjel] (3.2,0) ellipse (0.8 and 1.3);
+  \node[punt] (a) at (0,0.7) {}; \node[punt] (b) at (0,0) {}; \node[punt] (c) at (0,-0.7) {};
+  \node[punt] (p) at (3.2,0.7) {}; \node[punt] (q) at (3.2,0) {}; \node[punt] (r) at (3.2,-0.7) {};
+  \draw[fl] (a) -- (q); \draw[fl] (c) -- (r);
+  \node at (1.6,-1.8) {\small el punt del mig no té fletxa};
+  \end{scope}
+  \begin{scope}[xshift=7.5cm]
+  \draw[conjel] (0,0) ellipse (0.8 and 1.3); \draw[conjel] (3.2,0) ellipse (0.8 and 1.3);
+  \node[punt] (a) at (0,0.7) {}; \node[punt] (b) at (0,0) {}; \node[punt] (c) at (0,-0.7) {};
+  \node[punt] (p) at (3.2,0.7) {}; \node[punt] (q) at (3.2,0) {}; \node[punt] (r) at (3.2,-0.7) {};
+  \draw[fl] (a) -- (p); \draw[fl] (b) -- (p); \draw[fl] (b) -- (r); \draw[fl] (c) -- (q);
+  \node at (1.6,-1.8) {\small del punt del mig en surten dues};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{exemple}\label{ex:color}
+Continuem l'exemple \ref{ex:fruita}. Sigui $C$ el conjunt de colors
+$\{\text{verd},\text{groc}\}$ i $g\colon B\to C$ l'aplicació que dona el color
+de cada fruita. La composició $g\circ f\colon A\to C$ assigna a cada alumne el
+color de la seva fruita preferida:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[conjel] (0,0) ellipse (1.4 and 1.5);
+  \draw[conjel] (4.2,-0.1) ellipse (1.2 and 1.8);
+  \draw[conjel] (8.4,0) ellipse (1.3 and 1.1);
+  \node at (0,-1.9) {$A$}; \node at (4.2,-2.2) {$B$}; \node at (8.4,-1.9) {$C$};
+  \node[punt,label=left:{\small Anna}]  (a) at (0.6,0.8) {};
+  \node[punt,label=left:{\small Biel}]  (b) at (0.6,0) {};
+  \node[punt,label=left:{\small Carla}] (c) at (0.6,-0.8) {};
+  \node[punt,label={[label distance=-1pt]above:{\small poma}}]   (p) at (4.2,0.75) {};
+  \node[punt,label={[label distance=-1pt]above:{\small pera}}]   (q) at (4.2,-0.1) {};
+  \node[punt,label={[label distance=-1pt]above:{\small plàtan}}] (r) at (4.2,-0.95) {};
+  \node[punt,label=right:{\small verd}] (v) at (7.9,0.45) {};
+  \node[punt,label=right:{\small groc}] (y) at (7.9,-0.45) {};
+  \draw[fl] (a) -- (p); \draw[fl] (b) -- (p); \draw[fl] (c) -- (r);
+  \draw[fl] (p) -- (v); \draw[fl] (q) -- (v); \draw[fl] (r) -- (y);
+  \node at (2.3,1.4) {$f$}; \node at (6.1,1.4) {$g$};
+\end{tikzpicture}
+\end{center}
+Seguint les fletxes, $g\circ f$ envia l'Anna i en Biel a \emph{verd} i la
+Carla a \emph{groc}. Que \enquote{seguir les fletxes} sigui compondre no és una
+convenció del dibuix: és el teorema \ref{teo:avaluacio}.
+\end{exemple}
+
+\subsection*{Tornem a les bosses}
+
+Ara podem tancar el que va quedar obert al capítol \ref{cap:fletxes}. Una bossa
+és un conjunt, i una \enquote{cosa} de la bossa és un element global: el llapis
+de la bossa de l'Anna és la fletxa que l'assenyala des de $\Un$. Una
+correspondència entre bosses és una aplicació, i \enquote{la cosa que correspon
+al llapis} és el valor de l'aplicació en aquell element. Tot el que dèiem
+mirant a dins de les bosses es diu, doncs, amb fletxes.
+
+Al capítol \ref{cap:fletxes} vam arribar a la idea de conjunt abstracte
+pensant en una bossa mirada com la veuen les línies, i vam dir que per a cada
+cardinalitat en podíem escollir un com a model. El conjunt $\Un$, que hem escollit com a
+objecte terminal, és un model de conjunt amb un sol element global. Quan
+dibuixem un conjunt abstracte, les marques no tenen nom ni color:
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[conjel] (0,0) ellipse (1.0 and 0.75);
+  \node[punt] at (-0.45,0.2) {}; \node[punt] at (0.35,0.35) {}; \node[punt] at (0.1,-0.35) {};
+  \node at (0,-1.1) {\small un conjunt de tres punts};
+  \draw[conjel] (6.2,0) ellipse (1.2 and 0.75);
+  \node[punt] at (5.5,0.1) {}; \node[punt] at (6.1,0.35) {}; \node[punt] at (6.9,0.15) {};
+  \node[punt] at (6.4,-0.35) {}; \node[punt] at (5.7,-0.35) {};
+  \node at (6.2,-1.1) {\small un conjunt de cinc punts};
+\end{tikzpicture}
+\end{center}
+El dibuix no \emph{és} el conjunt: és una manera de recordar-ne la
+cardinalitat.\footnote{En la teoria clàssica de conjunts, els isomorfismes són exactament les
+aplicacions \emph{bijectives}, i per a conjunts finits $A\cong B$ vol dir que
+$A$ i $B$ tenen el mateix nombre d'elements, com les bosses. El teorema
+\ref{teo:iso-elements}, aplicat a l'estadi $\Un$, mostra que tot isomorfisme
+aparella els elements globals. El recíproc, que tota aplicació que aparella
+els elements globals sigui un isomorfisme, demana propietats de les
+aplicacions entre conjunts que encara no hem justificat.}
+
+\subsection*{Seccions i retraccions entre conjunts}
+
+Amb dibuixos és fàcil trobar aplicacions que es desfan per un costat i no per
+l'altre, com les accions $a$ i $e$ del teclat.
+
+\begin{exemple}
+Sigui $A$ un conjunt de dos punts i $B$ un de tres. En el dibuix, $s$ col·loca
+$A$ dins $B$ i $r$ el torna a plegar sobre $A$; seguint les fletxes es
+comprova que $r\circ s=\id_A$, però $s\circ r\neq\id_B$, perquè el punt de
+baix de $B$ no torna al seu lloc.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[conjel] (0,0) ellipse (0.8 and 1.0);
+  \draw[conjel] (3.5,0) ellipse (0.8 and 1.4);
+  \draw[conjel] (7,0) ellipse (0.8 and 1.0);
+  \node at (0,-1.5) {$A$}; \node at (3.5,-1.8) {$B$}; \node at (7,-1.5) {$A$};
+  \node[punt,label=left:{\small $x$}] (x) at (0,0.4) {};
+  \node[punt,label=left:{\small $y$}] (y) at (0,-0.4) {};
+  \node[punt] (p) at (3.5,0.8) {}; \node[punt] (q) at (3.5,0) {}; \node[punt] (r) at (3.5,-0.8) {};
+  \node[punt,label=right:{\small $x$}] (x2) at (7,0.4) {};
+  \node[punt,label=right:{\small $y$}] (y2) at (7,-0.4) {};
+  \draw[fl] (x) -- (p); \draw[fl] (y) -- (q);
+  \draw[fl] (p) -- (x2); \draw[fl] (q) -- (y2); \draw[fl] (r) -- (y2);
+  \node at (1.75,1.1) {$s$}; \node at (5.25,1.1) {$r$};
+\end{tikzpicture}
+\end{center}
+\end{exemple}
+
+\subsection*{Comptar aplicacions}
+
+Entre les bosses del capítol anterior vam comptar les correspondències:
+d'una bossa de tres coses a una de quatre n'hi havia $4\cdot4\cdot4$. Què en
+podem dir en el món de les aplicacions?
+
+Suposem que $A$ té $m$ elements globals i $B$ en té $n$. Per la separació
+global, una aplicació $A\to B$ queda determinada per l'element global de $B$
+que assigna a cada un dels de $A$. D'aquestes assignacions n'hi ha
+\[
+\underbrace{n\cdot n\cdots n}_{m\text{ vegades}}=n^m ,
+\]
+i per tant hi ha \emph{com a màxim} $n^m$ aplicacions de $A$ en $B$.
+
+Hi són totes? És a dir, cada assignació correspon a una aplicació? En els
+conjunts de sempre, sí, i per això entre bosses el recompte era exacte. Però
+amb els axiomes que tenim fins ara encara no ho podem demostrar: la separació
+global diu que dues aplicacions amb els mateixos valors són la mateixa, no que
+qualsevol tria de valors vingui d'una aplicació. Ho justificarem al capítol
+\ref{cap:comptar}. De moment, hi ha dos casos en què sí que podem assegurar
+quantes n'hi ha:
+\begin{itemize}
+\item si $B$ té exactament un element global $b$, hi ha exactament una
+aplicació de $A$ en $B$: existeix la constant $b\circ\bang_A$, i per la
+separació global és l'única;
+\item si $A$ és el conjunt inicial $\Zero$, hi ha exactament una aplicació de
+$\Zero$ en $B$, per la definició d'inicial. En particular, de $\Zero$ en
+$\Zero$ n'hi ha una, i per això en aquests recomptes es pren $0^0=1$.
+\end{itemize}
+Fixeu-vos que en el segon cas hem dit \enquote{el conjunt inicial}, i no
+\enquote{un conjunt sense elements globals}: amb els axiomes d'ara encara no
+sabem que siguin el mateix.
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+Al metro amb recorreguts, quins elements té Sants en l'estadi Sants amb dos
+trams com a màxim? Calculeu el valor en cadascun del trajecte $f$, de Sants a
+Entença.
+\end{exercici}
+
+\begin{solucio}
+Un element de Sants en l'estadi Sants és un recorregut que comença i acaba a
+Sants. Sense cap tram hi ha el de no moure's, $\id$; amb un tram no n'hi ha
+cap; amb dos trams hi ha $t\circ f$, anar a Entença i tornar. Els valors de $f$
+són $f\circ\id=f$ i $f\circ t\circ f$: dos elements d'Entença en l'estadi
+Sants, que són diferents perquè el bitllet ho registra tot. Al primer metro
+serien el mateix.
+\end{solucio}
+
+\begin{exercici}\label{exr:seccio-elements}
+Demostreu que una aplicació $f\colon A\to B$ té una secció si i només si, per a
+tot estadi $X$ i tot element $y\in_X B$, hi ha algun element $x\in_X A$ amb
+$f(x)=y$.
+\end{exercici}
+
+\begin{solucio}
+Si $s$ és una secció de $f$, és a dir, $f\circ s=\id_B$, i $y\in_X B$, prenem
+$x=s\circ y$: aleshores $f\circ x=f\circ s\circ y=\id_B\circ y=y$.
+Recíprocament, si es compleix la condició, l'apliquem a l'estadi $B$ i a
+l'element $\id_B$: hi ha $s\in_B A$ amb $f\circ s=\id_B$, i $s$ és una secció.
+Compareu-ho amb el teorema \ref{teo:iso-elements}: per tenir secció no cal que
+l'element $x$ sigui únic.
+\end{solucio}
+
+\begin{exercici}
+Sigui $A$ un conjunt amb tres punts, $a$, $b$ i $c$, i $B$ un conjunt amb dos
+punts, $0$ i $1$. Quantes
+aplicacions hi pot haver, com a màxim, de $A$ en $B$? I de $B$ en $A$? Hi ha
+algun isomorfisme entre $A$ i $B$?
+\end{exercici}
+
+\begin{solucio}
+De $A$ en $B$ n'hi ha com a màxim $2^3=8$, i de $B$ en $A$, com a màxim
+$3^2=9$, perquè per la separació global una aplicació queda determinada pels
+seus valors en els elements globals. No hi pot haver cap
+isomorfisme $f\colon A\to B$. En efecte, $f\circ a$, $f\circ b$ i $f\circ c$ són tres punts de $B$, que només
+en té dos; per tant, hi ha dos punts diferents $u$ i $v$ de $A$ amb
+$f\circ u=f\circ v$. Si $g$ fos una inversa de $f$, tindríem
+$u=g\circ f\circ u=g\circ f\circ v=v$, i $u$ i $v$ són punts diferents.
+\end{solucio}
+
+\begin{exercici}\label{exr:unic-cap-a-1}
+Demostreu que tota aplicació $f\colon X\to\Un$ és $\bang_X$, i que en
+particular tota aplicació $\Un\to\Un$ és la identitat.
+\end{exercici}
+
+\begin{solucio}
+Totes dues afirmacions són casos de la definició de conjunt terminal: només
+hi ha una aplicació $X\to\Un$, i l'hem anomenada $\bang_X$. Si $X=\Un$,
+aquesta única aplicació ha de ser $\id_\Un$, que sabem que existeix. Per tant,
+$\bang_\Un=\id_\Un$.
+\end{solucio}
+
+\begin{exercici}
+Sigui $f\colon X\to Y$ i $b$ un punt de $Y$. Demostreu que
+$(b\circ\bang_Y)\circ f=b\circ\bang_X$. Interpreteu el resultat.
+\end{exercici}
+
+\begin{solucio}
+Calculant amb fletxes: $(b\circ\bang_Y)\circ f=b\circ(\bang_Y\circ f)$, i
+$\bang_Y\circ f$ és una aplicació $X\to\Un$, que per l'exercici
+\ref{exr:unic-cap-a-1} és $\bang_X$. Per tant, el resultat és $b\circ\bang_X$.
+
+També ho podem comprovar amb elements globals. Per a tot element global $x$
+de $X$, el membre de
+l'esquerra val $(b\circ\bang_Y)(f(x))=b$, perquè una aplicació constant envia
+qualsevol punt a $b$ (proposició \ref{prop:constant}); el de la dreta també
+val $b$. Per l'axioma de separació global, les dues aplicacions són iguals.
+
+La interpretació és que una aplicació constant, composta per la dreta amb
+qualsevol altra, continua sent constant i amb el mateix valor.
+\end{solucio}
+
+\begin{exercici}
+Demostreu que si $X$ té algun punt, l'aplicació $\bang_X\colon X\to\Un$ té
+una secció.
+\end{exercici}
+
+\begin{solucio}
+Sigui $x\colon\Un\to X$ un punt. Aleshores $\bang_X\circ x$ és una aplicació
+$\Un\to\Un$ i, per tant, és $\id_\Un$. És a dir, $x$ és una secció de
+$\bang_X$. De fet, les seccions de $\bang_X$ són exactament els punts de $X$.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}
+Al teclat, siguin $a$ i $b$ les accions d'escriure una \emph{a} i una
+\emph{b}, i $e$ la d'esborrar. Trobeu un element del quadre de text que
+distingeixi l'acció $a\circ e$ de la identitat, i un altre que no les
+distingeixi. Expliqueu després per què cap element no deixa de distingir
+$a\circ e$ de $b\circ e$.
+\end{exercici}
+
+\begin{exercici}
+Quants elements té la bossa de l'Anna (llapis, goma, clau) en l'estadi
+\enquote{la bossa d'en Biel}? I en l'estadi \enquote{una bossa buida}? I en
+l'estadi \enquote{una bossa amb una sola cosa}?
+\end{exercici}
+
+\begin{exercici}
+Sigui $s\colon A\to B$ una aplicació amb retracció. Demostreu que $s$ no
+identifica elements: si $x,x'\in_X A$ i $s(x)=s(x')$, aleshores $x=x'$.
+(Ja ho vau demostrar al capítol \ref{cap:fletxes} amb un altre llenguatge.)
+\end{exercici}
+
+\begin{exercici}
+Demostreu que un conjunt $T$ és terminal si i només si té exactament un
+element en cada estadi, i que en aquest cas l'únic element de $T$ en l'estadi
+$T$ és $\id_T$.
+\end{exercici}
+
+\begin{exercici}
+Escriviu el dual d'aquest enunciat, que vau demostrar al capítol
+\ref{cap:fletxes}: \enquote{si $s$ té una retracció i $s\circ u=s\circ v$,
+aleshores $u=v$}. Demostreu-lo girant les fletxes en cada pas de la
+demostració.
+\end{exercici}
+
+\begin{exercici}
+Quin és el dual de l'enunciat \enquote{un objecte terminal té exactament un
+element en cada estadi}? És cert?
+\end{exercici}
+
+\begin{exercici}
+Sigui $X$ un conjunt i suposem que existeix una aplicació $X\to\Zero$.
+Demostreu que $X$ no té cap element global.
+\end{exercici}
+
+\begin{exercici}
+Expliqueu per què el teorema \ref{teo:zero-sense-punts} necessita l'axioma de
+no-degeneració. Què passa al primer metro?
+\end{exercici}
+
+\begin{exercici}
+Quins elements globals té cada parada del primer metro? Com seria el dibuix
+amb marques d'una parada i el d'un trajecte, i per què aquests dibuixos no
+ensenyen res? Per què al teclat no té sentit parlar d'elements globals?
+\end{exercici}
+
+\begin{exercici}
+Sigui $A$ un conjunt amb dos elements globals. Dibuixeu totes les maneres
+d'assignar a cada un d'ells un element global de $A$. Suposant que totes
+corresponen a aplicacions $A\to A$, com passa en els conjunts de sempre,
+quantes en són isomorfismes? Calculeu totes les composicions possibles entre
+elles i feu-ne una taula.
+\end{exercici}
+
+\begin{exercici}
+Sigui $f\colon\R\to\R$, $f(x)=2x+1$. Trobeu-ne la inversa i comproveu les dues
+igualtats de la definició d'isomorfisme. Feu el mateix amb $g(x)=x^3$.
+\end{exercici}
+
+\begin{exercici}
+Siguin $f,g\colon\R\to\R$ definides per $f(x)=|x|$ i $g(x)=\sqrt{x^2}$.
+Demostreu que $f=g$. Quin axioma feu servir?
+\end{exercici}
+
+\begin{exercici}
+Siguin $f\colon X\to Y$ i $g\colon Y\to Z$. Suposeu que $g\circ f$ és una
+aplicació constant. Ha de ser constant $f$? I $g$? Doneu exemples amb
+dibuixos.
+\end{exercici}
+
+\subsection*{Problemes de la lectura clàssica}
+
+\noindent\emph{Aquests problemes venen dels materials clàssics de batxillerat. Es
+resolen en la lectura clàssica, amb elements globals, i fan servir els nombres
+enters, racionals i reals de sempre.}
+
+\begin{exercici}
+Demostreu que $f\colon\R\setminus\{1\}\to\R\setminus\{3\}$,
+$f(x)=\dfrac{3x-1}{x-1}$, és un isomorfisme, donant-ne la inversa.
+\resposta{$f^{-1}(y)=\dfrac{y-1}{y-3}$.}
+\end{exercici}
+
+\begin{exercici}
+Siguin $f,g\colon\R\to\R$, $f(x)=x^2$ i $g(x)=2x+1$. Calculeu $g\circ f$,
+$f\circ g$, $f\circ(g\circ f)$ i $(f\circ f)\circ g$. És commutativa, la
+composició?
+\end{exercici}

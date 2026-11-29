@@ -1,0 +1,770 @@
+\chapter{Teories axiomàtiques}
+\label{cap:axiomes}
+
+Hem arribat al final del recorregut. Al llarg de setze capítols hem acceptat
+disset axiomes i n'hem deduït la resta: els elements i les parts, la lògica,
+les relacions i els quocients, els quantificadors, els nombres naturals, la
+inducció, l'infinit. Ara fem un pas enrere i mirem el que hem fet des de fora.
+
+Aquest capítol és diferent dels altres: no hi ha axiomes nous ni gairebé
+demostracions. Respon tres preguntes. Què és, exactament, una teoria
+axiomàtica? Com és la que hem construït: què hi hem suposat, i què hi hem
+demostrat? I com es compara amb les altres maneres de fonamentar la
+matemàtica?
+
+\section{Què és una teoria axiomàtica}
+
+\subsection*{Les regles del joc}
+
+La lògica diu com es dedueixen unes afirmacions d'unes altres. Però per
+començar a deduir calen algunes afirmacions de partida. Des que Euclides va
+escriure els \emph{Elements}, cap al 300~aC, d'aquestes afirmacions se'n diu
+\textbf{axiomes} o postulats. El primer postulat d'Euclides demana que es
+pugui traçar una recta des de qualsevol punt fins a qualsevol altre.
+
+Durant més de dos mil anys els axiomes es van entendre com a \emph{veritats
+evidents}. La matemàtica moderna els entén d'una altra manera: són les
+\emph{regles del joc}. Una teoria s'assembla als escacs. Si no acceptem que
+l'alfil es mou en diagonal, no juguem malament als escacs: juguem a un altre
+joc. Ningú no pregunta si la regla de l'alfil és \enquote{veritat}. Es
+pregunta què se'n segueix.
+
+\subsection*{Les peces d'una teoria}
+
+\begin{definicio}[Teoria axiomàtica]\label{def:teoria}
+Una \textbf{teoria axiomàtica} consta de:
+\begin{enumerate}
+\item unes \textbf{entitats primitives}: les coses de què parla la teoria,
+que no es defineixen;
+\item un \textbf{llenguatge} per parlar-ne: unes \emph{variables}, que
+designen aquestes entitats, i unes \textbf{frases bàsiques} que se'n poden dir
+(els \emph{predicats primitius}), entre les quals hi ha sempre la igualtat;
+\item uns \textbf{axiomes}: les afirmacions, escrites en aquest llenguatge,
+que s'accepten sense demostració;
+\item unes \textbf{regles de deducció}: les maneres permeses de passar d'unes
+afirmacions a unes altres.
+\end{enumerate}
+Un \textbf{teorema} de la teoria és una afirmació que es dedueix dels axiomes
+amb les regles. Una \textbf{definició} és una abreviatura: dona nom a una cosa
+que ja es pot dir en el llenguatge de la teoria.
+\end{definicio}
+
+Les quatre peces són necessàries, i responen tres preguntes.
+
+\emph{De què parlem, i com en parlem?} De les entitats primitives, amb el
+llenguatge. No es poden definir totes les paraules: definir-ne una vol dir
+explicar-la amb unes altres, i en algun lloc s'ha de començar. Les entitats
+primitives no tenen cap significat fora del que els axiomes en diuen. Als escacs, \enquote{alfil} no
+vol dir res més que \enquote{la peça que es mou així}. Amb les frases
+bàsiques, la igualtat, els connectius i els quantificadors s'escriuen totes
+les altres frases de la teoria: és el que s'anomena la \emph{lògica de primer
+ordre amb igualtat}.
+
+\emph{Què en sabem?} Els axiomes, i res més. En una demostració no es pot fer
+servir cap propietat de les coses de què parlem que no sigui un axioma o no
+se n'hagi deduït, per evident que sembli.
+
+\emph{Com raonem?} Amb les regles de deducció. Són les del capítol
+\ref{cap:demostracions}: les dels connectius i les quatre regles dels
+quantificadors. Les fem servir en el nostre llenguatge de cada dia, el català
+amb \enquote{per a tot}, \enquote{existeix} i \enquote{si\dots, aleshores};
+d'aquest llenguatge en què parlem \emph{sobre} la teoria se'n diu
+\textbf{metallenguatge}.
+
+\begin{exemple}[Una teoria petita]\label{ex:teoria-fletxes}
+Ja en coneixem una. Al capítol \ref{cap:fletxes} vam començar amb quatre
+axiomes, i durant tot aquell capítol no en vam tenir cap més.
+\begin{itemize}
+\item \emph{De què parla la teoria:} d'una sola mena d'entitats primitives
+(no definides), les \emph{fletxes}.
+\item \emph{El llenguatge:} una sola mena de variables, $f,g,h,\dots$, que
+designen fletxes.
+\item \emph{Predicats primitius:} tres, a més de la igualtat: \enquote{$a$ és el
+domini de $f$}, \enquote{$b$ és el codomini de $f$} i \enquote{$h$ és la
+composició de $f$ seguida de $g$}.
+\item \emph{Axiomes:} tota fletxa té un domini i un codomini; dues fletxes
+consecutives es componen; la composició és associativa; les identitats són
+neutres (axiomes \ref{ax:domcod}--\ref{ax:ident}).
+\item \emph{Dues definicions:} un \emph{objecte} és una fletxa que és el domini
+o el codomini d'alguna fletxa; i una fletxa $f\colon A\to B$ és un
+\emph{isomorfisme} si hi ha una $g\colon B\to A$ amb $g\circ f=\id_A$ i
+$f\circ g=\id_B$.
+\item \emph{Un teorema:} la inversa d'un isomorfisme és única.
+\end{itemize}
+En diem la \emph{teoria de les fletxes}.
+\end{exemple}
+
+\section{Models, consistència i independència}
+
+\subsection*{Un model és un món on els axiomes són certs}
+
+El llenguatge no vol dir res per si sol. Però el podem \emph{interpretar}:
+decidir què seran les fletxes, i què voldran dir el domini, el codomini i la
+composició, i mirar si, amb aquesta lectura, els axiomes es compleixen.
+
+\begin{definicio}[Model]\label{def:model}
+Un \textbf{model} d'una teoria és una interpretació del seu llenguatge en què
+tots els axiomes són certs.
+\end{definicio}
+
+El capítol \ref{cap:fletxes} acabava amb una secció que es deia \enquote{Quatre
+mons, les mateixes regles}. Eren quatre models de la teoria de les fletxes:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\small\begin{tabular}{@{}p{0.30\textwidth}p{0.20\textwidth}p{0.36\textwidth}@{}}
+\textbf{Model} & \textbf{Objectes} & \textbf{Fletxes entre dos objectes}\\\hline
+Metro sense recorreguts & les parades & exactament una\\
+Bosses & les bosses & cap, una o moltes\\
+Metro amb recorreguts & les parades & infinites\\
+Teclat & un de sol & infinites
+\end{tabular}
+\end{center}
+
+\begin{ideaclau}
+Un teorema val en \emph{tots} els models de la teoria, perquè només s'ha
+demostrat amb els axiomes. Demostrar-lo una vegada és demostrar-lo per als
+metros, per a les bosses, per al teclat i per a qualsevol altre model que
+algú trobi demà. Aquesta és la força del mètode axiomàtic.
+\end{ideaclau}
+
+\subsection*{Tres preguntes sobre una teoria}
+
+\begin{definicio}\label{def:consistent}
+\begin{itemize}
+\item Una teoria és \textbf{consistent} si no s'hi pot demostrar una afirmació
+i també la seva negació.
+\item Una afirmació és \textbf{independent} de la teoria si no s'hi pot
+demostrar ni refutar.
+\item Un axioma és \textbf{redundant} si es pot deduir dels altres.
+\end{itemize}
+\end{definicio}
+
+Totes tres qüestions es poden atacar amb models, i l'eina és la idea clau
+d'abans, llegida al revés: \emph{una afirmació que és falsa en algun model no
+pot ser un teorema}. Això val perquè les regles de deducció del capítol
+\ref{cap:demostracions} només porten de veritats a veritats: el que es
+dedueix dels axiomes és cert en tot model on els axiomes ho siguin.
+
+\begin{itemize}
+\item \textbf{Consistència.} Una teoria que té un model és consistent: en un
+model, una afirmació i la seva negació no poden ser certes alhora. La teoria
+de les fletxes és consistent, perquè té models.
+\item \textbf{Independència.} Per veure que una afirmació és independent n'hi
+ha prou de trobar un model on sigui certa i un altre on sigui falsa. Per
+exemple: \enquote{entre dos objectes hi ha com a màxim una fletxa}. És certa
+al metro sense recorreguts i falsa a les bosses. Per tant, amb els quatre
+axiomes no es pot demostrar ni refutar.
+\item \textbf{Redundància.} Per veure que un axioma \emph{no} és redundant
+n'hi ha prou d'un model on els altres axiomes siguin certs i aquell no. I per
+veure que \emph{sí} que ho és, cal deduir-lo dels altres.
+\end{itemize}
+
+\begin{exemple}\label{ex:nodeg-independent}
+L'axioma de no-degeneració (axioma \ref{ax:nodeg}) diu que el conjunt inicial
+i el terminal no són isomorfs. És redundant? No. Considerem el món més pobre
+que es pugui imaginar: un sol objecte i una sola fletxa, la seva identitat.
+Aquell objecte és terminal i inicial alhora; és el producte i la suma d'ell
+mateix amb ell mateix; és el seu propi conjunt d'aplicacions i el seu propi
+comptador. Aquest món compleix tots els nostres axiomes menys un: el de
+no-degeneració. Si aquest axioma es pogués deduir dels altres, hauria de ser
+cert també allà. No ho és. Sense ell, la teoria no podria demostrar ni tan
+sols que $\Vv\neq\Ff$.
+\end{exemple}
+
+Afegir un axioma a una teoria és \emph{descartar models}. Amb els quatre
+axiomes de les fletxes hi cabien els metros i el teclat. Al capítol
+\ref{cap:punts}, en demanar un objecte terminal i un d'inicial que no fossin
+isomorfs, en vam començar a descartar. Cada axioma nou ha anat estrenyent el
+cercle al voltant del món que volíem descriure: el dels conjunts i les
+aplicacions.
+
+\section{La teoria d'aquesta monografia}
+
+\subsection*{El llenguatge}
+
+És el de la teoria de les fletxes, i no hi hem afegit res en tota la monografia.
+Convé separar dos nivells. \emph{La teoria} parla d'\textbf{una sola mena
+d'entitats primitives}, no definides: les fletxes, que aquí anomenem
+\textbf{aplicacions}. \emph{El llenguatge} amb què en parlem, la lògica de
+primer ordre amb igualtat, té \textbf{una sola mena de variables},
+$f,g,h,\dots$, que designen fletxes. I té tres predicats primitius, els del domini, el codomini
+i la composició, amb els quals, i amb la igualtat, estan escrits els disset
+axiomes. Les fletxes són \emph{allò de què parlem}; les variables i els
+predicats, \emph{la manera de parlar-ne}.
+
+Tota la resta són definicions. Un \emph{conjunt} és una aplicació que fa de
+domini o de codomini: una identitat (capítol \ref{cap:fletxes}). Un
+\emph{element} de $A$ és una aplicació que arriba a $A$. \emph{Pertànyer} a
+una part és passar per un monomorfisme. Cap d'aquestes paraules no és
+primitiva.
+
+\subsection*{Els disset axiomes}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\small\begin{tabular}{@{}r@{\ \ }p{0.36\textwidth}p{0.39\textwidth}r@{}}
+ & \textbf{Axioma} & \textbf{Què dona} & \textbf{Cap.}\\\hline
+\ref{ax:domcod}--\ref{ax:ident} & Domini i codomini, composició, associativitat, neutralitat & el llenguatge de les fletxes & \ref{cap:fletxes}\\
+\ref{ax:terminal} & Conjunt terminal & els elements globals & \ref{cap:punts}\\
+\ref{ax:inicial} & Conjunt inicial & el conjunt buit & \ref{cap:punts}\\
+\ref{ax:nodeg} & No-degeneració & $\Zero\not\cong\Un$: la lògica no és trivial & \ref{cap:punts}\\
+\ref{ax:separacio} & Separació global & els elements globals distingeixen les aplicacions & \ref{cap:punts}\\
+\ref{ax:productes} & Productes & els parells; les aplicacions de diverses variables & \ref{cap:construccions}\\
+\ref{ax:sumes} & Sumes & les definicions per casos & \ref{cap:construccions}\\
+\ref{ax:repr} & Representació de les parts & les parts són predicats; la lògica & \ref{cap:caracteristiques}\\
+\ref{ax:sumes-disj} & Disjunció i estabilitat de les sumes & raonar per casos; el complement & \ref{cap:caracteristiques}\\
+\ref{ax:coequalitzadors} & Coequalitzadors & els quocients & \ref{cap:quocients}\\
+\ref{ax:efectivitat} & Efectivitat & tota equivalència és un nucli & \ref{cap:quocients}\\
+\ref{ax:eleccio} & Elecció & tot epimorfisme té secció & \ref{cap:imatges}\\
+\ref{ax:conj-aplicacions} & Exponencials (conjunts d'aplicacions) & el conjunt de parts; els quantificadors & \ref{cap:conj-aplicacions}\\
+\ref{ax:naturals} & Nombres naturals & la recursió; la inducció; l'infinit & \ref{cap:naturals}
+\end{tabular}
+\end{center}
+
+Es poden llegir en quatre blocs.
+\begin{itemize}
+\item \emph{El llenguatge} (1--4): què és compondre.
+\item \emph{Els conjunts més petits} (5--8): l'un, el zero, que són diferents,
+i que els elements globals ho veuen tot.
+\item \emph{Les construccions} (9--14 i 16): productes, sumes, parts,
+quocients i conjunts d'aplicacions. La majoria es caracteritzen per una
+propietat universal: no diuen de què està fet el conjunt nou, sinó quines
+aplicacions hi entren o en surten. Els altres axiomes (el 12 i el 14)
+n'estableixen propietats de compatibilitat.
+\item \emph{Els dos axiomes de mena diferent} (15 i 17): l'elecció, que afirma
+que una cosa existeix sense dir quina és, i els nombres naturals, que afirmen
+que hi ha un conjunt infinit.
+\end{itemize}
+
+\section{Què hem suposat i què hem demostrat}
+
+\subsection*{El que en altres llocs és un axioma}
+
+La presentació clàssica de la teoria de conjunts i de l'aritmètica postula
+moltes coses que aquí tenen un altre estatus. Val la pena fer-ne la llista,
+distingint tres casos: el que aquí també és un \emph{axioma}, però d'una
+altra forma (la representació de les parts); el que és una \emph{definició} o
+una construcció (el conjunt de parts); i el que és un \emph{teorema} (les
+propietats de Peano, la inducció, el bon ordre).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\small\begin{tabular}{@{}p{0.50\textwidth}p{0.42\textwidth}@{}}
+\textbf{Clàssicament es postula o es defineix\dots} & \textbf{Aquí és\dots}\\\hline
+que hi ha un conjunt sense elements & un teorema sobre el conjunt inicial (cap.~\ref{cap:punts})\\
+què és un parell ordenat & un teorema sobre el producte (teorema \ref{teo:parells})\\
+que un predicat defineix una part & la representació de les parts (cap.~\ref{cap:caracteristiques})\\
+les lleis de la lògica i les de les parts & teoremes sobre $\Dos$ (cap.~\ref{cap:veritat})\\
+que tot conjunt té un conjunt de parts & una definició: $\Parts(A)=\Dos^A$\\
+els postulats de Peano & el teorema \ref{teo:peano}\\
+el principi d'inducció & el teorema \ref{teo:induccio}\\
+el principi del bon ordre & el teorema \ref{teo:bon-ordre}\\
+què volen dir \enquote{per a tot} i \enquote{existeix} & dues aplicacions, $\forall_A$ i $\exists_A$ (cap.~\ref{cap:quantificadors})
+\end{tabular}
+\end{center}
+
+\subsection*{Un axioma que sobra}
+
+Al capítol \ref{cap:quocients} vam acceptar l'efectivitat: tota relació
+d'equivalència és el nucli del seu quocient. Al capítol \ref{cap:conj-parts},
+amb els conjunts de parts ja disponibles, la vam \emph{demostrar} (corol·lari
+\ref{cor:efectivitat-teorema}). En el vocabulari d'aquest capítol: l'axioma
+\ref{ax:efectivitat} és redundant.
+
+Per què el mantenim? Perquè un sistema d'axiomes no ha de ser el més curt
+possible, sinó el més clar. L'efectivitat fa falta al capítol
+\ref{cap:quocients}, i l'eina per demostrar-la no arriba fins tres capítols
+després; treure l'axioma obligaria a capgirar l'ordre de l'exposició. No és un
+cas rar. En la teoria ZFC, que veurem d'aquí a un moment, l'axioma de
+separació es dedueix del de reemplaçament, i tots els llibres els enuncien
+tots dos.
+
+De fet, se sap que la nostra llista té més redundàncies: la teoria general
+d'aquesta mena d'estructures demostra que, a partir dels productes, de la
+representació de les parts i dels exponencials, es poden construir les sumes
+i els quocients, amb les seves propietats. Nosaltres hem preferit introduir
+cada construcció quan feia falta, amb el seu axioma. Convé separar bé el que
+hem demostrat del que només citem:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\small\begin{tabular}{@{}p{0.50\textwidth}p{0.42\textwidth}@{}}
+\textbf{Redundància} & \textbf{Estatus}\\\hline
+L'efectivitat (axioma \ref{ax:efectivitat}) es dedueix dels altres axiomes:
+amb la separació global (axioma \ref{ax:separacio}) o, alternativament, amb
+els exponencials (axioma \ref{ax:conj-aplicacions}) &
+\emph{demostrat en aquesta monografia}: nota a l'axioma
+\ref{ax:efectivitat} amb la proposició \ref{prop:incl-globals}, per a la
+primera via; corol·lari \ref{cor:efectivitat-teorema}, per a la segona\\
+Les sumes, la seva disjunció i estabilitat, i els coequalitzadors (axiomes
+\ref{ax:sumes}, \ref{ax:sumes-disj} i \ref{ax:coequalitzadors}) es dedueixen
+dels productes, la representació de les parts i els exponencials &
+\emph{resultat extern, citat}: \emph{Conjunts}, observació 20.10, amb les
+referències que s'hi donen\\
+La no-degeneració (axioma \ref{ax:nodeg}) \emph{no} es dedueix dels altres &
+\emph{demostrat en aquesta monografia}: exemple \ref{ex:nodeg-independent}\\
+L'elecció (axioma \ref{ax:eleccio}) \emph{no} es dedueix dels altres, si
+la teoria és consistent &
+\emph{resultat extern, citat}: D.~M.~Roberts, \emph{The weak choice
+principle WISC may fail in the category of sets} (2015, arXiv:1311.3074),
+demostra que, si la teoria és consistent, ni tan sols un principi més feble
+que l'elecció es dedueix dels altres axiomes, en la formulació de la secció
+següent; no el fem servir enlloc\footnotemark
+\end{tabular}
+\end{center}
+\footnotetext{Està previst que una pròxima versió de \emph{Conjunts} tracti
+la independència de l'axioma d'elecció, amb el treball de Roberts com a
+ampliació. Aleshores la remissió serà a aquell volum, com la resta de les
+d'aquest capítol.}
+
+Les dues demostracions de la redundància de l'efectivitat són independents
+pel que fa al recurs principal: l'una fa servir la separació global, i
+l'altra, els exponencials. Sense cap d'aquestes dues propietats,
+l'efectivitat no es dedueix dels axiomes \ref{ax:domcod}--\ref{ax:nodeg} i
+\ref{ax:productes}--\ref{ax:coequalitzadors}: ho mostra un contraexemple, el
+dels girs de quatre temps, que no descrivim aquí.\footnote{Està previst que una
+pròxima versió de \emph{Conjunts} inclogui aquest model, amb la comprovació
+dels axiomes. Aleshores la remissió serà a aquell volum.} Per això l'axioma és
+necessari en el punt on apareix, al capítol \ref{cap:quocients}, abans de
+disposar dels exponencials.
+
+\subsection*{Dos axiomes que no s'han de confondre}
+
+La separació global i l'elecció tenen en comú que parlen d'\emph{existència},
+i és fàcil barrejar-les. Fan feines diferents.
+\begin{itemize}
+\item La \textbf{separació global} (axioma \ref{ax:separacio}) diu que dues
+aplicacions que coincideixen en tots els elements globals són iguals. És el
+pont amb la lectura clàssica: permet comprovar les coses element per element.
+\item L'\textbf{elecció} (axioma \ref{ax:eleccio}) diu que tot epimorfisme té
+una secció: que es pot triar un representant de cada classe, tots alhora.
+\end{itemize}
+El criteri d'aquesta monografia, enunciat al prefaci, ha estat demostrar amb
+fletxes i elements en qualsevol estadi, i recórrer a aquests dos axiomes només
+quan calia, dient-ho. Primer, un balanç per temes.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\small\begin{tabular}{@{}p{0.47\textwidth}p{0.46\textwidth}@{}}
+\textbf{Demostrat amb fletxes, sense cap dels dos} & \textbf{Amb un dels dos, declarat}\\\hline
+les taules de veritat i les lleis de la lògica & $\Dos$ té exactament dos elements globals (sep.~global)\\
+els quocients i l'efectivitat & tot epimorfisme és un quocient del seu parell nucli (sep.~global)\\
+la imatge i la factorització en epimorfisme i monomorfisme, en la construcció del cap.~\ref{cap:quantificadors} (la del cap.~\ref{cap:imatges} fa servir la sep.~global); les adjuncions dels quantificadors & tot quocient té una secció (elecció)\\
+Peano, la inducció i la inducció completa & el mínim d'una part de $\N$ com a element global (sep.~global)\\
+l'ordre total de $\N$ i el bon ordre & el principi dels calaixos (sep.~global)\\
+$\N+\N\cong\N$ i el teorema de Cantor & un epimorfisme $A\to B$ dona $\lvert B\rvert\le\lvert A\rvert$ (elecció)
+\end{tabular}
+\end{center}
+
+Una precaució sobre la columna de la dreta. Que \emph{la demostració que hem
+triat} faci servir un axioma no vol dir que \emph{el resultat} en depengui:
+pot haver-hi un altre camí que l'eviti. La factorització en un epimorfisme seguit d'un monomorfisme n'és un
+exemple: la primera demostració feia servir la separació global, i la
+segona no.
+
+I ara, el registre resultat per resultat: on entra cada un dels dos axiomes,
+i si es coneix un camí que l'evita. (SG: separació global; E: elecció.)
+
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{xltabular}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.27\textwidth}c>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{0.24\textwidth}@{}}
+\textbf{Resultat} & & \textbf{On entra l'axioma} & \textbf{Camí que l'evita}\\\hline
+\endhead
+Teorema \ref{teo:sense-globals} & SG & dues aplicacions que surten d'un
+conjunt sense elements globals coincideixen en tots & cap: l'enunciat parla
+d'elements globals\\
+Corol·laris \ref{cor:globals-suma}, \ref{cor:dos-elements} i \ref{cor:setze}
+& SG & pel teorema \ref{teo:sense-globals} & cap\\
+Proposicions \ref{prop:mono-injectiva}, \ref{prop:incl-globals},
+\ref{prop:epi-exhaustiva}, \ref{prop:rst-globals}; corol·lari
+\ref{teo:bijectiva-iso}; teoremes \ref{teo:quantificadors} i
+\ref{teo:negacio-quant}; teorema \ref{teo:grafs}, apartat (3) & SG & l'enunciat
+compara una propietat amb la seva comprovació sobre elements globals & cap:
+són la lectura clàssica\\
+Proposició \ref{prop:unio}, afirmació sobre els elements globals & SG & pel
+corol·lari \ref{cor:dos-elements}: els dos valors són $\Vv$ o $\Ff$ & cap:
+l'enunciat parla d'elements globals\\
+Teorema \ref{teo:classes}, apartat (3) & SG & pel teorema
+\ref{teo:sense-globals} & ---\\
+Proposicions \ref{prop:quoc-punts-repres} i \ref{prop:imatge-globals} & SG &
+per la proposició \ref{prop:epi-exhaustiva} & cap\\
+Nota a l'axioma \ref{ax:efectivitat} & SG & estén als altres estadis el que
+es comprova amb les classes & corol·lari \ref{cor:efectivitat-teorema}\\
+Teorema \ref{teo:factoritzacio}, apartat (2) & SG & comprova que el quocient
+del nucli dona un monomorfisme & només en part: el corol·lari
+\ref{cor:factoritzacio-estructural} dona la factorització, però no que el
+quocient del nucli sigui la imatge\\
+Corol·lari \ref{cor:imatge-existeix}, i els resultats del capítol
+\ref{cap:imatges} que parlen de la imatge (proposició
+\ref{prop:factoritzacio-unica}, teoremes \ref{teo:epi-imatge-total} i
+\ref{teo:adjuncio}, corol·lari \ref{cor:adjuncio}) & SG & heretat: la imatge
+hi és la del teorema \ref{teo:factoritzacio} & teorema
+\ref{teo:imatge-quantificadors} i corol·lari
+\ref{cor:factoritzacio-estructural}: la imatge existeix sense SG, i les
+demostracions valen igual\\
+Teorema \ref{teo:epi-regular} i corol·lari \ref{cor:particions-epis} & SG &
+heretat del teorema \ref{teo:factoritzacio}, apartat (2); el corol·lari, a
+més, per la proposició \ref{prop:epi-exhaustiva} & estabilitat dels
+epimorfismes per imatge inversa; no desenvolupat\\
+La divisibilitat és un ordre (capítol \ref{cap:ordres}) & SG & per la
+proposició \ref{prop:rst-globals} & eliminació de l'existencial; no
+desenvolupat\\
+Proposició \ref{prop:inclusio-ordre}, segona afirmació, i corol·lari
+\ref{cor:tricotomia}, afirmació sobre els elements globals & SG & per la
+proposició \ref{prop:unio} i el corol·lari \ref{cor:globals-suma} & cap:
+parlen d'elements globals\\
+Corol·lari \ref{cor:bon-ordre} & SG & passa d'una part no inicial a un
+element global & cerca acotada per recursió; no desenvolupat\\
+Lema \ref{lem:injectiva-no-fitada}, teorema \ref{teo:calaixos} i corol·lari
+\ref{cor:cardinal-unic} & SG & lectura clàssica, per a tots els elements
+globals: mínim d'una part de $\N$ (corol·lari \ref{cor:bon-ordre}) i lectura
+dels quantificadors & cap: parlen d'elements globals; la versió en un estadi
+qualsevol és la finitud interna (\emph{Conjunts}, capítol 9), citada\\
+Lema \ref{lem:treure-un} i teorema \ref{teo:N-dedekind}, apartats (2) i
+(3) & SG & lectura clàssica: injectiva vol dir monomorfisme, i es distingeixen
+casos sobre elements globals & cap: parlen d'elements globals\\
+Teorema \ref{teo:schroder-bernstein} (citat) & SG & última comprovació de la
+prova de \emph{Conjunts}, §11.2 & ---\\
+Teorema \ref{teo:NxN} (citat) & SG & la prova de \emph{Conjunts},
+proposició 10.4, comprova sobre elements globals que l'enumeració diagonal és
+exhaustiva & ---\\
+Teorema \ref{teo:amb-eleccio} & E & secció d'un quocient & cap: és
+equivalent a l'axioma\\
+Observació \ref{obs:eleccio-cardinals} & E & secció d'un epimorfisme & ---\\
+«Tot conjunt infinit és infinit de Dedekind» (nota al teorema
+\ref{teo:N-dedekind}) & E & resultat citat & ---
+\end{xltabular}}
+
+Tots els altres teoremes, proposicions i corol·laris de la monografia es
+demostren sense cap dels dos axiomes.
+
+\subsection*{Dues lògiques}
+
+Hi ha una última distinció que ara es pot fer amb precisió. Les demostracions
+de la monografia s'han escrit en el metallenguatge, amb la lògica de sempre. Però al
+capítol \ref{cap:veritat} vam construir una altra cosa: una lògica
+\emph{dins} la teoria, on els valors de veritat són els elements de $\Dos$,
+els connectius són aplicacions, i els quantificadors també. La primera és la
+lògica \emph{amb què} raonem; la segona, una lògica \emph{sobre la qual}
+raonem. Que les dues tinguin les mateixes lleis no era obligat: és un teorema
+sobre el món dels conjunts.
+
+\section{Primera comparació: la teoria de Lawvere}
+
+La teoria d'aquesta monografia no és nova. La va proposar el matemàtic
+nord-americà F.~William Lawvere el 1964, en un article titulat
+\emph{Una teoria elemental de la categoria dels conjunts}. Se la coneix per
+les sigles en anglès, \textbf{ETCS}. La idea de Lawvere era que els conjunts
+es poden caracteritzar sense dir de què estan fets, només per com es componen
+les aplicacions entre ells.
+
+El que hem fet aquí segueix la llista d'axiomes de \emph{Conjunts}, més
+explícita i més pedagògica que la de Lawvere. Quan diem que és ETCS, ens
+referim a la formulació que avui és habitual, i que és la que \emph{Conjunts}
+compara axioma per axioma amb la seva llista (§20.2 i observació 20.10): un
+món d'aplicacions amb productes, exponencials i representació de les parts,
+on els elements globals separen les aplicacions, amb nombres naturals i amb
+elecció. La comparació té dues direccions. Que els axiomes d'aquesta
+formulació són axiomes o teoremes de la nostra teoria es demostra amb el que
+hem fet. Que els axiomes nostres que aquella formulació no postula se'n
+dedueixen és un resultat citat, llevat de l'efectivitat, que \emph{Conjunts}
+deixa sense demostrar i que aquí és el corol·lari
+\ref{cor:efectivitat-teorema}. Aquesta formulació és del mateix Lawvere: és el resum
+d'axiomes del llibre que va escriure amb R.~Rosebrugh, \emph{Sets for
+Mathematics} (2003), i la nostra llista la segueix gairebé axioma per axioma.
+La llista de l'article de 1964 és una mica diferent. No postula la
+representació de les parts ni l'efectivitat, que hi són teoremes demostrats
+amb l'elecció; en canvi, postula tres propietats dels elements que aquí són
+teoremes (teorema \ref{teo:sense-globals}, corol·lari \ref{cor:globals-suma}
+i teorema \ref{teo:v-diferent-f}). Cada una de les dues llistes es pot deduir
+de l'altra; no ho fem aquí. Lawvere escrivia en el llenguatge de la
+teoria de categories; nosaltres hem evitat aquest vocabulari, però el
+diccionari és curt.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\small\begin{tabular}{@{}p{0.44\textwidth}p{0.48\textwidth}@{}}
+\textbf{En aquesta monografia} & \textbf{En teoria de categories}\\\hline
+el món de les aplicacions & una categoria\\
+conjunt terminal, conjunt inicial & objecte terminal, objecte inicial\\
+element en l'estadi $X$ & element generalitzat\\
+representació de les parts per $\Dos$ & classificador de subobjectes\\
+exponencial $B^A$ & objecte exponencial\\
+els nombres naturals, amb la recursió & objecte de nombres naturals\\
+separació global & la categoria és \emph{ben apuntada}
+\end{tabular}
+\end{center}
+
+D'una categoria amb productes, classificador de subobjectes i exponencials se'n
+diu, en essència, un \emph{topos}. Amb aquest nom, la nostra teoria es diu en una ratlla: és
+la d'un \emph{topos ben apuntat, amb objecte de nombres naturals i elecció}.
+La nostra llista és més llarga que la de Lawvere, perquè conté axiomes
+redundants que fan l'exposició més planera; que totes dues descriuen la
+mateixa teoria és un resultat que citem, no que hàgim demostrat.
+
+Per què aquest punt de vista? Perquè descriu els conjunts tal com la
+matemàtica els fa servir. El que importa de cada objecte és el seu
+\emph{paper}: $\N$ és el comptador universal; $\Dos$, el conjunt dels valors
+de veritat; $A\times B$, el conjunt que fa que donar una aplicació cap a ell
+sigui donar-ne dues. I els teoremes que se'n demostren no depenen de cap
+manera concreta de \enquote{fabricar} aquests objectes.
+
+\section{Segona comparació: la teoria ZFC}
+
+\subsection*{Un altre llenguatge}
+
+La teoria de conjunts més coneguda és la de Zermelo i Fraenkel amb l'axioma
+d'elecció, \textbf{ZFC}, formulada entre 1908 i 1930. És la que hi ha darrere
+dels llibres de text quan escriuen $x\in A$. També parla d'una sola mena
+d'entitats primitives, els \textbf{conjunts}; el seu llenguatge té també
+una sola mena de variables, $x,y,z,\dots$, que designen conjunts, i un sol
+predicat primitiu, la \textbf{pertinença}: \enquote{$x$ pertany a $y$}. Tot és un conjunt, i els
+elements d'un conjunt són també conjunts.
+
+Els seus axiomes diuen, en resum:
+\begin{itemize}
+\item \emph{extensionalitat:} dos conjunts amb els mateixos elements són el
+mateix;
+\item \emph{parell, unió, parts:} amb conjunts donats se'n poden formar
+d'altres;
+\item \emph{infinit:} hi ha un conjunt infinit;
+\item \emph{separació:} una propietat talla una part de qualsevol conjunt;
+\item \emph{reemplaçament:} la imatge d'un conjunt per una correspondència
+definida per una fórmula és un conjunt;
+\item \emph{regularitat:} no hi ha cadenes infinites
+$\dots\in x_2\in x_1\in x_0$;
+\item \emph{elecció.}
+\end{itemize}
+
+\subsection*{Les dues teories, de costat}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\small\begin{tabular}{@{}p{0.24\textwidth}p{0.34\textwidth}p{0.34\textwidth}@{}}
+ & \textbf{ZFC} & \textbf{Aquesta monografia}\\\hline
+Entitats primitives & els conjunts & les aplicacions (les fletxes)\\
+Variables del llenguatge & d'una sola mena: $x,y,z,\dots$ & d'una sola mena: $f,g,h,\dots$\\
+Predicats primitius & \enquote{$x$ pertany a $y$} & domini, codomini, composició\\
+Un conjunt és\dots & l'entitat primitiva & una aplicació identitat\\
+Una aplicació és\dots & un conjunt de parells & l'entitat primitiva\\
+Un element és\dots & un altre conjunt & una aplicació $\Un\to A$\\
+Un parell $(a,b)$ és\dots & el conjunt $\{\{a\},\{a,b\}\}$ & un element del producte\\
+Dos conjunts tenen la mateixa mida si\dots & hi ha una bijecció & hi ha un isomorfisme\\
+El nombre $2$ és\dots & el conjunt $\{\emptyset,\{\emptyset\}\}$ & un element global de $\N$\\
+Té sentit preguntar si $2\in3$? & sí, i la resposta és que sí & no: tots dos són elements de $\N$\\
+Les parts d'un conjunt & un axioma & una construcció: $\Dos^A$\\
+La inducció & un teorema & un teorema
+\end{tabular}
+\end{center}
+
+La fila del $2\in3$ diu molt. En ZFC, per poder dir que \emph{tot} és un
+conjunt, els nombres s'han de fabricar amb conjunts, i la fabricació deixa
+rastres: propietats que són certes per la manera com s'ha fet i que ningú no
+fa servir mai. En la teoria estructural no hi ha res a fabricar, perquè un
+objecte queda determinat pel seu paper. A canvi, mai no parlem d'\enquote{el}
+conjunt dels nombres naturals, sinó d'\enquote{un}: qualsevol altre que faci
+el mateix paper li és isomorf, i amb això n'hi ha prou.
+
+Per a tota la matemàtica d'aquesta monografia, i per a la de qualsevol batxillerat
+i de la major part d'una carrera, les dues teories fan la mateixa feina: els
+parells, les parts, les aplicacions, els quocients i els nombres es comporten
+igual en totes dues.
+
+\subsection*{No són la mateixa teoria}
+
+Però no són la mateixa teoria. Per dir-ho bé cal anar amb compte, perquè
+\emph{les dues teories no parlen la mateixa llengua}: l'una parla de fletxes
+i de composició, l'altra de conjunts i de pertinença. No es poden posar les
+dues llistes d'axiomes de costat i mirar quina conté l'altra: cap axioma de
+l'una no és ni tan sols una frase de l'altra. És com comparar dos llibres
+escrits en idiomes diferents: abans de comparar-los, cal traduir.
+
+I es pot traduir, en tots dos sentits.
+\begin{itemize}
+\item \emph{De la nostra teoria a ZFC.} Dins de ZFC es pot dir què és una
+funció (un conjunt de parells) i què és compondre. Amb aquesta traducció, els
+nostres disset axiomes es converteixen en teoremes de ZFC, i per tant tot el
+que nosaltres demostrem, un cop traduït, també s'hi demostra.
+\item \emph{De ZFC a la nostra teoria.} També es pot traduir la pertinença
+al llenguatge de les fletxes. Però amb aquesta traducció no tots els axiomes
+de ZFC es converteixen en teoremes nostres. El que falla és l'axioma de
+\emph{reemplaçament}.
+\end{itemize}
+En aquest sentit, i només en aquest, es diu que ZFC és \enquote{més forta}:
+no perquè la seva llista d'axiomes contingui la nostra, sinó perquè, un cop
+traduïdes, demostra tot el que nosaltres demostrem i algunes coses més.
+
+Al final del capítol anterior n'hem vist un exemple. Sabem construir
+\[
+\N,\quad\Parts(\N),\quad\Parts(\Parts(\N)),\quad\Parts(\Parts(\Parts(\N))),\ \dots
+\]
+cada un d'aquests conjunts. El que els nostres axiomes no permeten demostrar
+és que hi hagi una família que els reculli tots alhora, un per a cada nombre
+natural. El reemplaçament serveix exactament per a això: per reunir en un
+conjunt totes les construccions que dona una regla, encara que no tinguem
+d'entrada cap conjunt que les contingui.
+
+Els resultats precisos són teoremes \emph{sobre} les teories, que citem sense
+demostrar-los:
+\begin{itemize}
+\item la nostra teoria és equiconsistent amb la \emph{teoria de Zermelo
+acotada amb elecció} (BZC): la que s'obté de ZFC traient-ne el reemplaçament i
+limitant la separació a les fórmules en què tots els quantificadors recorren
+els elements d'un conjunt ja donat;
+\item si a la nostra teoria s'hi afegeix un principi equivalent al
+reemplaçament, que \emph{Conjunts} anomena \emph{substitució
+estructural}, s'obté una teoria equiconsistent amb ZFC.
+\end{itemize}
+Dues teories són \textbf{equiconsistents} si la consistència de cadascuna
+implica la de l'altra. Aquí es justifica construint models: amb els conjunts
+i les funcions d'un model de BZC es fa un model de la nostra teoria, i de tot
+model de la nostra teoria se'n construeix un de BZC. Totes dues teories
+s'entenen com a teories de primer ordre, i els resultats es demostren des de
+fora, amb la lògica clàssica. L'enunciat precís i les fonts són a
+\emph{Conjunts}, lema 19.17 i observacions 19.3 i 20.8, que segueix l'article
+de M.~Shulman \emph{Comparing Material and Structural Set Theories} (2019):
+els corol·laris 8.51 i 8.53 d'aquell article diuen, respectivament, que ETCS
+i BZC són equiconsistents, i que ETCS amb el reemplaçament estructural és
+equiconsistent amb ZFC.
+
+\section{Els límits}
+
+\subsection*{La consistència és relativa}
+
+La nostra teoria és consistent? Hem dit que una teoria amb un model ho és. I
+de models en tenim: els conjunts i les aplicacions de la matemàtica de sempre
+compleixen els disset axiomes. Però aquests conjunts \enquote{de sempre} són
+els de ZFC. El que sabem, doncs, és condicional: \emph{si ZFC és consistent,
+la nostra teoria també}. I ZFC, ho és? Ningú no hi ha trobat mai cap
+contradicció. Però si ZFC és consistent, no pot demostrar ella mateixa que ho
+és.
+
+És el \emph{segon teorema d'incompletesa}, que Kurt Gödel va demostrar el
+1931: una teoria consistent, amb axiomes efectivament enumerables i prou
+capacitat per formalitzar una part suficient de l'aritmètica, no pot demostrar
+l'enunciat que, formalitzat dins d'ella mateixa de la manera habitual, expressa
+la seva pròpia consistència. Les tres condicions són hipòtesis del teorema, i
+no val per a qualsevol teoria consistent. Això no prohibeix demostrar la consistència d'una
+teoria: es pot fer des d'una altra de més forta, i aleshores el resultat és
+relatiu a aquesta, i la pregunta es trasllada. El primer teorema
+d'incompletesa diu una cosa més: en una teoria així sempre hi ha afirmacions
+independents, que no s'hi poden demostrar ni refutar.
+
+La hipòtesi del continu, del capítol anterior, és independent de ZFC, però
+per un altre camí: ho van establir Gödel, que el 1940 va demostrar que no s'hi
+pot refutar, i Paul Cohen, que el 1963 va demostrar que no s'hi pot
+demostrar. És un resultat diferent dels teoremes generals d'incompletesa.
+
+Això no és un fracàs del mètode axiomàtic. És un teorema sobre fins on arriba,
+i és un dels resultats més profunds de la matemàtica del segle~XX.
+
+\subsection*{La mida}
+
+Hi ha un segon límit, que ja hem tocat. El teorema de Cantor diu que no hi ha
+un conjunt de tots els conjunts, ni un cardinal més gran que tots. Qualsevol
+teoria de conjunts descriu un univers que no es pot abastar des de dins: per
+gran que sigui un conjunt, n'hi ha de més grans. El que depèn dels axiomes no
+és quants passos es poden fer d'un en un, sinó \emph{quines famílies de
+construccions repetides es poden reunir en un sol conjunt}. Els nostres disset
+axiomes permeten fer cada construcció, i moltes de molt grans. El que no
+tenen és el principi de reemplaçament, que és el que permet reunir-les quan
+no hi ha, d'entrada, cap conjunt que les contingui totes. ZFC el té, i per
+això hi ha conjunts que en ZFC existeixen i que amb els nostres axiomes no es
+pot demostrar que existeixin.
+
+\section{Per continuar}
+
+El llenguatge de fletxes que hem fet servir no és exclusiu dels conjunts.
+Isomorfisme, producte, suma, propietat universal: les mateixes paraules tenen
+sentit en geometria, en àlgebra i en informàtica. La disciplina que les
+estudia en general és la \textbf{teoria de categories}, i la que estudia la
+lògica des d'aquest punt de vista, la \textbf{lògica categòrica}. Ja en
+coneixeu les primeres idees.
+
+Aquesta monografia és la porta d'entrada a la col·lecció \emph{logcat}, del
+projecte aprendes. Qui vulgui continuar hi trobarà, en aquest ordre:
+\begin{itemize}
+\item \emph{Conjunts}: la teoria d'aquesta monografia a nivell universitari,
+amb totes les demostracions que aquí hem citat, la finitud interna, els
+ordinals i la comparació detallada amb ZFC;
+\item \emph{Categories}: el llenguatge general de les fletxes, des de les
+definicions bàsiques fins als topos;
+\item \emph{Lògica~I}: les regles de deducció del capítol
+\ref{cap:demostracions}, estudiades com a objecte matemàtic.
+\end{itemize}
+Les referències bibliogràfiques són en aquests llibres.
+
+\begin{ideaclau}
+Una teoria axiomàtica no diu què són les coses: diu què se'n pot afirmar. La
+d'aquesta monografia parla de conjunts sense dir mai de què estan fets, i tot el
+que n'hem demostrat és cert en qualsevol món on les aplicacions es componguin
+segons disset regles. Raonar amb fletxes ha estat això: no mirar dins dels
+objectes, sinó entre ells.
+\end{ideaclau}
+
+% ---------------------------------------------------------------------
+\section{Qüestions per pensar}
+
+\begin{exercici}
+Preneu un joc que conegueu bé (els escacs, el parxís, un joc de cartes).
+Quines en serien les entitats primitives i les frases bàsiques, quins els axiomes
+i què seria un teorema? Poseu-ne un exemple.
+\end{exercici}
+
+\begin{exercici}
+En la teoria de les fletxes (axiomes \ref{ax:domcod}--\ref{ax:ident}),
+decidiu si cadascuna d'aquestes afirmacions és un teorema, és refutable o és
+independent, fent servir els quatre models del capítol \ref{cap:fletxes}: (a)
+\enquote{la composició de dos isomorfismes és un isomorfisme}; (b)
+\enquote{tota fletxa és un isomorfisme}; (c) \enquote{hi ha almenys dos
+objectes}.
+\end{exercici}
+
+\begin{exercici}
+Trobeu almenys tres teoremes d'aquesta monografia la demostració dels quals fa
+servir l'axioma de no-degeneració, directament o a través d'un altre resultat.
+Què passaria amb la lògica del capítol \ref{cap:veritat} si $\Vv=\Ff$?
+\end{exercici}
+
+\begin{exercici}
+Als llibres clàssics, el principi d'inducció és un postulat. Aquí és un
+teorema. Quin axioma fa la seva feina? Expliqueu amb les vostres paraules per
+què és la \emph{unicitat} de l'aplicació definida per recursió la que dona
+la inducció.
+\end{exercici}
+
+\begin{exercici}
+L'axioma d'efectivitat és redundant, i el de no-degeneració no ho és. Com
+s'ha demostrat cadascuna de les dues coses? Per què els dos mètodes són tan
+diferents?
+\end{exercici}
+
+\begin{exercici}
+En la teoria ZFC, el parell ordenat es defineix com
+$(a,b)=\{\{a\},\{a,b\}\}$. Quina propietat ha de tenir aquesta definició
+perquè serveixi? Per què aquí no ens ha calgut cap definició d'aquesta mena?
+\end{exercici}
+
+\begin{exercici}
+Feu una taula de dues columnes amb cinc nocions dels capítols
+\ref{cap:caracteristiques} i \ref{cap:veritat}: a l'esquerra, la noció lògica
+(per exemple, la conjunció), i a la dreta, la noció corresponent per a les
+parts (la intersecció). Quin és el lligam entre totes dues?
+\end{exercici}
+
+\begin{exercici}
+Trieu tres resultats d'aquesta monografia en què s'hagi fet servir la separació
+global, i trobeu tots els llocs on s'ha fet servir l'elecció, que són pocs
+(busqueu les notes al peu i la secció \enquote{Què hem suposat i què hem
+demostrat}).
+Per a cadascun, digueu si en depenia l'enunciat o només la demostració
+triada.
+\end{exercici}
+
+% Ajust de paginació: que el final d'aquest exercici no quedi sol en una pàgina.
+\enlargethispage{4\baselineskip}
+\begin{exercici}
+\enquote{Si ZFC és consistent, la nostra teoria també.} Expliqueu aquesta
+frase a algú que no hagi llegit el capítol. Què podem justificar sobre la
+consistència de la nostra teoria a partir de ZFC? Per què aquesta
+justificació és relativa?
+\end{exercici}

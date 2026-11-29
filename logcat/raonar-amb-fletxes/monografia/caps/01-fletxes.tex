@@ -1,0 +1,959 @@
+\chapter{Fletxes}
+\label{cap:fletxes}
+
+Hi ha dues maneres de conèixer una cosa. Podem obrir-la i mirar de què està
+feta per dins, o bé podem observar com es relaciona amb les altres. La
+presentació clàssica dels conjunts fa el primer: un conjunt és un contenidor,
+i el coneixem pel que hi ha a dins. Aquí farem el segon. No començarem
+dibuixant contenidors ni parlant d'elements; començarem parlant de
+\textbf{fletxes}, i deixarem que la resta de coses quedin descrites per
+elles. En aquest capítol coneixerem quatre mons molt diferents que es
+descriuen amb fletxes, i en cap d'ells no ens caldrà dir què és un conjunt ni
+què és un element. Cap al final del capítol, amb les bosses, tindrem una primera idea
+intuïtiva del que és un conjunt. Els axiomes que la fan precisa arribaran al
+capítol següent, i quan hi apareguin elements, cada element serà una fletxa.
+
+\section{Un metro: pujar i baixar}
+
+Imagineu una línia de metro.
+\begin{center}
+\begin{tikzpicture}[lloc/.style={inner sep=4pt,font=\small}]
+  \node[lloc] (S) at (0,0) {Sants};
+  \node[lloc] (E) at (2.7,0) {Entença};
+  \node[lloc] (H) at (5.4,0) {Hospital};
+  \node[lloc] (P) at (8.1,0) {Provença};
+  \node[lloc] (D) at (10.8,0) {Diagonal};
+  \draw[fl] ([yshift=2.5pt]S.east) -- ([yshift=2.5pt]E.west);
+  \draw[fl] ([yshift=2.5pt]E.east) -- ([yshift=2.5pt]H.west);
+  \draw[fl] ([yshift=2.5pt]H.east) -- ([yshift=2.5pt]P.west);
+  \draw[fl] ([yshift=2.5pt]P.east) -- ([yshift=2.5pt]D.west);
+  \draw[fl,draw=secundari] ([yshift=-2.5pt]E.west) -- ([yshift=-2.5pt]S.east);
+  \draw[fl,draw=secundari] ([yshift=-2.5pt]H.west) -- ([yshift=-2.5pt]E.east);
+  \draw[fl,draw=secundari] ([yshift=-2.5pt]P.west) -- ([yshift=-2.5pt]H.east);
+  \draw[fl,draw=secundari] ([yshift=-2.5pt]D.west) -- ([yshift=-2.5pt]P.east);
+\end{tikzpicture}
+\end{center}
+No ens interessen les vies, ni els trens, ni què hi ha a cada lloc. Només ens
+interessa una cosa: els \textbf{trajectes}. Fer un trajecte és pujar al metro
+en un lloc i baixar-ne en un lloc. El dibuixem com una fletxa, que va d'on
+puges a on baixes. Els trens circulen en tots dos sentits, i per això al plànol
+les fletxes van de dues en dues, paral·leles i amb sentits oposats.
+
+Què sabem dels trajectes? Tres coses, que qualsevol viatger coneix.
+\begin{itemize}
+\item \textbf{Tot trajecte comença i acaba.} Puges en un únic lloc i baixes en
+un únic lloc. No hi ha trajectes que no comencin enlloc, ni trajectes que no
+s'acabin mai.
+\item \textbf{Dos trajectes que encaixen en fan un altre.} Dos trajectes
+encaixen quan el segon comença on acaba el primer: tornes a pujar allà on has
+baixat. Si puges a Sants i baixes a Entença, i després puges a Entença i baixes
+a Hospital, has fet un trajecte de Sants a Hospital. Si no encaixen, no en surt
+res: baixar a Entença i tornar a pujar a Provença no és cap trajecte.
+\item \textbf{Amb tres trajectes encadenats} en surt un de sol, i és el mateix
+tant si primer encadenem els dos primers com si primer encadenem els dos
+últims.
+\end{itemize}
+
+\subsection*{El bitllet: com parlem d'un trajecte}
+
+Per parlar d'un trajecte ens cal un nom. Al metro, aquest nom és el
+\textbf{bitllet}. El bitllet no és el trajecte, de la mateixa manera que el teu nom no és la teva persona: és la
+manera que tenim de referir-nos-hi.
+
+Un nom no ho diu tot, i hem de decidir què diu. Prenem la decisió més
+senzilla: \emph{d'un trajecte, el bitllet només en registra on puges i on
+baixes}. No registra per on has passat, ni quant has tardat. Per a nosaltres,
+doncs, dos trajectes amb el mateix bitllet són el mateix trajecte. Per tant,
+d'un lloc a un altre hi ha un sol trajecte.
+
+\subsection*{Pujar i baixar al mateix lloc}
+
+Puges a Sants, baixes a Entença, hi tornes a pujar en sentit contrari i baixes
+a Sants. Són dos trajectes que encaixen, i per tant en fan un altre. Què en
+registra el bitllet? \emph{Puges a Sants, baixes a Sants.}
+
+Hi ha una altra manera, molt més simple, de pujar a Sants i baixar a Sants:
+pujar i tornar a baixar abans que el tren arrenqui. Si puges i baixes al
+mateix lloc, \emph{no et mous}. El bitllet d'aquest trajecte registra
+exactament el mateix que el d'anar a Entença i tornar. Per tant, per a
+nosaltres són el mateix trajecte: anar i tornar és no moure's.
+
+Fixeu-vos que això no ho hem decidit: ho hem \emph{deduït} del fet que de
+Sants a Sants només hi pot haver un trajecte. És l'argument que farem servir
+més vegades en tota la monografia: \emph{per veure que dues fletxes són iguals, n'hi
+ha prou de saber que només n'hi pot haver una}.
+
+El trajecte de no moure's té una propietat que el fa reconeixible: encadenat
+amb qualsevol altre trajecte, abans o després, no el canvia. No moure's de
+Sants i després anar de Sants a Hospital és anar de Sants a Hospital. Diem que
+és un trajecte \textbf{neutral}.
+
+I ara ve la idea que dona sentit a tota la monografia. Fins aquí hem parlat de
+\enquote{llocs} sense dir què són. No cal dir-ho:
+\begin{center}
+\emph{el trajecte de pujar i baixar a Sants sense moure's és el que entenem
+per \enquote{la parada de Sants}.}
+\end{center}
+Tot el que voldríem dir de la parada ho podem dir d'aquest trajecte. Dir que
+un trajecte \enquote{comença a Sants} és dir que, si li posem al davant el
+trajecte de no moure's de Sants, no canvia. Dir que \enquote{acaba a Sants} és
+dir el mateix posant-l'hi al darrere. I com que tot trajecte ha de començar i
+ha d'acabar, tot trajecte comença en un trajecte neutral i acaba en un
+trajecte neutral.
+
+\begin{ideaclau}
+En formalitzar el metro, ja no necessitem considerar les parades com a dades
+de partida: les podem recuperar com els trajectes neutrals, els que no
+mouen. En
+aquesta manera de pensar només hi ha una mena de coses, les fletxes, i la
+resta queda descrita per elles.
+\end{ideaclau}
+
+\begin{observacio}[La mateixa situació, registres diferents]
+Si el bitllet registrés més coses (per exemple, totes les parades per on
+passem), anar i tornar ja no seria el mateix que no moure's, i d'una parada a
+una altra hi hauria molts trajectes. La situació és la mateixa; l'estructura
+matemàtica que en surt depèn del que se'n registra.
+\end{observacio}
+
+\section{Posem-hi símbols}
+
+Fins aquí no hem escrit ni un sol símbol, i no ens ha calgut. El bitllet és el
+nom d'un trajecte en el llenguatge de cada dia. En matemàtiques fem servir
+noms més curts: \textbf{símbols}. Un símbol fa amb una fletxa el que el
+bitllet fa amb un trajecte: ens permet parlar-ne.
+
+Sigui $f$ el trajecte de pujar a Sants i baixar a Entença, $g$ el d'Entença a
+Hospital, $h$ el d'Hospital a Provença i $t$ el de tornada d'Entença a Sants.
+\begin{center}
+\begin{tikzpicture}[lloc/.style={draw=principal,thick,rounded corners=6pt,fill=white,inner sep=3pt,font=\small}]
+  \node[lloc] (S) at (0,0) {Sants};
+  \node[lloc] (E) at (2.7,0) {Entença};
+  \node[lloc] (H) at (5.4,0) {Hospital};
+  \node[lloc] (P) at (8.1,0) {Provença};
+  \node[lloc] (D) at (10.8,0) {Diagonal};
+  \draw[fl] ([yshift=2.5pt]S.east) -- node[above,etq]{$f$} ([yshift=2.5pt]E.west);
+  \draw[fl] ([yshift=2.5pt]E.east) -- node[above,etq]{$g$} ([yshift=2.5pt]H.west);
+  \draw[fl] ([yshift=2.5pt]H.east) -- node[above,etq]{$h$} ([yshift=2.5pt]P.west);
+  \draw[fl] ([yshift=2.5pt]P.east) -- ([yshift=2.5pt]D.west);
+  \draw[fl,draw=secundari] ([yshift=-2.5pt]E.west) -- node[below,etq]{$t$} ([yshift=-2.5pt]S.east);
+  \draw[fl,draw=secundari] ([yshift=-2.5pt]H.west) -- ([yshift=-2.5pt]E.east);
+  \draw[fl,draw=secundari] ([yshift=-2.5pt]P.west) -- ([yshift=-2.5pt]H.east);
+  \draw[fl,draw=secundari] ([yshift=-2.5pt]D.west) -- ([yshift=-2.5pt]P.east);
+  \draw[fl,dashed] (S.north) to[bend left=30] node[above,etq]{$g\circ f$} (H.north);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item El trajecte que fan $f$ i $g$ quan els encadenem, \enquote{primer $f$,
+després $g$}, l'escrivim $g\circ f$, que es llegeix \enquote{$g$ després de
+$f$}.
+\item Que amb tres trajectes encadenats sigui igual com els agrupem s'escriu
+\[
+h\circ(g\circ f)=(h\circ g)\circ f .
+\]
+\item El que hem deduït sobre anar i tornar s'escriu
+\[
+t\circ f=\text{no moure's de Sants}.
+\]
+\end{itemize}
+Cap d'aquestes fórmules no diu res de nou: són les frases d'abans, més curtes.
+
+\section{Les regles del joc}
+
+Ara farem servir aquests símbols tots sols. Prescindim del que és cada un, un
+trajecte de metro o qualsevol altra cosa, i només enregistrem el que fan.
+D'això se'n diu \emph{formalitzar}. Tenim, doncs, \textbf{fletxes}, i res més,
+i d'elles sabem el mateix que sabíem dels trajectes.
+
+Cada fletxa $f$ té un únic \textbf{domini}, que escrivim $\dom(f)$, i un únic
+\textbf{codomini}, que escrivim $\cod(f)$. Tots dos són també fletxes, com no
+moure's de Sants era també un trajecte. Ho dibuixem així:
+\[
+\dom(f)\xrightarrow{\;\;f\;\;}\cod(f).
+\]
+Dues fletxes $f$ i $g$ encaixen quan $\cod(f)=\dom(g)$, i aleshores hi ha la
+seva \textbf{composició}, la fletxa $g\circ f$:
+\[
+\dom(f)\xrightarrow{\;\;f\;\;}\cod(f)=\dom(g)\xrightarrow{\;\;g\;\;}\cod(g),
+\qquad\qquad
+\dom(f)\xrightarrow{\;\;g\circ f\;\;}\cod(g).
+\]
+
+Fixeu-vos que per dir tot això només ens han calgut tres frases. Aquestes tres frases
+constitueixen tot el vocabulari bàsic de la teoria, i no n'hi afegirem cap més en tota la monografia.
+
+\begin{llenguatge}
+Hi ha una sola mena de coses, les \textbf{fletxes}, i d'elles només sabem dir:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ll}
+\enquote{$a$ és el \textbf{domini} de $f$} & $a=\dom(f)$\\
+\enquote{$b$ és el \textbf{codomini} de $f$} & $b=\cod(f)$\\
+\enquote{$h$ és la \textbf{composició} de $f$ seguida de $g$} & $h=g\circ f$
+\end{tabular}
+\end{center}
+No hi ha cap frase que digui què hi ha \emph{a dins} de res.
+\end{llenguatge}
+
+Les regles que compleixen aquestes tres frases al metro són els primers
+\textbf{axiomes} de la teoria: les regles del joc, que acceptem sense
+demostració.
+
+\begin{axioma}[Domini i codomini]\label{ax:domcod}
+Tota fletxa $f$ té un únic domini, $\dom(f)$, i un únic codomini, $\cod(f)$,
+que són fletxes.
+\end{axioma}
+
+\begin{axioma}[Composició]\label{ax:comp}
+Dues fletxes $f$ i $g$ es poden compondre, primer $f$ i després $g$, si i només
+si $\cod(f)=\dom(g)$. En aquest cas hi ha una única fletxa composta $g\circ f$,\footnotemark{}
+i
+\[
+\dom(g\circ f)=\dom(f),\qquad \cod(g\circ f)=\cod(g).
+\]
+\end{axioma}
+\footnotetext{A \emph{Conjunts} apareixen
+cinc axiomes, i aquí quatre, perquè aquest en reuneix dos d'allà: el que diu
+quan existeix la composició (axioma 2) i el que diu quins són el seu domini i
+el seu codomini (axioma 3). A més, allà la unicitat de la composició no forma
+part de cap axioma: es demostra a partir de l'associativitat i de la
+neutralitat (proposició 1.2). Aquí l'hem inclosa en l'enunciat per estalviar
+aquesta demostració. Amb aquestes convencions, les dues llistes són
+formulacions equivalents: cada axioma de l'una es dedueix dels de l'altra.}
+
+\begin{axioma}[Associativitat]\label{ax:assoc}
+Si $\cod(f)=\dom(g)$ i $\cod(g)=\dom(h)$, aleshores
+\[
+h\circ(g\circ f)=(h\circ g)\circ f .
+\]
+\end{axioma}
+
+\begin{axioma}[Neutralitat]\label{ax:ident}
+Per a tota fletxa $f$,
+\[
+f\circ\dom(f)=f\qquad\text{i}\qquad\cod(f)\circ f=f .
+\]
+\end{axioma}
+
+L'associativitat ens permet escriure simplement $h\circ g\circ f$, sense
+parèntesis. Fixeu-vos en l'ordre: en $g\circ f$ es fa primer $f$ i després $g$.
+
+L'últim axioma diu que el domini i el codomini d'una fletxa són neutrals, com
+ho eren els trajectes de no moure's. I ho diu de \emph{totes} les fletxes: no hi
+ha cap fletxa que surti d'enlloc o que no arribi enlloc.
+
+\begin{definicio}
+Les fletxes que són el domini o el codomini d'alguna fletxa s'anomenen
+\textbf{identitats}.
+\end{definicio}
+
+Al metro, el trajecte de no moure's de Sants comença a Sants i acaba a Sants:
+és el seu propi domini i el seu propi codomini. Això no cal afegir-ho com a
+regla nova, perquè es dedueix dels axiomes.
+
+\begin{proposicio}\label{prop:identitats}
+Si $e$ és una identitat, aleshores $\dom(e)=e=\cod(e)$ i $e\circ e=e$.
+\end{proposicio}
+
+\begin{prova}
+Suposem que $e=\dom(f)$ per a alguna fletxa $f$. Per l'axioma de neutralitat,
+$f\circ e=f$. Com que aquesta composició existeix, l'axioma de composició diu
+que $\cod(e)=\dom(f)$, és a dir, $\cod(e)=e$. El mateix axioma diu que
+$\dom(f\circ e)=\dom(e)$; però $f\circ e=f$, i per tant
+$\dom(e)=\dom(f)=e$. Finalment, aplicant la neutralitat a la fletxa $e$ tenim
+$e\circ\dom(e)=e$, és a dir, $e\circ e=e$.
+
+Si $e=\cod(f)$, es raona igual a partir de $e\circ f=f$: la composició
+existeix, de manera que $\dom(e)=\cod(f)=e$, i
+$\cod(e)=\cod(e\circ f)=\cod(f)=e$.
+\end{prova}
+
+Hem començat només amb fletxes, i les identitats, que faran d'objectes, han
+sortit d'elles: aquesta proposició és la que ho justifica.
+
+Queda només abreujar. Quan una identitat fa de domini o de codomini la
+designarem amb una lletra majúscula, i escriurem
+\[
+A\xrightarrow{\;\;f\;\;}B\qquad\text{o bé}\qquad f\colon A\longrightarrow B
+\]
+per dir que $\dom(f)=A$ i $\cod(f)=B$. Aleshores, quan aquestes identitats
+apareguin en una composició les escriurem $\id_A$ i $\id_B$, i l'axioma de
+neutralitat pren la forma en què el farem servir sempre:
+\[
+f\circ\id_A=f\qquad\text{i}\qquad\id_B\circ f=f .
+\]
+Amb aquesta notació, els axiomes de composició i d'associativitat diuen que si
+$f\colon A\to B$ i $g\colon B\to C$, aleshores $g\circ f\colon A\to C$, i que si a més
+$h\colon C\to D$, aleshores $h\circ(g\circ f)=(h\circ g)\circ f$.
+
+A les identitats se'ls dona també un altre nom, \textbf{objectes}, que és el
+que farem servir a partir d'ara quan parlem d'elles com a punt de sortida o
+d'arribada de les fletxes. Al metro, els objectes són les parades.
+
+\section{Diagrames}
+
+El plànol del metro és un exemple de \textbf{diagrama}: un dibuix d'objectes i
+fletxes. Quan treballem amb moltes fletxes alhora, dibuixarem diagrames com
+\[
+\begin{tikzcd}
+A \arrow[r,"f"] \arrow[rd,"h"'] & B \arrow[d,"g"]\\
+& C
+\end{tikzcd}
+\]
+Diem que el diagrama \textbf{commuta} si tots els camins que van d'un mateix
+objecte a un altre donen la mateixa fletxa. En aquest cas, el diagrama
+commuta si $g\circ f=h$. De la mateixa manera, el quadrat
+\[
+\begin{tikzcd}
+A \arrow[r,"f"] \arrow[d,"u"'] & B \arrow[d,"v"]\\
+C \arrow[r,"g"'] & D
+\end{tikzcd}
+\]
+commuta si $v\circ f=g\circ u$.
+
+\begin{ideaclau}
+Llegir un diagrama commutatiu és llegir una igualtat entre composicions.
+Moltes demostracions d'aquesta monografia consistiran a enganxar diagrames
+commutatius petits per obtenir-ne de més grans.
+\end{ideaclau}
+
+\section{Anar i tornar: isomorfismes}
+
+Tornem a l'anada i tornada. El trajecte $f$ de Sants a Entença té un trajecte
+de tornada, $t$, i hem vist que $t\circ f$ és no moure's de Sants. Pel mateix
+argument, $f\circ t$ és no moure's d'Entença. Les fletxes que es poden
+desfer d'aquesta manera tenen un nom.
+
+\begin{definicio}
+Una fletxa $f\colon A\to B$ és un \textbf{isomorfisme} si existeix una fletxa
+$g\colon B\to A$ tal que
+\[
+g\circ f=\id_A\qquad\text{i}\qquad f\circ g=\id_B .
+\]
+Aleshores diem que $g$ és una \textbf{inversa} de $f$. Si existeix algun
+isomorfisme $A\to B$, diem que $A$ i $B$ són \textbf{isomorfs} i escrivim
+$A\cong B$.
+\end{definicio}
+
+Els isomorfismes són el que ens permet \emph{identificar} objectes: si
+$A\cong B$, tot el que puguem dir de $A$ amb fletxes ho podem dir de $B$.
+Diem que els identifiquem \textbf{estructuralment}: per les fletxes que hi
+entren i en surten, pel que fan i no pel que són. No vol dir que siguin
+iguals: $A\cong B$ no és $A=B$.
+Sempre n'hi ha com a mínim un per a cada objecte, la seva identitat, que és la
+seva pròpia inversa i que l'identifica amb ell mateix. La pregunta interessant
+és si n'hi ha més. Quan hi ha un isomorfisme entre dos objectes
+diferents, aquests objectes es poden identificar estructuralment. Si en un món
+els únics isomorfismes són les identitats, cap parell d'objectes diferents no
+és isomorf. Quins objectes s'identifiquen no ho decideixen els
+objectes: ho decideixen les fletxes.
+
+Fem ara una demostració que il·lustra l'estil de tota la monografia: cada pas
+és una igualtat justificada per una regla.
+
+\begin{teorema}[Unicitat de la inversa]\label{teo:unicitat-inversa}
+Si $g$ i $g'$ són inverses de $f\colon A\to B$, aleshores $g=g'$.
+\end{teorema}
+
+\begin{prova}
+Sabem que $g\circ f=\id_A$ i $f\circ g'=\id_B$. Aleshores
+\[
+g\overset{(1)}{=}g\circ\id_B\overset{(2)}{=}g\circ(f\circ g')
+\overset{(3)}{=}(g\circ f)\circ g'\overset{(4)}{=}\id_A\circ g'
+\overset{(5)}{=}g'.
+\]
+Les igualtats (1) i (5) són l'axioma de neutralitat; la (2) i la (4)
+substitueixen una fletxa per una altra d'igual; la (3) és l'associativitat.
+\end{prova}
+
+Com que la inversa és única, té sentit parlar de \emph{la} inversa de $f$, que
+escriurem $f^{-1}$.
+
+\begin{teorema}\label{teo:comp-iso}
+Siguin $f\colon A\to B$ i $g\colon B\to C$ isomorfismes. Aleshores $g\circ f$
+és un isomorfisme i $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$.
+\end{teorema}
+
+\begin{prova}
+N'hi ha prou de comprovar que $f^{-1}\circ g^{-1}$ compleix les dues igualtats
+de la definició:
+\begin{align*}
+(f^{-1}\circ g^{-1})\circ(g\circ f)&=f^{-1}\circ(g^{-1}\circ g)\circ f
+=f^{-1}\circ\id_B\circ f=f^{-1}\circ f=\id_A,\\
+(g\circ f)\circ(f^{-1}\circ g^{-1})&=g\circ(f\circ f^{-1})\circ g^{-1}
+=g\circ\id_B\circ g^{-1}=g\circ g^{-1}=\id_C.
+\end{align*}
+\end{prova}
+
+Observeu l'ordre: per desfer \enquote{primer $f$, després $g$} cal desfer primer
+$g$ i després $f$, com quan ens traiem els mitjons i les sabates.
+
+\begin{corollari}\label{cor:iso-equiv}
+Per a tots els objectes $A$, $B$ i $C$:
+\begin{enumerate}
+\item $A\cong A$;
+\item si $A\cong B$, aleshores $B\cong A$;
+\item si $A\cong B$ i $B\cong C$, aleshores $A\cong C$.
+\end{enumerate}
+\end{corollari}
+
+\begin{prova}
+(1) La identitat $\id_A$ és un isomorfisme, perquè és la seva pròpia inversa.
+(2) Si $f\colon A\to B$ és un isomorfisme, $f^{-1}\colon B\to A$ també ho és,
+amb inversa $f$. (3) És el teorema \ref{teo:comp-iso}.
+\end{prova}
+
+
+\subsection*{Un model massa pobre}
+
+En el nostre metro es pot tornar de tot arreu. Per tant, tot trajecte és un
+isomorfisme i totes les parades són isomorfes: amb fletxes no en podem
+distingir cap de cap altra. És una conseqüència del que hem decidit que
+registra el bitllet. Per descobrir altres estructures interessants, estudiarem ara una situació en
+què entre dos objectes hi pot haver \emph{diverses} fletxes diferents.
+
+\section{Bosses: quan la restricció desapareix}
+
+Canviem d'exemple. Agafem les bosses dels alumnes d'una classe. Ara les
+fletxes no seran trajectes, sinó \textbf{correspondències}: una correspondència
+d'una bossa a una altra fa correspondre, a cada cosa de la primera, una cosa de
+la segona. No cal que coses diferents vagin a coses diferents, ni que totes
+les coses de la segona bossa en rebin alguna.
+
+Juguem al mateix joc que amb els trajectes, i tornem a començar sense símbols.
+\begin{itemize}
+\item \textbf{Cada correspondència té una única bossa de sortida i una única
+bossa d'arribada.}
+\item \textbf{Dues correspondències que encaixen en fan una altra.} Si a cada
+cosa de la bossa de l'Anna li correspon una cosa de la d'en Biel, i a cada cosa
+de la d'en Biel, una de la de la Carla, seguint l'una i després l'altra tenim
+una correspondència de la bossa de l'Anna a la de la Carla.
+\item \textbf{Amb tres de connectades}, el resultat és el mateix tant si
+ajuntem primer les dues primeres com les dues últimes.
+\end{itemize}
+Són exactament les tres coses que sabíem dels trajectes.
+
+\subsection*{El dibuix de línies: com parlem d'una correspondència}
+
+Per parlar d'un trajecte teníem el bitllet. Per parlar d'una correspondència
+farem un \textbf{dibuix de línies}: tracem una línia des de cada cosa de la
+primera bossa fins a la cosa de la segona que li fem correspondre.
+\begin{center}
+\begin{tikzpicture}[cosa/.style={font=\small,inner sep=2pt}]
+  \draw[conjel,rounded corners=8pt] (-1.1,-1.3) rectangle (1.1,1.3);
+  \draw[conjel,rounded corners=8pt] (3.9,-1.3) rectangle (6.1,1.3);
+  \node[cosa] (l) at (0,0.8) {llapis};
+  \node[cosa] (g) at (0,0) {goma};
+  \node[cosa] (c) at (0,-0.8) {clau};
+  \node[cosa] (p) at (5,0.8) {poma};
+  \node[cosa] (m) at (5,0) {moneda};
+  \node[cosa] (a) at (5,-0.8) {anell};
+  \draw[thick,secundari] (l.east) -- (p.west);
+  \draw[thick,secundari] (g.east) -- (p.west);
+  \draw[thick,secundari] (c.east) -- (a.west);
+  \node[etq] at (0,-1.7) {la bossa de l'Anna};
+  \node[etq] at (5,-1.7) {la bossa d'en Biel};
+\end{tikzpicture}
+\end{center}
+Aquest dibuix parla d'una correspondència de la bossa de l'Anna a la d'en
+Biel: al llapis i a la goma els correspon la poma, i a la clau, l'anell. El
+dibuix no és la correspondència, com el bitllet no era el trajecte: és la
+manera que tenim de referir-nos-hi.
+
+I, com amb el bitllet, hem de decidir què registra. Decidim que \emph{el
+dibuix registra de quina bossa surt, a quina bossa arriba i quina cosa va a
+quina cosa, i res més}. Per a nosaltres, doncs,
+dues correspondències amb el mateix dibuix són la mateixa correspondència.
+
+\subsection*{Cap, una o moltes}
+
+Al metro, la decisió que vam prendre era una restricció: d'una parada a una
+altra hi ha un sol trajecte. Amb les bosses aquesta
+restricció desapareix. Entre dues bosses hi pot haver
+\begin{itemize}
+\item \textbf{cap} correspondència: d'una bossa amb coses a una bossa buida no
+n'hi ha cap, perquè les coses no tenen on anar;
+\item \textbf{una de sola}, i això passa en dos casos. Cap a una bossa que
+només té una cosa, per exemple un estoig, totes les coses han d'anar a
+l'estoig, i no hi ha res a triar. I des d'una bossa buida cap a qualsevol altra
+tampoc no hi ha res a triar, perquè no hi ha res a assignar: només hi ha la
+correspondència que no assigna res;
+\item \textbf{moltes}, que és el cas habitual: de la bossa de l'Anna, amb un
+llapis, una goma i una clau, a una bossa amb quatre coses n'hi ha
+$4\cdot4\cdot4=64$, perquè per al llapis podem triar entre quatre coses, per a
+la goma entre quatre, i per a la clau entre quatre.
+\end{itemize}
+
+Això té una conseqüència important. Al metro, per saber que dos trajectes eren
+el mateix n'hi havia prou de mirar on es pujava i on es baixava. Amb les bosses
+ja no: dues correspondències amb la mateixa sortida i la mateixa arribada
+poden ser ben diferents.
+
+\subsection*{Aparellar}
+
+Entre totes les correspondències n'hi ha unes de molt especials, i es
+reconeixen pel seu dibuix de línies.
+\begin{center}
+\begin{tikzpicture}[cosa/.style={font=\small,inner sep=2pt}]
+  \draw[conjel,rounded corners=8pt] (-1.1,-1.3) rectangle (1.1,1.3);
+  \draw[conjel,rounded corners=8pt] (3.9,-1.3) rectangle (6.1,1.3);
+  \node[cosa] (l) at (0,0.8) {llapis};
+  \node[cosa] (g) at (0,0) {goma};
+  \node[cosa] (c) at (0,-0.8) {clau};
+  \node[cosa] (p) at (5,0.8) {poma};
+  \node[cosa] (m) at (5,0) {moneda};
+  \node[cosa] (a) at (5,-0.8) {anell};
+  \draw[thick,secundari] (l.east) -- (m.west);
+  \draw[thick,secundari] (g.east) -- (p.west);
+  \draw[thick,secundari] (c.east) -- (a.west);
+  \node[etq] at (0,-1.7) {la bossa de l'Anna};
+  \node[etq] at (5,-1.7) {la bossa d'en Biel};
+\end{tikzpicture}
+\end{center}
+Si a la bossa d'en Biel no sobra cap cosa i cap no rep dues línies, hem
+\textbf{aparellat} les coses de l'Anna amb les d'en Biel. I l'aparellament és
+recíproc: les mateixes línies, mirades des de la bossa d'en Biel, aparellen les
+seves coses amb les de l'Anna. És el que fa un infant que encara no sap comptar
+quan para taula: posa un cobert al costat de cada plat i mira si en sobra
+algun.
+
+Un aparellament és, doncs, una correspondència que té una correspondència
+recíproca, que la desfà. \enquote{Aparellament} és la paraula de cada dia; la
+paraula de la teoria per a una fletxa que es pot desfer és
+\emph{isomorfisme}. Les bosses de l'Anna i d'en Biel són, doncs,
+\textbf{isomorfes}. No són iguals: en l'una hi ha un llapis i en l'altra una
+poma.
+
+\subsection*{Anar i tornar: la identitat}
+
+Fem ara el mateix que vam fer al metro. Anem de la bossa de l'Anna a la d'en
+Biel seguint les línies, i tornem per les mateixes línies. El llapis va a la
+moneda i torna al llapis; la goma i la clau, igual. Hem obtingut una
+correspondència de la bossa de l'Anna en ella mateixa, que és la que tanca
+l'anada i la tornada: la que \emph{no mou res}.
+
+Aquesta correspondència és \textbf{neutral}: ajuntada amb qualsevol altra,
+abans o després, no la canvia. És, com el trajecte de no moure's, una
+\emph{identitat}: la de la bossa de l'Anna. Si comencem per la bossa d'en Biel,
+anem a la de l'Anna i tornem, obtenim la identitat de la bossa d'en Biel.
+
+Hi ha, però, una diferència amb el metro, i és important. Al metro, anar i
+tornar era \emph{sempre} no moure's, perquè només hi podia haver un trajecte.
+Aquí no. Si tornem per unes \emph{altres} línies, les d'un altre aparellament,
+pot ser que el llapis acabi on era la goma i la goma on era el llapis. Hem
+anat i hem tornat, i tanmateix alguna cosa s'ha mogut. Per tant, la identitat
+no es reconeix perquè sigui l'única correspondència de la bossa en ella
+mateixa, que no ho és, sinó perquè és neutral. Aquesta és la propietat que val
+a tots dos mons, i és la que vam escriure a l'axioma de neutralitat.
+
+I una bossa que no es pot aparellar amb cap altra? També té la seva
+identitat. L'anada i tornada ens l'ha fet descobrir, però no ens cal per
+tenir-la: igual que a tota parada s'hi pot pujar i baixar sense moure's, a
+tota bossa hi ha la correspondència que no mou res.
+
+\subsection*{Una propietat estructural}
+
+Les bosses de l'Anna i d'en Biel són diferents, i les seves identitats també
+ho són: l'una no mou el llapis, la goma i la clau, i l'altra no mou la poma,
+la moneda i l'anell. Però l'aparellament que hem dibuixat és un isomorfisme, i
+per tant les dues bosses són isomorfes. Passava el mateix al metro, on Sants i
+Entença eren isomorfes i no per això eren la mateixa parada.
+
+Mirem ara totes les bosses de la classe. N'hi ha que es poden aparellar amb la
+de l'Anna i n'hi ha que no. Les que s'hi poden aparellar es poden aparellar
+també entre elles, perquè, com vam demostrar, un isomorfisme es pot desfer i
+dos isomorfismes encadenats en fan un altre. Totes aquestes bosses tenen,
+doncs, alguna cosa en comú. No és res del que hi ha a dins de cada una, que pot
+ser diferent d'una bossa a l'altra. És una propietat que només depèn de les
+correspondències: una \emph{propietat estructural}.
+
+Fixeu-vos que per reconèixer-la no cal comptar. L'infant que para taula no sap
+comptar i, tanmateix, sap si els plats i els coberts es poden aparellar.
+
+\subsection*{La noció de conjunt abstracte}
+
+Tornem al dibuix de l'aparellament entre les bosses de l'Anna i d'en Biel, i
+fixem-nos en què fan les línies. Una línia uneix una cosa amb una altra, i
+prou. Tant li fa que en un extrem hi hagi un llapis i a l'altre una moneda: si
+hi escrivíssim uns altres noms, l'aparellament seria el mateix. De les coses,
+les línies només en necessiten una: que es puguin distingir les unes de les
+altres, per saber on comença i on acaba cada línia.
+
+Podem tornar a fer, doncs, el mateix dibuix sense els noms:
+\begin{center}
+\begin{tikzpicture}
+  \draw[conjel,rounded corners=8pt] (-0.8,-1.3) rectangle (0.8,1.3);
+  \draw[conjel,rounded corners=8pt] (4.2,-1.3) rectangle (5.8,1.3);
+  \foreach \y in {0.8,0,-0.8} {\fill (0,\y) circle (2pt); \fill (5,\y) circle (2pt);}
+  \draw[thick,secundari] (0.15,0.8) -- (4.85,0);
+  \draw[thick,secundari] (0.15,0) -- (4.85,0.8);
+  \draw[thick,secundari] (0.15,-0.8) -- (4.85,-0.8);
+\end{tikzpicture}
+\end{center}
+No hi hem perdut res del que les línies deien.
+
+L'aparellament ens ha ensenyat, doncs, a mirar les bosses d'una altra manera.
+Quan pensem en una bossa mirada així, com la veuen les línies, i en fem
+abstracció, en surt una idea: la de \textbf{conjunt abstracte}. Les seves
+coses ja no són llapis ni pomes: només són diferents les unes de les altres.
+
+És, de moment, una idea intuïtiva i no una definició. La paraula
+\emph{conjunt} encara no forma part de la teoria: la definirem al capítol
+següent.
+
+No hem barrejat les dues bosses. De la de l'Anna en surt un conjunt abstracte,
+i de la d'en Biel, un altre. Són diferents, i isomorfs.
+
+\subsection*{Formalitzem: objectes i fletxes}
+
+Per què ens cal aquesta idea? Perquè volem fer amb les bosses el que vam fer
+amb el metro: formalitzar. Al metro, en formalitzar, vam deixar de parlar de
+trajectes i de parades, i vam parlar de fletxes i d'objectes. Aquí farem el
+mateix. Quan formalitzem ja no parlem de bosses ni de correspondències:
+\begin{itemize}
+\item les \emph{fletxes} són les correspondències, de les quals només
+registrem el que fan;
+\item els \emph{objectes} són els conjunts abstractes.
+\end{itemize}
+Els símbols són els mateixos que al metro. Una fletxa s'escriu
+$f\colon A\to B$, on $A$ i $B$ són ara conjunts abstractes; dues que encaixen,
+$f\colon A\to B$ i $g\colon B\to C$, fan $g\circ f\colon A\to C$. Es compleixen
+les regles del joc, i per tant tot el que hem demostrat a partir d'elles val
+també aquí, sense haver de repetir cap demostració.
+
+Si $f\colon A\to B$ és un aparellament i $g\colon B\to A$ és el recíproc, l'anada
+i tornada s'escriu
+\[
+g\circ f=\id_A\qquad\text{i}\qquad f\circ g=\id_B ,
+\]
+que és la definició d'isomorfisme. El teorema de la unicitat de la inversa ens
+diu, de franc, que un aparellament només té un recíproc.
+
+Ara podem posar nom a la propietat estructural que havíem trobat. El que tenen
+en comú tots els conjunts abstractes isomorfs entre ells s'anomena la seva
+\textbf{cardinalitat}: dos conjunts abstractes \emph{tenen la mateixa
+cardinalitat} quan són isomorfs, $A\cong B$. És una noció que definirem amb
+rigor més endavant, al capítol \ref{cap:comptar}; allà veurem també que
+comptar consisteix a determinar amb quin d'uns models es pot aparellar. De moment només hem dit què vol dir \emph{tenir la
+mateixa} cardinalitat, i no ens cal res més.
+
+Compareu els dos mons. En cadascun hi ha la cosa de què parlem, el nom de cada
+dia amb què en parlem, i el que la teoria en registra:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\small\begin{tabular}{@{}p{0.17\textwidth}p{0.27\textwidth}p{0.26\textwidth}p{0.17\textwidth}@{}}
+ & \textbf{Metro} & \textbf{Bosses} & \textbf{Teoria}\\\hline
+La cosa & trajecte & correspondència & fletxa\\
+El seu nom & bitllet & dibuix de línies & símbol $f$\\
+La que no mou & pujar i baixar al mateix lloc & deixar cada cosa on és & identitat\\
+L'objecte & la parada & el conjunt abstracte & objecte\\
+La que es pot desfer & trajecte amb tornada & aparellament & isomorfisme
+\end{tabular}
+\end{center}
+Les paraules de l'última columna valen per a tots dos mons. Les altres són les
+de cada món, i és amb les seves paraules que s'entén cada exemple.
+
+\subsection*{Models}
+
+No són només les línies d'un aparellament les que miren les bosses d'aquesta
+manera. Ho fa el dibuix de qualsevol correspondència. Per això, d'un conjunt
+abstracte, només en sabem quines fletxes hi arriben i quines en surten. Les
+bosses són el lloc on hem après a mirar així, però no cal que un conjunt
+abstracte vingui de cap bossa: al capítol següent direm, amb axiomes, quines
+fletxes hi ha entre ells.
+
+Per representar tots els conjunts abstractes d'una mateixa cardinalitat en
+podem escollir un com a \textbf{model}. Així, escollim un model de tres coses:
+el conjunt abstracte de qualsevol bossa de tres coses hi és isomorf, i dir que
+una bossa \emph{té tres coses} voldrà dir això. La tria del model no és única:
+qualsevol altre conjunt abstracte de tres coses serviria igualment. I, un cop
+triat, tampoc no hi ha una sola manera d'aparellar-hi la bossa de l'Anna: n'hi
+ha sis, i són fletxes diferents. El que no depèn de cap d'aquestes tries és la
+cardinalitat.
+
+D'un model, doncs, només en coneixem una cosa: la cardinalitat. No té res més
+a ensenyar. Les seves coses no tenen cap qualitat, i qualsevol altre conjunt
+abstracte de la mateixa cardinalitat hi és isomorf, de manera que té
+exactament les mateixes propietats estructurals. Tot el que es pugui dir de
+més sobre un conjunt abstracte no es dirà mirant-lo tot sol, sinó mirant les
+fletxes que el relacionen amb els altres.
+
+Convé no confondre les nocions que han anat sortint.
+\begin{itemize}
+\item Una \textbf{bossa} és una cosa concreta: la de l'Anna, amb el seu
+llapis, la seva goma i la seva clau.
+\item Un \textbf{conjunt abstracte} és la idea intuïtiva que surt per
+abstracció quan pensem en una bossa mirada com la veuen les línies. És el que
+fa d'objecte quan formalitzem.
+\item La \textbf{cardinalitat} és el que tenen en comú tots els conjunts
+abstractes isomorfs entre ells. La definirem amb rigor al capítol
+\ref{cap:comptar} (definició \ref{def:equipotents}).
+\item Un \textbf{model} és un d'aquests conjunts abstractes, que hem triat
+perquè els representi tots.
+\end{itemize}
+Ara per ara, les cardinalitats que tenim són les que venen de les bosses, i
+per tant són finites; al capítol \ref{cap:comptar} en trobarem que no ho són
+(teorema \ref{teo:cantor}), i construirem models explícits per a totes les
+finites (definició \ref{def:segment}).
+
+Al capítol següent veurem què és un element quan només tenim fletxes, i el
+model d'una sola cosa, que anomenarem $\Un$, servirà per recuperar les coses
+d'una bossa: una cosa d'una bossa $A$ serà una fletxa de $\Un$ a $A$.
+
+\begin{ideaclau}
+Des del punt de vista de les fletxes, dos objectes isomorfs són
+indistingibles: qualsevol propietat estructural de l'un, és a dir, qualsevol
+propietat que es conservi pels isomorfismes, la té també l'altre. Per això la pregunta
+\enquote{de què està fet un conjunt abstracte?} no té resposta en aquesta teoria, i no
+la necessitem. Només podem preguntar com es relaciona amb els altres.
+\end{ideaclau}
+
+\begin{observacio}
+Per descriure les correspondències hem parlat de les \enquote{coses} que hi ha
+dins d'una bossa. El llenguatge de la teoria no té cap frase per dir això:
+només sap parlar de fletxes. Al capítol \ref{cap:punts} veurem que no cal
+afegir-n'hi cap, perquè una cosa d'una bossa també és una fletxa, i la imatge
+del contenidor desapareixerà del tot.
+\end{observacio}
+
+\section{Un metro més ric: un bitllet que ho registra tot}
+
+També el metro pot tenir moltes fletxes, i sense que ens calgui parlar de què
+hi ha a dins de res. Tornem a la línia del principi i canviem la decisió que
+vam prendre. Ara el bitllet \emph{registra tot el recorregut}, tram per tram:
+cada parada per on passes. Dos trajectes són el mateix només si han fet
+exactament el mateix recorregut. Encadenar dos trajectes és posar un
+recorregut darrere de l'altre, i no moure's és el recorregut que no té cap
+tram.
+
+Es compleixen les regles del joc? Tot trajecte comença en una parada i acaba
+en una parada. Dos trajectes es poden encadenar exactament quan el segon
+comença on acaba el primer. Encadenar-ne tres dona el mateix recorregut, tant
+si agrupem els dos primers com els dos últims. I afegir \enquote{cap tram} al
+principi o al final d'un recorregut no el canvia. Sí: tornem a tenir un món de
+fletxes, i per tant tot el que hem demostrat fins aquí hi continua valent,
+sense haver de repetir cap demostració.
+
+Però el món ha canviat molt.
+\begin{itemize}
+\item \textbf{Hi ha moltes fletxes.} De Sants a Sants hi ha el trajecte de no
+moure's, però també $t\circ f$ (anar a Entença i tornar), i
+$t\circ f\circ t\circ f$ (fer-ho dues vegades), i així sense fi. De Sants a
+Hospital hi ha $g\circ f$, i també $g\circ f\circ t\circ f$\dots
+\item \textbf{Anar i tornar ja no és no moure's.} El trajecte $t\circ f$ té dos
+trams i el de no moure's no en té cap: són fletxes diferents. L'argument
+\enquote{només n'hi pot haver una} aquí no es pot fer servir, perquè de Sants a
+Sants n'hi ha moltes.
+\item \textbf{El trajecte $f$ ja no és un isomorfisme.} Qualsevol trajecte que
+encadenem darrere de $f$ dona un recorregut d'almenys un tram, que no serà mai
+el de no moure's. Per tant, $f$ no té inversa, i Sants i Entença han deixat de
+ser isomorfes. En aquest món, els únics isomorfismes són els trajectes de no
+moure's: és el cas extrem de què parlàvem en definir els isomorfismes, un món
+on cap parada no s'identifica amb cap altra.
+\end{itemize}
+
+\begin{ideaclau}
+La línia és la mateixa, i la gent hi puja i hi baixa igual. Només hem canviat
+el que registra el bitllet, és a dir, \emph{quan diem que dos trajectes són
+el mateix}:
+\begin{itemize}
+\item al primer metro, dos trajectes són el mateix quan es puja i es baixa als
+mateixos llocs;
+\item al segon, només quan es fa exactament el mateix recorregut.
+\end{itemize}
+Són dues estructures diferents sobre la mateixa línia, i l'única cosa que les
+separa és el criteri d'igualtat de les fletxes. Amb ell ha canviat tota la
+resta: abans totes les parades eren la mateixa estructuralment, i ara no n'hi
+ha dues que ho siguin.
+Ser isomorfs no és una cosa que dos objectes tinguin per ells mateixos: depèn
+de les fletxes. Per això, per conèixer un objecte, no mirarem a dins: mirarem
+les fletxes que hi entren i en surten.
+\end{ideaclau}
+
+\section{Desfer a mitges: seccions i retraccions}
+
+De vegades una fletxa només es pot desfer per un costat.
+
+\begin{definicio}
+Siguin $s\colon A\to B$ i $r\colon B\to A$ tals que $r\circ s=\id_A$. Diem
+que $s$ és una \textbf{secció} de $r$ i que $r$ és una \textbf{retracció} de
+$s$.
+\end{definicio}
+
+Entre bosses n'hi ha molts exemples, i els dibuixarem al capítol següent. En
+cap dels dos metros no en trobarem d'interessants: en el primer,
+tota fletxa que es desfà per un costat es desfà pels dos, i en el segon no se'n
+desfà cap, tret de les de no moure's. Però hi ha un altre món on es veuen molt
+bé, sense haver de mirar a dins de res, i el porteu a la butxaca.
+
+\subsection*{Un teclat}
+
+Penseu en el quadre de text del mòbil. Les fletxes d'aquest món són les
+\emph{accions} que podem fer amb el teclat: prémer una lletra, prémer la tecla
+d'esborrar, i qualsevol seqüència de pulsacions, una darrere de l'altra. És un
+món amb \emph{un sol objecte}, el quadre de text: totes les accions hi surten
+i hi arriben, de manera que dues accions qualssevol es poden compondre. La
+identitat és l'acció que no fa res al text.
+
+Com amb els trajectes, hem de decidir què es registra d'una acció.
+Decidim que \emph{només se'n registra què li fa al text}, no quines tecles hem
+premut. Siguin
+\[
+a=\text{escriure la lletra \emph{a} al final},\qquad
+e=\text{esborrar l'última lletra}.
+\]
+Convenim que, si el text és buit, esborrar el deixa buit; així l'acció $e$
+està definida sobre qualsevol text.
+Escriure una \emph{a} i tot seguit esborrar deixa el text com estava, fos quin
+fos:
+\[
+e\circ a=\id .
+\]
+Però en l'ordre contrari no passa el mateix. Si el text era \emph{sol},
+esborrar i després escriure una \emph{a} el converteix en \emph{soa}:
+\[
+a\circ e\neq\id .
+\]
+Per tant, $a$ és una secció de $e$, i $e$ és una retracció de $a$, però no són
+inverses l'una de l'altra.
+
+Podria ser que $a$ tingués una altra inversa, que encara no hem trobat? No, i
+ho podem \emph{demostrar} sense provar totes les accions possibles. Suposem
+que $g$ fos una inversa de $a$. Aleshores
+\[
+e=e\circ\id=e\circ(a\circ g)=(e\circ a)\circ g=\id\circ g=g .
+\]
+És a dir, la inversa hauria de ser $e$ mateixa. Però aleshores $a\circ e$
+seria la identitat, i hem vist que no ho és. Per tant, $a$ no té inversa.
+
+\begin{observacio}[Un sol objecte]
+Que un món de fletxes pugui tenir un sol objecte mostra fins a quin punt els
+objectes hi fan poca feina: tota la informació és en les fletxes i en com es
+componen. L'únic objecte del teclat és, com sempre, una fletxa que no mou: l'acció
+que no fa res al text, tant si no hem premut cap tecla com si hem escrit una
+lletra i l'hem esborrada.
+\end{observacio}
+
+\section{Quatre mons, les mateixes regles}
+
+Hem trobat quatre mons que compleixen les mateixes regles del joc:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\small\begin{tabular}{@{}p{0.27\textwidth}p{0.17\textwidth}p{0.22\textwidth}p{0.24\textwidth}@{}}
+ & \textbf{Objectes} & \textbf{Fletxes entre dos objectes} & \textbf{Isomorfismes}\\\hline
+Metro sense recorreguts & les parades & exactament una & tots els trajectes\\
+Bosses & les bosses & cap, una o moltes & els aparellaments\\
+Metro amb recorreguts & les parades & infinites & només no moure's\\
+Teclat & un de sol & infinites & només l'acció que no fa res
+\end{tabular}
+\end{center}
+Tots els teoremes d'aquest capítol valen en tots quatre, perquè només els hem
+demostrat amb les regles del joc. El món que ens interessa en aquesta monografia és
+el de les \emph{aplicacions}, i el de les bosses s'hi assembla molt. Però el vam
+descriure parlant de les coses que hi ha a dins de cada bossa, i això és
+justament el que la teoria no sap dir. Al capítol següent hi entrarem per un
+altre camí: sense preguntar de què estan fets els seus objectes, sinó quines
+fletxes té que els metros i el teclat no tenen.
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+Siguin $f\colon A\to B$ i $g,h\colon B\to C$. Demostreu que si $f$ és un
+isomorfisme i $g\circ f=h\circ f$, aleshores $g=h$.
+\end{exercici}
+
+\begin{solucio}
+Componem per la dreta amb $f^{-1}$ els dos membres de la igualtat
+$g\circ f=h\circ f$:
+\[
+g=g\circ\id_B=g\circ(f\circ f^{-1})=(g\circ f)\circ f^{-1}
+=(h\circ f)\circ f^{-1}=h\circ(f\circ f^{-1})=h\circ\id_B=h.
+\]
+Diem que els isomorfismes es poden \emph{simplificar} (o cancel·lar) per la
+dreta. També es poden simplificar per l'esquerra, i es demostra igual.
+\end{solucio}
+
+\begin{exercici}
+Sigui $r\colon B\to A$ una retracció de $s\colon A\to B$ (és a dir,
+$r\circ s=\id_A$). Demostreu que si $u,v\colon T\to A$ compleixen
+$s\circ u=s\circ v$, aleshores $u=v$.
+\end{exercici}
+
+\begin{solucio}
+Componem amb $r$ per l'esquerra:
+$u=\id_A\circ u=(r\circ s)\circ u=r\circ(s\circ u)=r\circ(s\circ v)=(r\circ s)\circ v=\id_A\circ v=v.$
+Per tant, una fletxa que té retracció es pot simplificar per l'esquerra.
+Al teclat: si dues accions, seguides d'escriure una \emph{a}, fan el mateix,
+és que ja feien el mateix. Al capítol \ref{cap:monos} en direm
+\emph{monomorfisme}, i veurem que, en el món de les aplicacions, és el que la
+teoria clàssica anomena aplicació \emph{injectiva}.
+\end{solucio}
+
+\begin{exercici}
+Al metro amb recorreguts, quants trajectes hi ha de Sants a Hospital que
+tinguin dos trams? I quatre? N'hi ha cap amb un nombre senar de trams?
+\end{exercici}
+
+\begin{solucio}
+Amb dos trams només hi ha $g\circ f$: Sants, Entença, Hospital. Amb quatre
+trams cal fer, en algun moment, un tram enrere i tornar-lo a fer endavant, i
+hi ha tres maneres: tornar a Sants des d'Entença, que és
+$g\circ f\circ t\circ f$; tornar a Entença des d'Hospital; o arribar fins a
+Provença i tornar a Hospital. No n'hi ha cap amb un nombre senar de trams:
+Hospital és dues parades més enllà de Sants, de manera que cal fer dos trams
+endavant més que no pas enrere, i el total és parell. Fixeu-vos que, amb el
+primer bitllet, tots aquests trajectes eren el mateix.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}
+Siguin $f\colon A\to B$ i $g\colon B\to A$ amb $g\circ f=\id_A$. Demostreu
+que la fletxa $p=f\circ g\colon B\to B$ compleix $p\circ p=p$. (Una
+fletxa així s'anomena \emph{idempotent}.) Quina acció del teclat és
+$a\circ e$, i què vol dir que sigui idempotent?
+\end{exercici}
+
+\begin{exercici}
+Demostreu que si $f\colon A\to B$ té una retracció $r$ i una secció $s$ (és a
+dir, $r\circ f=\id_A$ i $f\circ s=\id_B$), aleshores $r=s$ i $f$ és un
+isomorfisme. \emph{Indicació:} imiteu la prova del teorema
+\ref{teo:unicitat-inversa}.
+\end{exercici}
+
+\begin{exercici}
+Considereu el quadrat commutatiu de la secció de diagrames i suposeu que $u$ i
+$v$ són isomorfismes. Demostreu que $g=v\circ f\circ u^{-1}$.
+\end{exercici}
+
+\begin{exercici}[El teclat]
+(a) Demostreu, només amb $e\circ a=\id$ i les regles del joc, que
+$e\circ e\circ a\circ a=\id$. (b) Sigui $b$ l'acció d'escriure una \emph{b}. És
+$e$ una retracció de $b$? Poden ser iguals $a$ i $b$? (c) Té secció l'acció
+$a$? \emph{Indicació:} una secció de $a$ seria una acció $x$ amb
+$a\circ x=\id$; penseu en com acaba el text després de $a\circ x$.
+\end{exercici}
+
+\begin{exercici}[Una taula que gira]
+Un món amb un sol objecte: una taula quadrada amb els quatre vèrtexs marcats.
+Les fletxes són els girs d'un quart de volta, de mitja volta, de tres quarts i
+d'una volta sencera, i d'un gir només se'n registra a quina posició va a parar
+cada vèrtex. Quantes fletxes diferents hi ha? Feu la taula
+de totes les composicions. Quines fletxes són isomorfismes, i quina és la
+inversa de cadascuna?
+\end{exercici}
+
+\begin{exercici}[Els nombres com a món de fletxes]
+Prenem com a objectes els nombres naturals i diem que hi ha una (única) fletxa
+de $m$ a $n$ quan $m\le n$. Comproveu que es compleixen les regles del joc.
+Quina propietat de l'ordre fa de composició? I d'identitat? Quins nombres són
+isomorfs? A quin dels quatre mons del capítol s'assembla més, i en què?
+\end{exercici}
+
+\begin{exercici}
+En un món de fletxes, una fletxa $f\colon A\to A$ compleix $f\circ f=\id_A$.
+Demostreu que és un isomorfisme. Trobeu-ne un exemple, diferent de la
+identitat, en la taula que gira.
+\end{exercici}

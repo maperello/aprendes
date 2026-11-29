@@ -1,0 +1,671 @@
+\chapter{Imatges i factoritzacions}
+\label{cap:imatges}
+
+Al capítol \ref{cap:quocients} vam deixar un cap per lligar. L'aplicació
+\enquote{mes de naixement}, $n\colon C\to M$, passa pel quocient de la classe
+per \enquote{mateix mes}, i dona una aplicació $\bar n$ dels grups als mesos.
+Però el conjunt dels grups i el conjunt dels mesos no són el mateix: si ningú
+no ha nascut a l'agost, l'agost és un mes i no és el mes de cap grup.
+
+Quins mesos \emph{surten}? Formen una part del conjunt dels mesos, i d'aquesta
+part en direm la \textbf{imatge} de $n$. En aquest capítol veurem que tota
+aplicació té una imatge, i que això permet descompondre-la en dos temps:
+primer enganxar, després incloure. En traurem conseqüències que tenim
+pendents, com que les particions són les aplicacions exhaustives. I al final,
+ara que tenim les eines per formular-lo bé, presentarem l'axioma d'elecció.
+
+\section{Els mesos que surten}
+
+\subsection*{Dos exemples}
+
+\emph{Els mesos.} L'aplicació $n\colon C\to M$ diu el mes de cada alumne. Els
+mesos en què ha nascut algú formen una part de $M$. Què la caracteritza?
+D'una banda, tots els valors de $n$ hi són: $n$ \emph{passa} per aquesta
+part. De l'altra, no hi sobra res: qualsevol altra part de $M$ que contingui
+tots els valors de $n$ la conté.
+
+\emph{Les taquilles.} L'aplicació $t\colon T\to C$ diu de qui és cada
+taquilla. Els alumnes que tenen alguna taquilla formen una part de $C$:
+la més petita per la qual passa $t$.
+
+\begin{definicio}[Imatge]\label{def:imatge}
+Sigui $f\colon A\to B$ una aplicació. Una \textbf{imatge} de $f$ és una part
+$m\colon I\hookrightarrow B$ tal que:
+\begin{enumerate}
+\item $f$ passa per $m$: hi ha una aplicació $e\colon A\to I$ amb
+$f=m\circ e$;
+\item és la més petita: si $f$ passa per una part $n$ de $B$, aleshores
+$m\subseteq_B n$.
+\end{enumerate}
+\end{definicio}
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+A \arrow[rr,"f"] \arrow[rd,"e"'] & & B\\
+& I \arrow[ru,hook,"m"'] &
+\end{tikzcd}
+\]
+Dues imatges de la mateixa aplicació estan incloses l'una en l'altra, i per
+tant són parts equivalents. Com sempre, tant se val quina triem, i
+l'escriurem $\operatorname{im}(f)$.
+
+La definició no diu que n'hi hagi cap. Amb els axiomes dels capítols
+\ref{cap:fletxes} a \ref{cap:relacions} no ho sabríem demostrar. Amb el
+quocient, sí.
+
+\section{Tota aplicació es descompon}
+
+\subsection*{Primer enganxar, després incloure}
+
+Tornem als mesos. El quocient $q\colon C\to C/r$ enganxa els alumnes del
+mateix mes: de cada grup en fa un sol element. Després, $\bar n$ diu de quin
+mes és cada grup, i no confon dos grups, perquè grups diferents són de mesos
+diferents. La composició és $n$:
+\[
+C\xrightarrow{\;q\;}C/r\xrightarrow{\;\bar n\;}M .
+\]
+Hem descompost $n$ en una aplicació que només enganxa i una que només inclou.
+Això es pot fer sempre.
+
+\begin{teorema}[Factorització]\label{teo:factoritzacio}
+Sigui $f\colon A\to B$ una aplicació, i sigui $q\colon A\to Q$ un quocient de
+$A$ pel parell nucli de $f$. Aleshores:
+\begin{enumerate}
+\item hi ha una única aplicació $m\colon Q\to B$ amb $f=m\circ q$;
+\item $m$ és un monomorfisme;
+\item $m$ és una imatge de $f$.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) L'aplicació $f$ és compatible amb el seu parell nucli: si $x$ i $y$ hi
+estan relacionats, $f\circ x=f\circ y$ (proposició
+\ref{prop:nucli-elements}). Per la propietat universal del quocient (teorema
+\ref{teo:prop-universal-quoc}), hi ha una única $m$ amb $f=m\circ q$.
+
+(2) N'hi ha prou de veure que $m$ no confon elements globals (proposició
+\ref{prop:mono-injectiva}). Siguin $b$ i $b'$ dos elements globals de $Q$ amb
+$m\circ b=m\circ b'$. Tot element global del quocient ve d'algun element de
+$A$ (proposició \ref{prop:quoc-punts-repres}): $b=q\circ a$ i
+$b'=q\circ a'$. Aleshores
+\[
+f\circ a=m\circ q\circ a=m\circ b=m\circ b'=f\circ a' ,
+\]
+de manera que $a$ i $a'$ estan relacionats pel parell nucli de $f$. Com que
+$q$ és compatible amb aquesta relació, $q\circ a=q\circ a'$, és a dir,
+$b=b'$.
+
+(3) Per (1), $f$ passa per $m$. Sigui ara $n\colon N\hookrightarrow B$ una
+part per la qual passa $f$: $f=n\circ g$. L'aplicació $g$ és compatible amb
+el parell nucli de $f$: si $f\circ x=f\circ y$, aleshores
+$n\circ g\circ x=n\circ g\circ y$, i com que $n$ és un monomorfisme,
+$g\circ x=g\circ y$. Per tant, $g=\bar g\circ q$ per a una $\bar g\colon Q\to
+N$. Ara
+\[
+(n\circ\bar g)\circ q=n\circ g=f=m\circ q ,
+\]
+i com que $q$ és un epimorfisme (proposició \ref{prop:coeq-epi}),
+$n\circ\bar g=m$. Això diu que $m\subseteq_B n$.
+\end{prova}
+
+\begin{corollari}\label{cor:imatge-existeix}
+Tota aplicació té una imatge, i el domini de la imatge és un quocient del
+domini de l'aplicació pel seu parell nucli:
+\[
+A/\operatorname{Nuc}(f)\ \cong\ \text{domini de }\operatorname{im}(f) .
+\]
+\end{corollari}
+
+El conjunt dels grups de mes i el conjunt dels mesos que surten són el mateix
+estructuralment.\footnote{La demostració de l'apartat (2) fa servir la
+separació global, i amb ella tot el que en depèn: aquest corol·lari i, més
+avall, el teorema \ref{teo:epi-regular} i el corol·lari
+\ref{cor:particions-epis}. Al capítol \ref{cap:quantificadors} obtindrem una
+altra construcció de la imatge, amb els quantificadors, que dona sense la
+separació global l'existència de la imatge i la factorització en un
+epimorfisme seguit d'un monomorfisme (corol·lari
+\ref{cor:factoritzacio-estructural}). Que el quocient pel parell nucli sigui
+aquesta imatge, i que tot epimorfisme sigui regular, també es pot demostrar
+amb fletxes, però la demostració habitual demana un fet que no desenvolupem:
+que la imatge inversa d'un epimorfisme és un epimorfisme.} La demostració no ha fet servir l'axioma
+d'elecció: ens ha calgut que \emph{cada} element global del quocient vingués
+d'algú, però no una aplicació que els triés tots.
+
+\subsection*{La descomposició és única}
+
+\begin{proposicio}[Unicitat de la factorització]\label{prop:factoritzacio-unica}
+Sigui $f=m\circ q$ la descomposició del teorema, i sigui $f=m'\circ e'$ una
+altra descomposició, amb $e'\colon A\to I'$ un epimorfisme i
+$m'\colon I'\hookrightarrow B$ un monomorfisme. Aleshores hi ha un únic
+isomorfisme $k\colon Q\to I'$ amb $k\circ q=e'$ i $m'\circ k=m$.
+\end{proposicio}
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+A \arrow[r,two heads,"q"] \arrow[rd,two heads,"e'"'] & Q \arrow[r,hook,"m"] \arrow[d,dashed,"k"] & B\\
+& I' \arrow[ru,hook,"m'"'] &
+\end{tikzcd}
+\]
+
+\begin{prova}
+Com que $f$ passa per $m'$ i $m$ és una imatge, $m\subseteq_B m'$: hi ha una
+$k$ amb $m=m'\circ k$, única, i és un monomorfisme (proposició
+\ref{prop:testimoni-incl}). De
+$m'\circ k\circ q=m\circ q=f=m'\circ e'$ i que $m'$ és un monomorfisme en
+resulta $k\circ q=e'$. I $k$ és un epimorfisme: si $u\circ k=v\circ k$,
+aleshores $u\circ e'=v\circ e'$, i com que $e'$ és un epimorfisme, $u=v$. Un
+bimorfisme és un isomorfisme (teorema \ref{teo:bimorfisme-iso}).
+\end{prova}
+
+\begin{ideaclau}
+Tota aplicació és \emph{un epimorfisme seguit d'un monomorfisme}, d'una sola
+manera llevat d'un únic isomorfisme compatible: primer s'enganxen els elements que tenen el mateix valor, i
+després el resultat s'inclou en el codomini. La part del mig és alhora un
+quocient del domini i una part del codomini.
+\end{ideaclau}
+
+\subsection*{Els elements de la imatge}
+
+\begin{proposicio}\label{prop:imatge-globals}
+Sigui $f\colon A\to B$. Un element global $b$ de $B$ pertany a la imatge de
+$f$ si i només si hi ha un element global $a$ de $A$ amb $f\circ a=b$.
+\end{proposicio}
+
+\begin{prova}
+Sigui $f=m\circ q$ la factorització. Si $b=f\circ a$, aleshores
+$b=m\circ(q\circ a)$ passa per $m$. Recíprocament, si $b=m\circ c$ amb $c$ un
+element global de $Q$, aleshores $c=q\circ a$ per a algun element global $a$
+(proposició \ref{prop:quoc-punts-repres}), i $b=m\circ q\circ a=f\circ a$.
+\end{prova}
+
+La imatge és la part dels \emph{valors} de $f$: un mes és a la imatge de $n$
+quan és el mes d'algú.
+
+\begin{observacio}[En altres estadis, compte]\label{obs:imatge-estadis}
+Per a un element $y\in_X B$ en un estadi qualsevol, si $y=f\circ x$ per a
+algun $x\in_X A$, aleshores $y$ pertany a la imatge. El recíproc \emph{no}
+el podem assegurar. Tenim:
+\[
+b\colon\Un\to I\quad\Longrightarrow\quad\text{hi ha }a\colon\Un\to A\text{ amb }
+q\circ a=b ;
+\]
+però no sabem si
+\[
+b\colon X\to I\quad\Longrightarrow\quad\text{hi ha }a\colon X\to A\text{ amb }
+q\circ a=b .
+\]
+La diferència és la de sempre entre trobar-ne un cada vegada i tenir-los tots
+en una aplicació. Preneu com a estadi $X$ el conjunt mateix dels mesos que
+surten, i com a element la seva identitat: demanar una $a$ és demanar una
+aplicació que triï, per a cada mes que surt, un alumne d'aquell mes. Hi
+tornarem a la secció \ref{sec:eleccio}.
+\end{observacio}
+
+\section{Tres conseqüències}
+
+\subsection*{Tot epimorfisme és un quocient}
+
+Al capítol \ref{cap:quocients} vam anomenar \emph{regulars} els epimorfismes
+que són coequalitzadors, i vam deixar pendent si ho són tots.
+
+\begin{teorema}\label{teo:epi-regular}
+En el món de les aplicacions, tot epimorfisme és un quocient del seu parell
+nucli. En particular, tot epimorfisme és regular.
+\end{teorema}
+
+\begin{prova}
+Sigui $f\colon A\to B$ un epimorfisme, i $f=m\circ q$ la seva factorització.
+L'aplicació $m$ és un monomorfisme. També és un epimorfisme: si
+$u\circ m=v\circ m$, aleshores $u\circ f=v\circ f$, i $u=v$. Per tant, $m$ és
+un isomorfisme (teorema \ref{teo:bimorfisme-iso}). Ara, si $h$ és compatible
+amb el parell nucli de $f$, aleshores $h=\bar h\circ q=(\bar h\circ
+m^{-1})\circ f$, i aquesta factorització per $f$ és única perquè $f$ és un
+epimorfisme. Així $f$ compleix la propietat universal del quocient.
+\end{prova}
+
+La demostració no fa servir l'axioma d'elecció.
+
+\begin{corollari}[Particions]\label{cor:particions-epis}
+Les particions d'un conjunt $A$ són les aplicacions exhaustives amb domini
+$A$, considerades llevat d'isomorfisme compatible del codomini. Les relacions d'equivalència en $A$ i les aplicacions exhaustives amb
+domini $A$ es corresponen: a cada relació, el seu quocient; a cada aplicació
+exhaustiva, el seu parell nucli.
+\end{corollari}
+
+\begin{prova}
+Una partició és un epimorfisme regular (definició \ref{def:epi-regular}), i
+acabem de veure que tots els epimorfismes ho són. Els epimorfismes són les
+aplicacions exhaustives (proposició \ref{prop:epi-exhaustiva}). La
+correspondència és el teorema \ref{teo:equiv-particions}.
+\end{prova}
+
+Repartir la classe en grups de treball és donar una aplicació exhaustiva
+$C\to G$: a cada alumne, el seu grup, sense deixar cap grup buit.
+
+\subsection*{Epimorfismes i imatge total}
+
+\begin{teorema}\label{teo:epi-imatge-total}
+Una aplicació $f\colon A\to B$ és un epimorfisme si i només si la seva imatge
+és la part total de $B$:
+\[
+f\ \text{és un epimorfisme}\quad\Longleftrightarrow\quad
+\operatorname{im}(f)\equiv_B\id_B .
+\]
+\end{teorema}
+
+\begin{prova}
+Sigui $f=m\circ q$. Si $f$ és un epimorfisme, hem vist a la demostració
+anterior que $m$ és un isomorfisme, i una part que és un isomorfisme és
+equivalent a la part total. Recíprocament, si $m\equiv_B\id_B$, aleshores $m$
+és un isomorfisme, i $f=m\circ q$ és una composició d'epimorfismes.
+\end{prova}
+
+És la manera estructural de dir \enquote{exhaustiva}: no queda cap part del
+codomini per cobrir. La proposició \ref{prop:imatge-globals} en dona la
+lectura amb elements globals.
+
+\subsection*{Monomorfismes}
+
+A l'altre extrem, ja sabem (exercici \ref{exr:nucli-mono}) que $f$ és un
+monomorfisme si i només si el seu parell nucli és la diagonal: no hi ha res
+per enganxar. Aleshores el quocient és la identitat, i la factorització és
+$f=f\circ\id_A$: un monomorfisme és la seva pròpia imatge.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\small\begin{tabular}{@{}p{0.2\textwidth}p{0.33\textwidth}p{0.33\textwidth}@{}}
+ & \textbf{primer temps: enganxar} & \textbf{segon temps: incloure}\\\hline
+$f$ monomorfisme & no enganxa res: $q$ és un isomorfisme & \\
+$f$ epimorfisme & & no deixa res fora: $m$ és un isomorfisme\\
+$f$ isomorfisme & $q$ és un isomorfisme & $m$ és un isomorfisme
+\end{tabular}
+\end{center}
+
+\section{La imatge d'una part}
+
+\subsection*{Els mesos dels de bàsquet}
+
+Sigui $b\colon B\hookrightarrow C$ la part de la classe dels qui fan bàsquet.
+En quins mesos han nascut? És una part de $M$: la imatge, no de $n$, sinó de
+$n$ mirada només sobre els de bàsquet, és a dir, de la composició $n\circ b$.
+
+\begin{definicio}[Imatge directa]\label{def:imatge-directa}
+Siguin $f\colon A\to B$ una aplicació i $s\colon S\hookrightarrow A$ una part
+de $A$. La \textbf{imatge directa} de $s$ per $f$ és la part de $B$
+\[
+f_*(s)\coloneqq\operatorname{im}(f\circ s) .
+\]
+\end{definicio}
+
+En particular, $f_*(\id_A)=\operatorname{im}(f)$: la imatge de $f$ és la
+imatge directa de la part total. I per la proposició
+\ref{prop:imatge-globals}, un element global $b$ de $B$ pertany a $f_*(s)$ si
+i només si $b=f\circ a$ per a algun element global $a$ que pertany a $s$.
+
+Ara tenim dues maneres de transportar parts al llarg d'una aplicació
+$f\colon A\to B$. La imatge inversa porta parts de $B$ a parts de $A$; la
+imatge directa, parts de $A$ a parts de $B$. No són inverses l'una de l'altra,
+però estan lligades per una relació molt precisa.
+
+Considereu la frase \enquote{tots els de bàsquet han nascut el primer
+trimestre}. Es pot dir de dues maneres. Mirant els mesos: els mesos dels de
+bàsquet són tots del primer trimestre. Mirant els alumnes: els de bàsquet són
+tots alumnes nascuts el primer trimestre. Diuen el mateix.
+
+\begin{teorema}[Imatge directa i imatge inversa]\label{teo:adjuncio}
+Siguin $f\colon A\to B$ una aplicació, $s$ una part de $A$ i $n$ una part de
+$B$. Aleshores
+\[
+f_*(s)\subseteq_B n\quad\Longleftrightarrow\quad s\subseteq_A f^{-1}(n) .
+\]
+\end{teorema}
+
+\begin{prova}
+Per la definició d'imatge, $f_*(s)\subseteq_B n$ si i només si $f\circ s$
+passa per $n$: si passa per $n$, la imatge, que és la part més petita, hi està
+inclosa; i si la imatge hi està inclosa, com que $f\circ s$ passa per la
+imatge, passa per $n$. Que $f\circ s$ passi per $n$ vol dir
+$f\circ s\in_S n$, i per la proposició \ref{prop:imatge-inversa} això
+equival a $s\in_S f^{-1}(n)$: a dir que $s$ passa per $f^{-1}(n)$. I això és
+la inclusió $s\subseteq_A f^{-1}(n)$.
+\end{prova}
+
+Si escrivim $f^*(n)$ per a la imatge inversa $f^{-1}(n)$, el teorema diu
+\[
+f_*(s)\subseteq n\quad\Longleftrightarrow\quad s\subseteq f^*(n) ,
+\]
+i d'una parella d'operacions lligades així se'n diu una \textbf{adjunció},
+que s'escriu $f_*\dashv f^*$. Fixeu-vos que parlem d'operacions que
+transformen parts d'un conjunt en parts d'un altre, i que respecten
+l'equivalència de parts. No són aplicacions entre conjunts: per a això ens
+caldria el conjunt de les parts, que construirem al capítol
+\ref{cap:conj-parts}.
+
+\begin{corollari}\label{cor:adjuncio}
+Per a tota aplicació $f\colon A\to B$:
+\begin{enumerate}
+\item si $s\subseteq_A s'$, aleshores $f_*(s)\subseteq_B f_*(s')$;
+\item $s\subseteq_A f^{-1}(f_*(s))$, per a tota part $s$ de $A$;
+\item $f_*(f^{-1}(n))\subseteq_B n$, per a tota part $n$ de $B$.
+\end{enumerate}
+\end{corollari}
+
+\begin{prova}
+(2) El teorema, amb $n=f_*(s)$: l'esquerra és certa. (3) El teorema, amb
+$s=f^{-1}(n)$: la dreta és certa. (1) Per (2), $s'\subseteq f^{-1}(f_*(s'))$, i
+per tant $s\subseteq f^{-1}(f_*(s'))$; pel teorema, $f_*(s)\subseteq f_*(s')$.
+\end{prova}
+
+Amb la classe: (2) els de bàsquet són alguns dels alumnes nascuts en un
+\enquote{mes de bàsquet}, però potser no tots, perquè en aquells mesos pot
+haver nascut algú que no fa bàsquet. (3) Els mesos dels alumnes nascuts el
+primer trimestre són mesos del primer trimestre, però potser no tots, perquè
+potser ningú no ha nascut al febrer.
+
+\begin{exemple}[La llavor d'un quantificador]\label{ex:imatge-existeix}
+Sigui $r\colon I\hookrightarrow C\times A$ el full d'inscripcions del capítol
+\ref{cap:relacions}, i $p_1\colon C\times A\to C$ la primera projecció. La
+imatge directa $(p_1)_*(r)$ és la imatge de $r_1=p_1\circ r$: la part dels
+alumnes que surten en alguna línia. És a dir, la part dels alumnes $a$ per
+als quals \emph{existeix} una activitat $b$ amb $a\mathrel{r}b$. Al capítol
+\ref{cap:demostracions} vam dir que ens faltava una construcció que
+transformés una part de $C\times A$ en una part de $C$. Aquí la tenim. En
+farem el quantificador existencial quan tinguem el conjunt de les parts
+(definició \ref{def:quant-f}).
+\end{exemple}
+
+\section{Triar representants: l'axioma d'elecció}\label{sec:eleccio}
+
+\subsection*{La pregunta}
+
+Al capítol \ref{cap:monos} vam veure que tota aplicació que té una secció és
+un epimorfisme, i vam deixar oberta la pregunta inversa: \emph{tot
+epimorfisme té una secció?} L'hem tornada a trobar dues vegades. Al capítol
+\ref{cap:quocients}: una secció del quocient és una tria de delegats, un per
+a cada grup. I a l'observació \ref{obs:imatge-estadis}: voldríem escriure
+qualsevol element de la imatge, en qualsevol estadi, com el valor d'algun
+element. Són la mateixa pregunta.
+
+\begin{proposicio}\label{prop:seccio-elevacio}
+Per a una aplicació $e\colon A\to B$, són equivalents:
+\begin{enumerate}
+\item $e$ té una secció: hi ha $s\colon B\to A$ amb $e\circ s=\id_B$;
+\item per a tot estadi $X$ i tot element $b\in_X B$ hi ha un element
+$a\in_X A$ amb $e\circ a=b$.
+\end{enumerate}
+\end{proposicio}
+
+\begin{prova}
+Si $s$ és una secció, $a=s\circ b$ compleix $e\circ a=e\circ s\circ b=b$.
+Recíprocament, apliquem (2) a l'estadi $X=B$ i a l'element $b=\id_B$: hi ha
+$a\colon B\to A$ amb $e\circ a=\id_B$, i és una secció.
+\end{prova}
+
+Una vegada més, un sol element ben triat, la identitat, conté tota la
+informació. Una aplicació exhaustiva compleix (2) per als elements globals
+(és la definició). Tenir secció és complir-ho en \emph{tots} els estadis.
+
+\subsection*{Sabates i mitjons}
+
+Quan podem triar? Si la classe té dotze grups de mes, triem un delegat de
+cada grup, d'un en un, i ja està: dotze tries. Però i si hi ha infinits
+grups?
+
+Un exemple clàssic. Imagineu una col·lecció infinita de parells de sabates.
+Podeu donar una regla per triar una sabata de cada parell: \enquote{l'esquerra}.
+La regla és una aplicació, i és una secció. Imagineu ara una col·lecció
+infinita de parells de mitjons. Els dos mitjons de cada parell són
+indistingibles: no disposem de cap regla distingida, com la de triar sempre
+l'esquerra. Es pot triar un mitjó de cada parell, tots
+alhora? Per a cada parell, pres tot sol, sí: en podem agafar un. El que no
+tenim garantit és que hi hagi una aplicació que faci totes les tries
+alhora. Si n'hi ha una, és una secció; la pregunta és si n'hi ha cap.
+
+\subsection*{L'axioma}
+
+Els catorze axiomes que tenim no ens permeten concloure que tot epimorfisme
+tingui secció. Ho adoptem explícitament com un axioma nou, que és la decisió
+habitual en matemàtiques.\footnote{Se sap, a més, que si la teoria és consistent no es pot deduir
+dels altres: és un resultat sobre models de la teoria, que aquí no demostrem
+ni farem servir (capítol \ref{cap:axiomes}).}
+
+\begin{axioma}[Elecció]\label{ax:eleccio}
+En el món de les aplicacions, tot epimorfisme té una secció.
+\end{axioma}
+
+És l'axioma d'elecció.\footnote{A \emph{Conjunts} és l'axioma 16.} És diferent dels altres. Els axiomes dels
+productes, les sumes o els quocients diuen que existeix una cosa determinada
+per una propietat universal, i per tant única llevat d'un únic isomorfisme.
+L'axioma d'elecció diu que existeix una secció, i no diu quina: un
+epimorfisme en pot tenir moltes, i cap no és millor que les altres. Per això
+el tindrem separat: \textbf{sempre que un resultat el faci servir, ho direm.}
+
+\begin{teorema}[Amb l'axioma d'elecció]\label{teo:amb-eleccio}
+\begin{enumerate}
+\item Sigui $f\colon A\to B$. Un element $y\in_X B$, en qualsevol estadi,
+pertany a la imatge de $f$ si i només si $y=f\circ x$ per a algun
+$x\in_X A$.
+\item Sigui $q\colon A\to A/r$ un quocient. Hi ha una secció $s$ de $q$, i
+per a tota aplicació $h$ compatible amb $r$, $\bar h=h\circ s$.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) Sigui $f=m\circ q$. Si $y=m\circ c$, per l'axioma d'elecció i la
+proposició \ref{prop:seccio-elevacio} hi ha $x\in_X A$ amb $q\circ x=c$, i
+aleshores $f\circ x=y$. L'altra implicació no demana l'axioma. (2) El
+quocient és un epimorfisme, i per l'axioma té una secció. La fórmula és la
+proposició \ref{prop:quoc-seccio}.
+\end{prova}
+
+Amb l'axioma, doncs, l'avís de l'observació \ref{obs:imatge-estadis}
+desapareix, i es pot calcular en un quocient \enquote{per representants}.
+
+\begin{observacio}[El que no ens ha calgut]
+Res del que hem fet fins a aquesta secció no depèn de l'axioma d'elecció: ni
+el quocient i la seva propietat universal, ni la factorització, ni que tot
+epimorfisme sigui un quocient, ni la relació entre imatge directa i imatge
+inversa. Tampoc no el necessitarem per a la major part del que queda. Quan
+es pot evitar, val la pena evitar-lo: una demostració sense elecció diu més,
+perquè construeix el que afirma.
+\end{observacio}
+
+\section{Lectura clàssica}
+
+En la teoria clàssica, la imatge d'una funció $f\colon A\to B$ és el
+subconjunt dels seus valors,
+\[
+f(A)=\{b\in B: b=f(a)\text{ per a algun }a\in A\} ,
+\]
+i la imatge d'un subconjunt $S$ és $f(S)=\{f(a): a\in S\}$. Són la proposició
+\ref{prop:imatge-globals} i la definició \ref{def:imatge-directa}, mirades en
+els elements globals. La factorització és la \emph{descomposició canònica}:
+tota funció és una funció exhaustiva, $A\to f(A)$, seguida d'una inclusió,
+$f(A)\subseteq B$. I el corol·lari \ref{cor:imatge-existeix} és el que, en
+àlgebra, s'anomena el \emph{primer teorema d'isomorfisme}: el quocient del
+domini per \enquote{tenir el mateix valor} és isomorf a la imatge.
+
+La relació del teorema \ref{teo:adjuncio} s'escriu clàssicament
+\[
+f(S)\subseteq N\quad\Longleftrightarrow\quad S\subseteq f^{-1}(N) ,
+\]
+i se sol demostrar element a element. Aquí ha sortit de la definició d'imatge
+com a part més petita.
+
+L'axioma d'elecció s'enuncia clàssicament amb famílies: donada una família de
+conjunts no buits, es pot triar alhora un element de cadascun. Els conjunts
+de la família són les classes de $A$ per a una aplicació exhaustiva
+$e\colon A\to B$, i la tria és una secció. La versió amb fletxes diu el
+mateix sense parlar de famílies de conjunts.
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+Sigui $A$ un conjunt amb algun element global, i $b$ un element global de
+$B$. Trobeu la factorització i la imatge de l'aplicació constant
+$b\circ\bang_A\colon A\to B$.
+\end{exercici}
+
+\begin{solucio}
+L'aplicació és, tal com està escrita, una composició
+$A\xrightarrow{\bang_A}\Un\xrightarrow{b}B$. La segona és un monomorfisme,
+perquè és un element global (exemple \ref{ex:parts-extremes}). La primera és
+un epimorfisme, perquè té una secció: qualsevol element global de $A$. Per la
+unicitat de la factorització (proposició \ref{prop:factoritzacio-unica}), és
+aquesta, i la imatge és la part $b$. Si $A$ fos inicial, la imatge seria la
+part buida.
+\end{solucio}
+
+\begin{exercici}\label{exr:imatge-composicio}
+Siguin $f\colon A\to B$ i $g\colon B\to D$. Demostreu que
+$\operatorname{im}(g\circ f)\subseteq_D\operatorname{im}(g)$, i que si $f$ és
+un epimorfisme són equivalents.
+\end{exercici}
+
+\begin{solucio}
+Sigui $g=m\circ q$ la factorització de $g$. Aleshores
+$g\circ f=m\circ(q\circ f)$ passa per $m$, i com que la imatge de $g\circ f$
+és la part més petita per la qual passa, està inclosa en $m$. Si $f$ és un
+epimorfisme, $q\circ f$ també ho és, i $g\circ f=m\circ(q\circ f)$ és una
+descomposició en epimorfisme i monomorfisme: per la unicitat, $m$ és la
+imatge de $g\circ f$. Amb taquilles: els mesos en què han nascut els amos de
+les taquilles són alguns dels mesos de la classe, i són tots si tothom té
+taquilla.
+\end{solucio}
+
+\begin{exercici}\label{exr:imatge-interseccio}
+Doneu un exemple que mostri que la imatge directa no respecta la intersecció:
+$f_*(s\cap t)$ i $f_*(s)\cap f_*(t)$ poden no ser equivalents.
+\end{exercici}
+
+\begin{solucio}
+Sigui $f=\bang_\Dos\colon\Dos\to\Un$, i siguin $s=\Vv$ i $t=\Ff$, les dues
+parts de $\Dos$. La intersecció $s\cap t$ és la part buida, perquè
+$\Vv\neq\Ff$, i la seva imatge directa és la part buida de $\Un$. En canvi,
+$f_*(\Vv)$ és la imatge de $\bang_\Dos\circ\Vv=\id_\Un$, que és la part total
+de $\Un$, i igualment $f_*(\Ff)$: la intersecció de les dues imatges és la
+part total. Amb la classe: pot ser que ningú no faci alhora bàsquet i coral,
+i que tanmateix hi hagi mesos en què ha nascut algú de bàsquet i algú de la
+coral. Sempre val, això sí, la inclusió
+$f_*(s\cap t)\subseteq f_*(s)\cap f_*(t)$, pel corol·lari
+\ref{cor:adjuncio} i el teorema \ref{teo:interseccio}.
+\end{solucio}
+
+\begin{exercici}
+Demostreu que si $f\colon A\to B$ és un monomorfisme, aleshores
+$f^{-1}(f_*(s))\equiv_A s$ per a tota part $s$ de $A$.
+\end{exercici}
+
+\begin{solucio}
+Com que $f\circ s$ és un monomorfisme, és la seva pròpia imatge:
+$f_*(s)=f\circ s$. Sigui $x\in_X A$. Aleshores $x$ pertany a
+$f^{-1}(f\circ s)$ si i només si $f\circ x$ passa per $f\circ s$, és a dir,
+$f\circ x=f\circ s\circ t$ per a alguna $t$; com que $f$ és un monomorfisme,
+això equival a $x=s\circ t$, a $x\in_X s$. Les dues parts tenen els mateixos
+elements.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}[Transferència]
+En una biblioteca, $p\colon E\to L$ diu de quin llibre és cada exemplar, i
+$S$ és la part dels exemplars que estan en préstec. Descriviu amb paraules:
+(a) la imatge de $p$; (b) $p_*(S)$; (c) $p^{-1}(p_*(S))$; (d) la inclusió
+$S\subseteq p^{-1}(p_*(S))$, i quan no és una equivalència.
+\end{exercici}
+
+\begin{exercici}[Transferència]
+Descomponeu en \enquote{enganxar i incloure}: (a) l'aplicació que a cada
+alumne li fa correspondre la inicial del seu nom, cap al conjunt de les
+lletres; (b) l'aplicació $x\mapsto x^2$ dels reals als reals; (c) l'aplicació
+que a cada enter li fa correspondre la seva posició a l'esfera del rellotge.
+\end{exercici}
+
+\begin{exercici}
+Trobeu la factorització i la imatge de cadascuna de les quatre aplicacions
+$\Dos\to\Dos$.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que la imatge de $\parell{\id_A}{f}\colon A\to A\times B$ és el
+graf de $f$, i que la imatge de la segona projecció del graf,
+$p_2\circ\gamma_f$, és la imatge de $f$.
+\end{exercici}
+
+\begin{exercici}
+Sigui $r$ una relació de $A$ a $B$. Descriviu amb paraules la imatge de $r_1$
+i la de $r_2$, i calculeu-les per al graf d'una aplicació $f\colon A\to B$.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que una aplicació $f$ és un isomorfisme si i només si a la seva
+factorització $f=m\circ q$ tant $q$ com $m$ són isomorfismes.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que $f_*$ respecta la unió:
+$f_*(s\cup t)\equiv_B f_*(s)\cup f_*(t)$. \emph{Indicació:} demostreu que les
+dues parts estan incloses exactament en les mateixes parts $n$ de $B$, fent
+servir el teorema \ref{teo:adjuncio} i que la unió és la part més petita que
+conté les dues (corol·lari \ref{cor:unio-minima}).
+\end{exercici}
+
+\begin{exercici}
+Demostreu que $f$ és un epimorfisme si i només si
+$f_*(f^{-1}(n))\equiv_B n$ per a tota part $n$ de $B$. \emph{Indicació:} per
+a una de les implicacions, preneu $n=\id_B$.
+\end{exercici}
+
+\begin{exercici}
+Siguin $f\colon A\to B$ i $g\colon B\to D$. Demostreu que
+$(g\circ f)_*(s)\equiv_D g_*(f_*(s))$. \emph{Indicació:} exercici
+\ref{exr:imatge-composicio}.
+\end{exercici}
+
+\begin{exercici}
+En la demostració del teorema \ref{teo:factoritzacio}, digueu exactament a
+quina línia es fa servir la separació global. Quin dels tres apartats es
+podria demostrar en qualsevol món de fletxes que tingués quocients?
+\end{exercici}
+
+\begin{exercici}
+Sense l'axioma d'elecció: demostreu que tot epimorfisme $e\colon A\to\Dos$ té
+una secció. \emph{Indicació:} $\Vv$ i $\Ff$ són valors de $e$; definiu la
+secció per casos. Per què aquest argument no serveix per a un codomini
+qualsevol?
+\end{exercici}
+
+\begin{exercici}
+Sigui $f\colon A\to B$ un monomorfisme i suposem que $A$ té algun element
+global. Demostreu, sense l'axioma d'elecció, que $f$ té una retracció.
+\emph{Indicació:} $B$ és la suma de la part $f$ i el seu complement. Compareu
+amb l'enunciat dual, \enquote{tot epimorfisme té una secció}: quin dels dos
+necessita un axioma?
+\end{exercici}
+
+\begin{exercici}[Amb l'axioma d'elecció]
+Sigui $r$ una relació d'equivalència en $A$. Demostreu que hi ha una part
+$s\colon S\hookrightarrow A$ tal que tot element global de $A$ està relacionat
+amb exactament un element global que pertany a $s$. D'una part així se'n diu
+un \emph{sistema de representants}.
+\end{exercici}
+
+\subsection*{Problemes de la lectura clàssica}
+
+\noindent\emph{Aquests problemes venen dels materials clàssics de batxillerat. Es
+resolen en la lectura clàssica, amb elements globals, i fan servir els nombres
+enters, racionals i reals de sempre.}
+
+\begin{exercici}
+Sigui $f\colon\R\to\R$, $f(x)=2x+1$. Calculeu la imatge directa $f_*(s)$ i la
+imatge inversa $f^{-1}(s)$ dels intervals $[1,3]$, $[-2,-1)$ i
+$[1,+\infty)$.
+\resposta{$[3,7]$ i $[0,1]$; \ $[-3,-1)$ i $[-3/2,-1)$; \ $[3,+\infty)$ i
+$[0,+\infty)$.}
+\end{exercici}
+
+\begin{exercici}
+Sigui $f\colon\R\setminus\{-1,1\}\to\R$, $f(x)=\dfrac{x^2}{x^2-1}$. (a) És
+injectiva? (b) Quina n'és la imatge? (c) Escriviu-ne la factorització en un
+epimorfisme seguit d'un monomorfisme.
+\end{exercici}

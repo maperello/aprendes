@@ -1,0 +1,964 @@
+\chapter{Raonar i demostrar}
+\label{cap:demostracions}
+
+A matemàtiques no n'hi ha prou d'arribar a un resultat: cal justificar per
+què és cert. Una \textbf{demostració} és un raonament que, partint del que ja
+sabem (axiomes, definicions i teoremes demostrats abans), arriba a l'enunciat
+que volíem provar. En els capítols anteriors n'hem fet moltes. En aquest ens
+aturem a mirar \emph{com} les hem fet: quin llenguatge fem servir per enunciar
+un teorema, quines regles ens permeten passar d'una afirmació a una altra, i
+quines estratègies tenim per organitzar una demostració. No hi haurà cap axioma
+nou. Al final veurem que les paraules \enquote{per a tot} i
+\enquote{existeix}, que haurem fet servir tota l'estona, tenen una primera
+lectura amb fletxes.
+
+\section{El llenguatge dels teoremes: hipòtesis i tesi}
+
+Gairebé tots els teoremes tenen la mateixa forma: \emph{si passa això,
+aleshores passa allò}. El que se suposa són les \textbf{hipòtesis}; el que es
+vol concloure és la \textbf{tesi}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\small\begin{tabular}{@{}p{0.47\textwidth}p{0.2\textwidth}p{0.2\textwidth}@{}}
+\textbf{Enunciat} & \textbf{Hipòtesi} & \textbf{Tesi}\\\hline
+Si $n$ és un enter senar, $n^2$ és senar. & $n$ és senar & $n^2$ és senar\\
+Tot bimorfisme és un isomorfisme (teorema \ref{teo:bimorfisme-iso}). & $f$ és mono i epi & $f$ és iso\\
+Un conjunt sense elements globals és inicial (teorema \ref{teo:sense-globals}). & $X$ no té elements globals & $X$ és inicial
+\end{tabular}
+\end{center}
+
+Fixeu-vos en dues coses. La primera: sovint la forma \enquote{si\dots\
+aleshores} queda amagada. \enquote{Tot bimorfisme és un isomorfisme} vol dir
+\enquote{si $f$ és un bimorfisme, aleshores $f$ és un isomorfisme}. La segona:
+en tots tres enunciats hi ha una lletra, $n$, $f$ o $X$, que no és cap objecte
+concret. L'enunciat parla de \emph{tots} els enters, de \emph{totes} les
+aplicacions, de \emph{tots} els conjunts. Escrit sencer, el primer és
+\begin{center}
+\emph{per a tot enter $n$, si $n$ és senar, aleshores $n^2$ és senar.}
+\end{center}
+
+Abans de començar una demostració convé fer tres coses: entendre què diu
+l'enunciat; escriure'l amb precisió, separant hipòtesis i tesi i fent
+explícit de qui parla; i triar una estratègia. No hi ha cap recepta per trobar
+una demostració: cal provar, equivocar-se i tornar-hi. El que sí que es pot
+aprendre és el llenguatge i les regles, i és el que farem ara.
+
+\section{Variables i quantificadors}
+
+\subsection*{Enunciats amb forats}
+
+L'enunciat \enquote{$n$ és senar} no és ni vertader ni fals: depèn de qui
+sigui $n$, és a dir, del valor que donem a la lletra $n$. Té un forat, i fins que no l'omplim no diu res. La lletra $n$ és una
+\textbf{variable}, i un enunciat amb variables és el que al capítol
+\ref{cap:caracteristiques} vam anomenar un predicat.
+
+Hi ha dues maneres de tancar el forat. La primera és posar-hi un objecte
+concret: \enquote{$7$ és senar}. La segona és dir \emph{quants} objectes
+compleixen l'enunciat, i les dues respostes més importants són \emph{tots} i
+\emph{algun}.
+
+Amb els connectius del capítol \ref{cap:veritat} no en tenim prou per
+dir-ho. Sigui $X$ un conjunt infinit de nombres enters, i $P(x)$ l'enunciat
+\enquote{$x$ és senar}. Per dir \enquote{tots els elements de $X$ són senars}
+hauríem d'escriure
+\[
+P(x_1)\land P(x_2)\land P(x_3)\land\cdots ,
+\]
+i per dir \enquote{algun element de $X$ és senar},
+\[
+P(x_1)\lor P(x_2)\lor P(x_3)\lor\cdots .
+\]
+Són dues expressions que no s'acaben mai. Ens calen dos símbols nous.
+
+\begin{definicio}
+Sigui $P(x)$ un enunciat amb una variable $x$, que pren valors en una
+col·lecció d'objectes.
+\begin{itemize}
+\item $\forall x\,P(x)$, que es llegeix \enquote{\textbf{per a tot} $x$,
+$P(x)$}, afirma que tots els objectes compleixen $P$.
+\item $\exists x\,P(x)$, que es llegeix \enquote{\textbf{existeix} $x$ tal que
+$P(x)$}, afirma que algun objecte, com a mínim un, compleix $P$.
+\end{itemize}
+Els símbols $\forall$ i $\exists$ són el \textbf{quantificador universal} i el
+\textbf{quantificador existencial}.
+\end{definicio}
+
+Quan cal dir on pren valors la variable, ho escrivim al quantificador:
+$\forall n\in\Z$, $\exists x\in\R$. A la classe: \enquote{tots els alumnes fan
+esport} és $\forall a\,E(a)$, i \enquote{algun alumne fa esport} és
+$\exists a\,E(a)$, on $a$ pren valors en els alumnes.
+
+\subsection*{Variables lliures i lligades}
+
+Compareu aquests dos enunciats sobre nombres reals:
+\[
+x^2\ge 4\qquad\text{i}\qquad\forall x\ (x^2\ge 0) .
+\]
+El primer té un forat: la variable $x$ hi és \textbf{lliure}, i l'enunciat no
+és vertader ni fals fins que no diem qui és $x$. El segon no en té cap: el
+quantificador ha tancat el forat. La variable $x$ hi és \textbf{lligada}, i
+l'enunciat és vertader.
+
+Una variable lligada és només una marca que diu quin forat tanca el
+quantificador. Li podem canviar el nom sense canviar res:
+$\forall x\,(x^2\ge0)$ i $\forall t\,(t^2\ge0)$ diuen exactament el mateix. Ja
+ho coneixeu d'altres llocs: a la suma
+\[
+\sum_{k=1}^{n}k
+\]
+la lletra $k$ és lligada (podem escriure-hi $j$ i la suma és la mateixa) i la
+lletra $n$ és lliure (el resultat depèn de $n$).
+
+Un enunciat pot tenir variables de les dues menes. A
+\[
+\exists y\ (y^2=x)
+\]
+la $y$ és lligada i la $x$ és lliure: és un enunciat sobre $x$, que diu
+\enquote{$x$ té una arrel quadrada}. És vertader si $x$ és $4$ i fals si $x$
+és $-1$. A la variable lligada li podem canviar el nom: $\exists t\ (t^2=x)$
+diu el mateix. A la lliure, no: $\exists y\ (y^2=z)$ és un enunciat sobre $z$,
+i dins d'un text on $x$ i $z$ siguin nombres diferents diu una altra cosa.
+
+\begin{ideaclau}
+Un enunciat sense variables lliures és una \emph{proposició}: és vertader o
+fals. Un enunciat amb variables lliures és un \emph{predicat}: es converteix
+en proposició quan substituïm les variables per objectes o quan les lliguem
+amb quantificadors. Els teoremes són proposicions. Quan en un teorema hi veieu
+una variable que sembla lliure, com a \enquote{si $n$ és senar, $n^2$ és
+senar}, és que hi ha un $\forall$ que no s'ha escrit.
+\end{ideaclau}
+
+\section{Ordre i negació dels quantificadors}\label{sec:ordre-negacio}
+
+\subsection*{L'ordre importa}
+
+A l'institut hi ha alumnes i taquilles. Compareu:
+\begin{itemize}
+\item \emph{per a tot alumne hi ha una taquilla que és seva}:\quad
+$\forall a\,\exists t\ \ T(a,t)$;
+\item \emph{hi ha una taquilla que és de tots els alumnes}:\quad
+$\exists t\,\forall a\ \ T(a,t)$.
+\end{itemize}
+La primera diu que ningú no es queda sense taquilla, i cadascú pot tenir la
+seva. La segona diu que tota la classe comparteix una mateixa taquilla. En la
+primera, la taquilla \emph{pot dependre} de l'alumne; en la segona, ha de ser
+la mateixa per a tots.
+
+Amb nombres reals passa igual:
+\begin{itemize}
+\item $\forall x\,\exists y\ (y>x)$: per a cada nombre n'hi ha un de més
+gran. És vertader: per a cada $x$ podem prendre $y=x+1$.
+\item $\exists y\,\forall x\ (y>x)$: hi ha un nombre més gran que tots. És
+fals.
+\end{itemize}
+Si el segon enunciat és vertader, el primer també, perquè l'objecte que
+serveix per a tots serveix per a cadascun. A l'inrevés no, com acabem de
+veure. Dos quantificadors \emph{iguals} seguits, en canvi, sí que es poden
+intercanviar: $\forall x\,\forall y$ és el mateix que $\forall y\,\forall x$,
+i $\exists x\,\exists y$ el mateix que $\exists y\,\exists x$.
+
+\subsection*{Negar un enunciat amb quantificadors}
+
+Què cal perquè sigui fals que \enquote{tots els alumnes han aprovat}? No cal
+que hagin suspès tots: n'hi ha prou que n'hi hagi \emph{un} que no hagi
+aprovat. I què cal perquè sigui fals que \enquote{algun alumne ha
+aprovat}? Que \emph{cap} no hagi aprovat: que tots hagin suspès.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}rcl@{}}
+$\lnot\,\forall x\,P(x)$ & és el mateix que & $\exists x\,\lnot P(x)$\\
+$\lnot\,\exists x\,P(x)$ & és el mateix que & $\forall x\,\lnot P(x)$
+\end{tabular}
+\end{center}
+
+La negació travessa un quantificador canviant-lo per l'altre. Si n'hi ha més
+d'un, els travessa d'un en un:
+\[
+\lnot\,\forall x\,\exists y\ Q(x,y)\quad\text{és}\quad
+\exists x\,\lnot\exists y\ Q(x,y)\quad\text{és}\quad
+\exists x\,\forall y\ \lnot Q(x,y) .
+\]
+Negar \enquote{per a tot alumne hi ha una taquilla que és seva} és afirmar
+\enquote{hi ha un alumne tal que cap taquilla no és seva}.
+
+Quan la negació arriba a dins, calen les lleis del capítol
+\ref{cap:veritat}: les de De Morgan i la negació del condicional,
+\[
+\lnot(a\to b)=a\land\lnot b ,
+\]
+que es comprova amb una taula. Una promesa \enquote{si $a$, aleshores $b$}
+només es trenca quan passa $a$ i no passa $b$.
+
+\begin{exemple}\label{ex:negar}
+\begin{enumerate}
+\item \emph{El quadrat de tot enter senar és senar}:
+$\forall n\,\bigl(S(n)\to S(n^2)\bigr)$. La negació és
+$\exists n\,\bigl(S(n)\land\lnot S(n^2)\bigr)$: hi ha un enter senar que té
+el quadrat parell.
+\item \emph{$m$ és un monomorfisme}: per a totes $u$ i $v$, si
+$m\circ u=m\circ v$, aleshores $u=v$. La negació: hi ha dues fletxes $u$ i
+$v$ amb $m\circ u=m\circ v$ i $u\neq v$. Per demostrar que una fletxa
+\emph{no} és un monomorfisme, cal trobar aquestes dues fletxes.
+\end{enumerate}
+\end{exemple}
+
+\section{Les quatre regles dels quantificadors}
+
+Sabem què volen dir $\forall$ i $\exists$. Ara ens cal saber com es fan servir
+en una demostració. Per a cada quantificador hi ha dues regles: una diu què en
+podem treure quan el tenim (\emph{eliminació}, E), i l'altra diu què hem de
+fer per obtenir-lo (\emph{introducció}, I).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\small\begin{tabular}{@{}p{0.09\textwidth}p{0.40\textwidth}p{0.38\textwidth}@{}}
+\textbf{Regla} & \textbf{Què permet} & \textbf{Condició}\\\hline
+$\forall$E & d'una afirmació sobre tots, treure'n un cas particular & la substitució ha de ser correcta\\
+$\forall$I & d'una demostració per a un objecte arbitrari, concloure que val per a tots & de l'objecte no se'n pot haver suposat res de particular\\
+$\exists$I & d'un testimoni, concloure que existeix un objecte & el testimoni ha de complir la propietat\\
+$\exists$E & raonar a partir d'un testimoni hipotètic & el testimoni és un nom nou, i no pot sortir a la conclusió
+\end{tabular}
+\end{center}
+
+\subsection*{\texorpdfstring{$\forall$}{∀}E: de tots a un}
+
+Si sabem $\forall x\,P(x)$, podem afirmar $P(t)$ per a qualsevol objecte $t$.
+
+\emph{Correcte.} Sabem que el quadrat de tot nombre real és més gran o igual
+que zero. Per tant, $(-3)^2\ge0$, i també $(a+b)^2\ge0$ per a tots els nombres
+reals $a$ i $b$.
+
+\emph{Incorrecte.} Sabem que $\forall x\,\exists y\ (y>x)$. Substituïm $x$ per
+$y$ i obtenim $\exists y\ (y>y)$: hi ha un nombre més gran que ell mateix.
+L'error és que la $y$ que hem posat ha quedat atrapada pel quantificador
+$\exists y$, que parlava d'una altra cosa. Abans de substituir cal canviar el
+nom de la variable lligada: $\forall x\,\exists z\ (z>x)$ dona, correctament,
+$\exists z\ (z>y)$.
+
+\subsection*{\texorpdfstring{$\forall$}{∀}I: d'un d'arbitrari a tots}
+
+Per demostrar $\forall x\,P(x)$, prenem un objecte $x$ del qual no suposem res
+i demostrem $P(x)$. És el que fem cada vegada que una demostració comença amb
+\enquote{sigui $x$\dots}.
+
+Per escriure la regla amb precisió ens cal una mica de notació. Escrivim
+$\Gamma$ per al conjunt de les hipòtesis que tenim obertes en un moment de la
+demostració: el que sabem i el que estem suposant. I escrivim
+$\Gamma\vdash Q$ per dir \enquote{de $\Gamma$ se'n dedueix $Q$}. La regla és
+\[
+\frac{\Gamma\vdash P(c)}{\Gamma\vdash\forall x\,P(x)}\qquad(\forall\text{I})
+\]
+sempre que el nom $c$ no surti en cap hipòtesi de $\Gamma$, ni tampoc a
+l'enunciat $\forall x\,P(x)$ que volem concloure. La condició diu exactament
+què vol dir \enquote{arbitrari}: si hem demostrat $P(c)$ sense cap hipòtesi
+que parli de $c$, la mateixa demostració serveix per a qualsevol altre
+objecte. En canvi, si $P(c)$ és ella mateixa una hipòtesi, no en podem
+concloure $\forall x\,P(x)$.
+
+\emph{Correcte.} Sigui $n$ un enter. Aleshores $n(n+1)$ és parell (ho
+demostrarem a l'exemple \ref{ex:nn1-parell}). Com que de $n$ no n'hem suposat
+res, hem demostrat que $n(n+1)$ és parell per a tot enter $n$.
+
+\emph{Incorrecte.} Sigui $n$ un enter, i suposem que és parell: $n=2k$.
+Aleshores $n^2=4k^2$ és múltiple de $4$. Per tant, el quadrat de tot enter és
+múltiple de $4$. L'error és que de $n$ n'hem suposat una cosa particular, ser
+parell. El que hem demostrat és només que el quadrat de tot enter
+\emph{parell} és múltiple de $4$.
+
+El mateix error, en geometria: dibuixar un triangle, que sense voler ens ha
+sortit isòsceles, i fer servir en la demostració una propietat que es veu al
+dibuix.
+
+\subsection*{\texorpdfstring{$\exists$}{∃}I: d'un testimoni a l'existència}
+
+Per demostrar $\exists x\,P(x)$ n'hi ha prou d'ensenyar un objecte $t$ i
+comprovar $P(t)$. Aquest objecte és un \textbf{testimoni}, la mateixa paraula
+que fem servir des del capítol \ref{cap:punts}: dir que una fletxa passa per
+una altra és dir que \emph{existeix} una fletxa que ho fa possible.
+
+\emph{Correcte.} Hi ha un nombre primer parell: el $2$ és primer i és parell.
+
+\emph{Incorrecte.} Hi ha un nombre primer més gran que $7$ i més petit que
+$11$: el $9$. El testimoni no compleix la propietat, perquè $9=3\cdot3$.
+
+\subsection*{\texorpdfstring{$\exists$}{∃}E: fer servir que n'hi ha algun}
+
+Aquesta és la regla més delicada. Sabem que $\exists x\,P(x)$: n'hi ha algun,
+però no sabem quin. Per poder-ne parlar li posem un nom, \enquote{sigui $c$ un
+objecte tal que $P(c)$}, i continuem raonant amb $c$.
+
+Sabem que algú s'ha deixat una jaqueta a l'aula, i sabem també que tota
+persona que s'hi deixa una jaqueta és alumna del centre. Donem
+provisionalment un nom, $c$, a la persona que se l'ha deixada. Com que $c$
+s'ha deixat una jaqueta, i tota persona que ho fa és alumna, deduïm que $c$
+és alumna. Per tant, \emph{algun alumne s'ha deixat una jaqueta a l'aula}.
+Aquesta conclusió ja no parla de $c$, i per això podem retirar la hipòtesi
+provisional. Però $c$ és un nom que hem inventat: no el podem confondre amb
+en Pau, de qui ja parlàvem, ni podem acabar concloent \enquote{$c$ ha de
+recollir-la}, com si tothom sabés qui és.
+
+La regla, doncs, té dues condicions: el nom $c$ ha de ser \emph{nou}, i la
+conclusió final no pot parlar de $c$. Escrita amb precisió:
+\[
+\frac{\Gamma\vdash\exists x\,P(x)\qquad\quad\Gamma,\ P(c)\vdash Q}
+{\Gamma\vdash Q}
+\qquad(\exists\text{E})
+\]
+on $c$ és un nom nou: no surt a la premissa $\exists x\,P(x)$, ni a les
+hipòtesis obertes $\Gamma$, ni a la conclusió $Q$. Les tres condicions fan
+falta. Si $c$ ja sortís a $P(x)$ o a $\Gamma$, estaríem confonent el testimoni,
+de qui només sabem que n'hi ha algun, amb un objecte que ja teníem fixat. La
+regla es llegeix de dalt a baix: si del que
+sabem se'n dedueix que n'hi ha algun, i si afegint-hi la hipòtesi provisional
+$P(c)$ se'n dedueix $Q$, aleshores $Q$ es dedueix del que sabíem, sense la
+hipòtesi provisional.
+
+Fixeu-vos que la regla \emph{no} diu que de $\exists x\,P(x)$ se'n dedueixi
+$P(c)$. L'afirmació $P(c)$ és una hipòtesi que fem durant una part de la
+demostració, i que desapareix quan arribem a $Q$.
+
+\emph{Correcte.} Suposem que $n$ és senar: existeix un enter $k$ amb $n=2k+1$.
+Sigui $k$ un enter així. Aleshores $n^2=2(2k^2+2k)+1$, i per tant existeix un
+enter $j$ amb $n^2=2j+1$. La conclusió, \enquote{$n^2$ és senar}, ja no parla
+de $k$.
+
+\emph{Incorrecte.} Hi ha un enter parell i hi ha un enter senar. Sigui $c$ un
+enter parell. Sigui $c$ un enter senar. Aleshores $c$ és parell i senar.
+L'error és que la segona vegada el nom $c$ no era nou.
+
+\subsection*{Un raonament sencer}
+
+Vegem les regles treballant juntes, amb les lleis del capítol
+\ref{cap:veritat}. Considerem aquest raonament:
+\begin{quote}
+A tot gat simpàtic i intel·ligent li agrada el fetge picat. Tots els gats
+siamesos són simpàtics. Hi ha un gat siamès a qui no agrada el fetge picat.
+Per tant, hi ha un gat que no és intel·ligent.
+\end{quote}
+La variable $x$ pren valors en els gats, i escrivim $S(x)$ per \enquote{és
+simpàtic}, $I(x)$ per \enquote{és intel·ligent}, $F(x)$ per \enquote{li agrada
+el fetge picat} i $G(x)$ per \enquote{és siamès}. Les tres premisses i la
+conclusió són
+\[
+\begin{array}{l}
+\forall x\,\bigl(S(x)\land I(x)\to F(x)\bigr)\\
+\forall x\,\bigl(G(x)\to S(x)\bigr)\\
+\exists x\,\bigl(G(x)\land\lnot F(x)\bigr)\\\hline
+\exists x\,\lnot I(x)
+\end{array}
+\]
+I la deducció, pas a pas:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\small\begin{tabular}{@{}rll@{}}
+1. & $\forall x\,\bigl(S(x)\land I(x)\to F(x)\bigr)$ & premissa\\
+2. & $\forall x\,\bigl(G(x)\to S(x)\bigr)$ & premissa\\
+3. & $\exists x\,\bigl(G(x)\land\lnot F(x)\bigr)$ & premissa\\
+4. & \quad $G(a)\land\lnot F(a)$ & hipòtesi provisional, amb $a$ nou\\
+5. & \quad $G(a)\to S(a)$ & $\forall$E, de 2\\
+6. & \quad $S(a)\land I(a)\to F(a)$ & $\forall$E, de 1\\
+7. & \quad $G(a)$ & de 4\\
+8. & \quad $\lnot F(a)$ & de 4\\
+9. & \quad $S(a)$ & \emph{modus ponens}, de 5 i 7\\
+10. & \quad $\lnot\bigl(S(a)\land I(a)\bigr)$ & \emph{modus tollens}, de 6 i 8\\
+11. & \quad $\lnot S(a)\lor\lnot I(a)$ & De Morgan, de 10\\
+12. & \quad $\lnot I(a)$ & de 9 i 11\\
+13. & \quad $\exists x\,\lnot I(x)$ & $\exists$I, de 12\\
+14. & $\exists x\,\lnot I(x)$ & $\exists$E, de 3 i de 4--13
+\end{tabular}
+\end{center}
+A la línia 4 donem un nom, $a$, al gat siamès de la premissa 3. És un nom nou,
+i tot el que ve després, fins a la línia 13, depèn d'aquesta hipòtesi
+provisional. La línia 13 ja no parla de $a$, i per això a la línia 14 la
+podem afirmar sense la hipòtesi. Fixeu-vos també en l'ordre: primer hem donat
+nom al gat de l'existencial, i després hi hem aplicat les premisses
+universals. A l'inrevés no hauria funcionat. La regla $\forall$I no ha
+calgut, perquè la conclusió no és universal.
+
+\begin{observacio}[On hem fet servir aquestes regles]
+A cada pàgina. \enquote{Sigui $x\in_X A$ un element qualsevol\dots} és
+$\forall$I. \enquote{Hi ha una fletxa $\bar x$ tal que $x=m\circ\bar x$; amb
+aquesta $\bar x$\dots} és $\exists$E. \enquote{Prenem $g=f\circ k^{-1}$;
+aleshores\dots, i per tant existeix una fletxa $g$ tal que\dots} és
+$\exists$I. I cada vegada que hem aplicat un teorema a un cas concret hem fet
+$\forall$E.
+\end{observacio}
+
+\section{Demostració directa i cap enrere}
+
+\subsection*{Directa}
+
+Per demostrar \enquote{si $H$, aleshores $T$} directament, suposem $H$ i, amb
+una cadena de passos, arribem a $T$. Cada pas és un \emph{modus ponens}
+(exemple \ref{ex:modus-ponens}): sabem $P$, sabem que $P$ implica $Q$, i en
+concloem $Q$.
+
+\begin{exemple}\label{ex:senar}
+\emph{Si $n$ és un enter senar, $n^2$ és senar.} Sigui $n$ un enter senar.
+Aleshores $n=2k+1$ per a algun enter $k$, i
+\[
+n^2=4k^2+4k+1=2(2k^2+2k)+1,
+\]
+que és senar, perquè $2k^2+2k$ és un enter.
+\end{exemple}
+
+\begin{exemple}
+\emph{Si $s$ és una secció de $r$ i $s'$ és una secció de $r'$, aleshores
+$s'\circ s$ és una secció de $r\circ r'$.} Les hipòtesis són $r\circ s=\id$ i
+$r'\circ s'=\id$. Calculem:
+\[
+(r\circ r')\circ(s'\circ s)=r\circ(r'\circ s')\circ s=r\circ s=\id .
+\]
+\end{exemple}
+
+Aquests dos exemples mostren els estils que hem fet servir en tota la monografia:
+raonar amb un objecte arbitrari, i calcular amb fletxes. Al capítol
+\ref{cap:punts} hi vam afegir els diagrames i els elements. Totes les
+estratègies d'aquest capítol serveixen en qualsevol d'aquests estils.
+
+\subsection*{Cap enrere}
+
+De vegades no se sap com començar, però sí on cal arribar. Aleshores es
+treballa \emph{cap enrere}: ens preguntem de quina afirmació sortiria la tesi,
+i després de quina sortiria aquesta, fins que arribem a alguna cosa que ja
+sabem. Al final, la demostració s'escriu en l'ordre bo, i cal comprovar que
+cada pas es pot recórrer en aquest sentit.
+
+\begin{exemple}
+\emph{Si $x,y\ge0$, aleshores $\sqrt{xy}\le\dfrac{x+y}{2}$.}
+Cap enrere: la desigualtat sortiria de $2\sqrt{xy}\le x+y$, i aquesta de
+$0\le x-2\sqrt{xy}+y$. Però $x-2\sqrt{xy}+y=(\sqrt x-\sqrt y)^2$, que sempre
+és més gran o igual que zero.
+
+En l'ordre bo: com que $(\sqrt x-\sqrt y)^2\ge0$, tenim
+$x+y-2\sqrt{xy}\ge0$, és a dir, $2\sqrt{xy}\le x+y$, i dividint per $2$
+obtenim la desigualtat.
+\end{exemple}
+
+\section{Contrarecíproc i reducció a l'absurd}
+
+\subsection*{El contrarecíproc}
+
+Al capítol \ref{cap:veritat} vau comprovar, amb una taula, que $a\to b$ i
+$\lnot b\to\lnot a$ són la mateixa aplicació. Per tant, demostrar
+\enquote{si $H$, aleshores $T$} és el mateix que demostrar \enquote{si no $T$,
+aleshores no $H$}. Val la pena quan la negació de la tesi dona més informació
+que la hipòtesi.
+
+\begin{exemple}\label{ex:quadrat-parell}
+\emph{Si $n^2$ és parell, $n$ és parell.} Directament costa: saber que
+$n^2=2k$ no diu gaire res de $n$. El contrarecíproc és \emph{si $n$ és senar,
+$n^2$ és senar}, que és l'exemple \ref{ex:senar}.
+\end{exemple}
+
+\begin{exemple}
+Al capítol \ref{cap:construccions} vam demostrar que si algun conjunt té dos
+elements globals diferents, aleshores $\Vv\neq\Ff$ (proposició
+\ref{prop:vf-diferents}). I tot seguit ho vam dir \enquote{a l'inrevés}: si
+$\Vv=\Ff$, cap conjunt no té dos elements globals diferents. Era el
+contrarecíproc.
+\end{exemple}
+
+Compte: el contrarecíproc de \enquote{si $H$, aleshores $T$} no és el
+\emph{recíproc}, \enquote{si $T$, aleshores $H$}, que és un altre enunciat i
+pot ser fals. Tot isomorfisme és un monomorfisme; no tot monomorfisme és un
+isomorfisme.
+
+\subsection*{La reducció a l'absurd}
+
+Per demostrar $p$, suposem $\lnot p$ i arribem a una contradicció: a una
+afirmació i la seva negació alhora. Com que una contradicció no pot ser
+vertadera (llei de no-contradicció), la suposició $\lnot p$ ha de ser falsa, i
+per tant $p$ és vertadera (tercer exclòs).
+
+\begin{exemple}
+\emph{$\sqrt2$ no és racional.} Suposem que ho és: $\sqrt2=a/b$, amb $a$ i
+$b$ enters sense factors comuns. Aleshores $a^2=2b^2$, de manera que $a^2$ és
+parell, i per l'exemple \ref{ex:quadrat-parell}, $a$ és parell: $a=2c$.
+Substituint, $4c^2=2b^2$, és a dir, $b^2=2c^2$, i $b$ també és parell. Per
+tant, $a$ i $b$ tenen el factor comú $2$, contra el que havíem suposat.
+\end{exemple}
+
+Ja n'hem fet unes quantes. Per veure que no hi ha cap aplicació $\Un\to\Zero$
+(teorema \ref{teo:zero-sense-punts}) vam suposar que n'hi havia una i vam
+arribar a contradir l'axioma de no-degeneració. I per veure que $\Vv\neq\Ff$
+(teorema \ref{teo:v-diferent-f}) vam suposar $\Vv=\Ff$ i vam arribar al mateix
+lloc.
+
+\section{Demostració per casos i contraexemples}
+
+\subsection*{Per casos}
+
+Quan els objectes de què parla l'enunciat es reparteixen en dues menes, n'hi
+ha prou de demostrar la tesi per a cada mena. La regla lògica és: si $p$
+implica $r$, i $q$ implica $r$, i passa $p$ o passa $q$, aleshores passa $r$.
+
+\begin{exemple}\label{ex:nn1-parell}
+\emph{Per a tot enter $n$, $n(n+1)$ és parell.} Sigui $n$ un enter. És parell
+o és senar.
+\begin{itemize}
+\item Si $n=2k$: $n(n+1)=2k(2k+1)$, que és parell.
+\item Si $n=2k+1$: $n(n+1)=(2k+1)(2k+2)=2(2k+1)(k+1)$, que és parell.
+\end{itemize}
+\end{exemple}
+
+Amb fletxes, aquesta estratègia té una explicació que ja coneixem:
+\emph{repartir en casos és descompondre en una suma}, i una aplicació que surt
+d'una suma queda determinada pel que fa a cada sumand.
+
+\begin{teorema}[Demostració per casos]\label{teo:casos}
+Sigui $P\colon A+B\to\Dos$ un predicat sobre una suma. Aleshores $P$ és
+l'aplicació constant $\Vv$ si i només si $P\circ i_1$ és la constant $\Vv$ de
+$A$ i $P\circ i_2$ és la constant $\Vv$ de $B$.
+\end{teorema}
+
+\begin{prova}
+Si $P=\Vv\circ\bang_{A+B}$, aleshores
+$P\circ i_1=\Vv\circ\bang_{A+B}\circ i_1=\Vv\circ\bang_A$, i igual amb $i_2$.
+Recíprocament, suposem que $P\circ i_1=\Vv\circ\bang_A$ i
+$P\circ i_2=\Vv\circ\bang_B$. L'aplicació $\Vv\circ\bang_{A+B}$ compleix les
+mateixes dues igualtats. Com que les injeccions determinen (proposició
+\ref{prop:inj-determinen}), $P=\Vv\circ\bang_{A+B}$.
+\end{prova}
+
+I d'on surt la suma? D'una pregunta. Pel teorema \ref{teo:complement}, tota
+pregunta de sí o no sobre un conjunt el parteix en una suma: la part dels qui
+responen que sí i el seu complement. A l'exemple, la pregunta és
+\enquote{ets parell?}. Demostrar una propietat \enquote{per als qui sí i per
+als qui no} és demostrar-la per a tothom.
+
+Ja ho havíem fet en la demostració del corol·lari \ref{cor:globals-suma}: o bé
+$X_1$ té un element global, o bé en té $X_2$, i en cada cas vam arribar a la
+conclusió.
+
+\subsection*{Contraexemples}
+
+Per demostrar que un enunciat universal $\forall x\,P(x)$ és \emph{fals} n'hi
+ha prou, per la regla de la negació, de trobar un objecte que no compleixi
+$P$. Aquest objecte és un \textbf{contraexemple}. Un de sol és suficient.
+
+\begin{exemple}
+\emph{Per a tot natural $n$, $n^2+n+41$ és primer.} És cert per a
+$n=0,1,\dots,39$, i tanmateix és fals: per a $n=40$ obtenim
+$40^2+40+41=41^2$. Comprovar molts casos no és demostrar.
+\end{exemple}
+
+\begin{exemple}
+Si $g\circ f$ és un monomorfisme, $f$ ho és (proposició
+\ref{prop:cancel-mono}). Ho ha de ser $g$? No. Siguin
+$f=\Vv\colon\Un\to\Dos$ i $g=\bang_\Dos\colon\Dos\to\Un$. La composició
+$g\circ f=\id_\Un$ és un monomorfisme. Però $g$ no ho és:
+$g\circ\Vv=g\circ\Ff$ i $\Vv\neq\Ff$.
+\end{exemple}
+
+\begin{exemple}
+Un contraexemple pot ser tot un món. \emph{En tot món de fletxes, un
+bimorfisme és un isomorfisme}: fals, i el contraexemple és el metro amb
+recorreguts. \emph{En tot món de fletxes amb sumes, les injeccions no es
+confonen}: fals, i el contraexemple és el món dels nombres amb l'ordre. Per
+això en el món de les aplicacions aquestes propietats han necessitat axiomes.
+\end{exemple}
+
+\section{Existència i unicitat}
+
+L'enunciat \enquote{existeix un únic $x$ tal que $P(x)$}, que s'escriu
+$\exists!\,x\,P(x)$, ajunta dues afirmacions:
+\begin{itemize}
+\item \textbf{existència}: $\exists x\,P(x)$;
+\item \textbf{unicitat}: $\forall x\,\forall y\,\bigl(P(x)\land P(y)\to x=y\bigr)$.
+\end{itemize}
+Se solen demostrar per separat. Per a l'existència es troba o es construeix un
+testimoni. Per a la unicitat se suposa que n'hi ha dos i es demostra que són
+iguals.
+
+\begin{exemple}
+\emph{Si $a\neq0$, l'equació $ax+b=0$ té una única solució real.}
+Existència: $x=-b/a$ la compleix, perquè $a\cdot(-b/a)+b=0$. Unicitat: si
+$ax+b=0$ i $ay+b=0$, restant obtenim $a(x-y)=0$, i com que $a\neq0$, $x=y$.
+\end{exemple}
+
+Fixeu-vos que la unicitat, tota sola, no diu que n'hi hagi cap: diu que n'hi
+ha \emph{com a màxim} un. És el que vam remarcar de la separació global al
+capítol \ref{cap:punts}: assegura que hi ha com a màxim una aplicació amb uns
+valors donats, i no que n'hi hagi cap.
+
+\begin{ideaclau}
+Les definicions més importants d'aquesta monografia són enunciats d'existència i
+unicitat: el conjunt terminal (\enquote{des de cada conjunt hi ha una única
+aplicació cap a $\Un$}), el producte, la suma, la característica d'una part.
+Són les \emph{propietats universals}. L'existència serveix per construir
+fletxes. La unicitat serveix per demostrar igualtats: dues fletxes que
+resolen el mateix problema d'existència i unicitat són la mateixa.
+\end{ideaclau}
+
+\begin{observacio}[Existir sense dir quin]
+Una demostració d'existència no sempre ensenya el testimoni. Un exemple
+clàssic: \emph{hi ha dos nombres irracionals $a$ i $b$ tals que $a^b$ és
+racional.} Considerem $\sqrt2^{\sqrt2}$. Si és racional, prenem
+$a=b=\sqrt2$. Si és irracional, prenem $a=\sqrt2^{\sqrt2}$ i $b=\sqrt2$, i
+aleshores $a^b=\sqrt2^{\,2}=2$. En tots dos casos hem acabat, però la
+demostració no diu en quin dels dos casos som. És una demostració per casos
+que es recolza en el tercer exclòs.
+\end{observacio}
+
+\section{Els quantificadors i les fletxes: primera interpretació}
+
+Fins aquí, $\forall$ i $\exists$ han estat paraules del llenguatge amb què
+enunciem i demostrem. Ara que al capítol \ref{cap:veritat} hem vist la lògica
+de proposicions a dins del món de les aplicacions, podem preguntar-nos què en
+podem dir, dels quantificadors, amb fletxes.
+
+Sigui $P\colon A\to\Dos$ un predicat sobre un conjunt $A$. Escrivim
+$\forall a\in A\ P(a)$ per dir que tot element global $a$ de $A$ compleix
+$P$, és a dir, $P(a)=\Vv$; i $\exists a\in A\ P(a)$ per dir que algun element
+global el compleix.
+
+\begin{teorema}\label{teo:quantificadors}
+Sigui $P\colon A\to\Dos$ un predicat.
+\begin{enumerate}
+\item $\forall a\in A\ P(a)$ si i només si $P=\Vv\circ\bang_A$.
+\item $\exists a\in A\ P(a)$ si i només si $P\neq\Ff\circ\bang_A$.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) Si $P=\Vv\circ\bang_A$, per a tot element global $a$ tenim
+$P\circ a=\Vv\circ\bang_A\circ a=\Vv$. Recíprocament, si $P(a)=\Vv$ per a tot
+element global $a$, les aplicacions $P$ i $\Vv\circ\bang_A$ tenen el mateix
+valor en tots els elements globals, i per la separació global són iguals.
+
+(2) Suposem que hi ha un element global $a$ amb $P(a)=\Vv$. Si fos
+$P=\Ff\circ\bang_A$, tindríem $\Vv=P\circ a=\Ff$, i $\Vv\neq\Ff$. Per tant,
+$P\neq\Ff\circ\bang_A$. Per a l'altra implicació demostrem el contrarecíproc:
+suposem que no hi ha cap element global amb $P(a)=\Vv$. Com que $\Dos$ només
+té dos elements globals (corol·lari \ref{cor:dos-elements}), $P(a)=\Ff$ per a
+tot $a$, i per la separació global, $P=\Ff\circ\bang_A$.
+\end{prova}
+
+Amb parts: \enquote{tots compleixen $P$} vol dir que $P$ representa la part
+total, i \enquote{algun compleix $P$} vol dir que $P$ no representa la part
+buida.
+
+\begin{teorema}[Negació dels quantificadors]\label{teo:negacio-quant}
+Per a tot predicat $P\colon A\to\Dos$:
+\begin{enumerate}
+\item no és cert que $\forall a\in A\ P(a)$ si i només si
+$\exists a\in A\ \lnot P(a)$;
+\item no és cert que $\exists a\in A\ P(a)$ si i només si
+$\forall a\in A\ \lnot P(a)$.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(2) Pel teorema anterior, que no existeixi cap $a$ amb $P(a)$ vol dir
+$P=\Ff\circ\bang_A$. Component amb $\lnot$, això equival a
+$\lnot\circ P=\Vv\circ\bang_A$ (en un sentit componem amb $\lnot$, i en
+l'altre també, perquè $\lnot\circ\lnot=\id_\Dos$). I això és
+$\forall a\in A\ \lnot P(a)$.
+
+(1) Igualment, que no tots compleixin $P$ vol dir $P\neq\Vv\circ\bang_A$,
+que equival a $\lnot\circ P\neq\Ff\circ\bang_A$, i això és
+$\exists a\in A\ \lnot P(a)$.
+\end{prova}
+
+Hem justificat amb fletxes les dues lleis de negació de la secció
+\ref{sec:ordre-negacio} quan quantifiquem els elements globals d'un conjunt:
+tot el que fan és compondre amb $\lnot$. La seva formulació general, amb
+variables que depenen les unes de les altres i quantificadors successius,
+continua sent una regla del llenguatge lògic. La construcció dels
+quantificadors com a fletxes arribarà al capítol \ref{cap:quantificadors}.
+
+\begin{exemple}[El conjunt inicial]
+De $\Zero$ a $\Dos$ només hi ha una aplicació. Qualsevol predicat $P$ sobre
+$\Zero$ és, doncs, igual a $\Vv\circ\bang_\Zero$ i també igual a
+$\Ff\circ\bang_\Zero$. Pel teorema, $\forall a\in\Zero\ P(a)$ és sempre
+vertader i $\exists a\in\Zero\ P(a)$ és sempre fals.
+\enquote{Tots els unicorns d'aquesta aula són verds} és vertader, perquè no
+n'hi ha cap que no ho sigui. En particular, de \enquote{tots} no se'n pot
+deduir \enquote{algun} si no sabem que el conjunt té algun element global.
+\end{exemple}
+
+\begin{observacio}[Tots els elements, de tots els estadis]
+En tota la monografia hem escrit \enquote{per a tot estadi $X$ i tot element
+$x\in_X A$}. Per a aquest \enquote{per a tot}, més fort, no cal la separació
+global: $P=\Vv\circ\bang_A$ si i només si tot element de $A$, en tots els
+estadis, compleix $P$. En un sentit, $P\circ x=\Vv\circ\bang_A\circ
+x=\Vv\circ\bang_X$; en l'altre, n'hi ha prou de mirar l'element $\id_A$. La
+separació global és el que permet comprovar-ho mirant només els elements
+globals.
+\end{observacio}
+
+\subsection*{El que hem fet i el que no}
+
+Hem caracteritzat dos enunciats del nostre llenguatge, \enquote{tots els
+elements globals compleixen $P$} i \enquote{algun el compleix}, amb una
+igualtat i una desigualtat de fletxes. No hem construït els quantificadors
+\emph{com a fletxes}, i la diferència es veu així que hi ha dues variables.
+
+Sigui $T\colon C\times L\to\Dos$ el predicat \enquote{la taquilla $t$ és de
+l'alumne $a$}, sobre el producte dels alumnes i les taquilles. Per a cada
+alumne $a$, l'enunciat \enquote{$a$ té alguna taquilla},
+$\exists t\in L\ T(a,t)$, és vertader o fals. Voldríem dir que això és un
+predicat nou sobre els alumnes, una aplicació
+\[
+C\longrightarrow\Dos ,
+\]
+com ho era $G\land E$ a partir de $G$ i $E$. Però una llista de valors, un per
+a cada element global, no és una aplicació: ho hem dit moltes vegades. Per
+obtenir aquesta aplicació cal una construcció que transformi una part de
+$C\times L$ en una part de $C$. Aquesta construcció és el quantificador
+existencial com a fletxa, i per fer-la ens calen eines que encara no tenim.
+Hi tornarem al capítol \ref{cap:imatges}, amb la imatge d'una aplicació, i al
+capítol \ref{cap:quantificadors} (definició \ref{def:exists}).
+
+\begin{ideaclau}
+Fer servir $\forall$ i $\exists$ per raonar no vol dir haver-los construït a
+dins de la teoria. Els connectius ja hi són, com a fletxes
+$\Dos\times\Dos\to\Dos$. Els quantificadors, de moment, són paraules del
+llenguatge amb què parlem de les fletxes, amb regles precises, i amb una
+primera traducció: \enquote{tots} és $P=\Vv\circ\bang_A$, i \enquote{algun}
+és $P\neq\Ff\circ\bang_A$.
+\end{ideaclau}
+
+\section{Com escriure una demostració}
+
+\begin{enumerate}
+\item Digueu clarament què suposeu i què voleu demostrar.
+\item Digueu quina estratègia fareu servir: \enquote{ho demostrarem pel
+contrarecíproc}, \enquote{per reducció a l'absurd}, \enquote{per casos}.
+\item Presenteu cada objecte abans de fer-lo servir, i digueu si és arbitrari
+(\enquote{sigui $x$ un element qualsevol}) o si és un testimoni
+(\enquote{sigui $k$ un enter tal que $n=2k$}).
+\item No feu servir dues vegades el mateix nom per a dues coses diferents.
+\item Justifiqueu cada pas amb la definició, l'axioma o el teorema que el
+permet.
+\item Escriviu frases completes: una demostració és un text, no una llista de
+fórmules.
+\item Acabeu dient què heu demostrat.
+\end{enumerate}
+
+Hi ha una estratègia que no hem tractat: la demostració per
+\emph{inducció}, que serveix per als enunciats sobre tots els nombres
+naturals. La veurem al capítol \ref{cap:naturals}, i a la secció
+\ref{sec:com-induccio} hi ha explicat, pas a pas, com s'escriu.
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+Escriviu amb quantificadors l'enunciat \enquote{entre dos nombres reals
+diferents sempre n'hi ha un altre}, i negueu-lo.
+\end{exercici}
+
+\begin{solucio}
+L'enunciat és
+$\forall x\,\forall y\,\bigl(x<y\to\exists z\,(x<z\land z<y)\bigr)$. Per
+negar-lo, la negació travessa els dos $\forall$, que passen a $\exists$;
+després nega el condicional, que dona \enquote{hipòtesi i no tesi}; i
+finalment travessa el $\exists$ i aplica De Morgan:
+\[
+\exists x\,\exists y\,\bigl(x<y\land\forall z\,(z\le x\lor z\ge y)\bigr) .
+\]
+\enquote{Hi ha dos nombres reals, l'un més petit que l'altre, sense cap
+nombre entremig.} L'enunciat és vertader (el testimoni és $z=(x+y)/2$) i la
+negació és falsa.
+\end{solucio}
+
+\begin{exercici}
+Trobeu l'error d'aquest raonament. \enquote{Tot alumne té un company de
+taula. Sigui $c$ el company de taula. Aleshores tots els alumnes seuen amb
+$c$.}
+\end{exercici}
+
+\begin{solucio}
+La hipòtesi és $\forall a\,\exists b\ T(a,b)$: el company depèn de l'alumne.
+Per fer servir el $\exists$ cal primer fixar un alumne $a$ ($\forall$E) i
+després donar nom al \emph{seu} company ($\exists$E). El raonament ha donat
+un sol nom, $c$, al company de tots, com si la hipòtesi fos
+$\exists b\,\forall a\ T(a,b)$. A més, la conclusió parla de $c$, que era un
+nom provisional.
+\end{solucio}
+
+\begin{exercici}
+Demostreu que si $n^2$ és múltiple de $3$, aleshores $n$ és múltiple de $3$.
+\end{exercici}
+
+\begin{solucio}
+Pel contrarecíproc: suposem que $n$ no és múltiple de $3$, i vegem que $n^2$
+tampoc. Per casos, $n=3k+1$ o $n=3k+2$. En el primer,
+$n^2=3(3k^2+2k)+1$; en el segon, $n^2=3(3k^2+4k+1)+1$. En tots dos el residu
+és $1$, i $n^2$ no és múltiple de $3$.
+\end{solucio}
+
+\begin{exercici}
+Demostreu que hi ha infinits nombres primers.
+\end{exercici}
+
+\begin{solucio}
+Per reducció a l'absurd. Suposem que només n'hi ha un nombre finit,
+$p_1,\dots,p_k$, i considerem $N=p_1p_2\cdots p_k+1$. Fem servir un fet
+conegut de l'aritmètica, que aquí no demostrem: tot enter més gran que $1$ té
+algun divisor primer. Com que $N>1$, té un
+divisor primer $p$, que ha de ser un dels $p_i$. Aleshores $p$ divideix $N$ i
+divideix $p_1\cdots p_k$, i per tant divideix la diferència, que és $1$.
+Contradicció.
+\end{solucio}
+
+\begin{exercici}
+Demostreu que si una aplicació $f$ té una retracció $r$ i una secció $s$,
+aleshores $r=s$. Quina estratègia heu fet servir?
+\end{exercici}
+
+\begin{solucio}
+Directa, calculant amb fletxes: les hipòtesis són $r\circ f=\id$ i
+$f\circ s=\id$, i
+$r=r\circ(f\circ s)=(r\circ f)\circ s=s$.
+\end{solucio}
+
+\begin{exercici}
+Sigui $P\colon A\to\Dos$ un predicat sobre un conjunt que té algun element
+global. Demostreu que si $\forall a\in A\ P(a)$, aleshores
+$\exists a\in A\ P(a)$. On heu fet servir la hipòtesi sobre $A$?
+\end{exercici}
+
+\begin{solucio}
+Pel teorema \ref{teo:quantificadors}, $P=\Vv\circ\bang_A$. Sigui $a_0$ un
+element global de $A$ (aquí fem servir la hipòtesi). Aleshores $P(a_0)=\Vv$,
+i $a_0$ és un testimoni: $\exists a\in A\ P(a)$. Amb regles: $\forall$E i
+després $\exists$I.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}
+Digueu quines variables són lliures i quines lligades en cada enunciat, i si
+és una proposició o un predicat: (a) $\exists k\ (n=2k)$; (b)
+$\forall x\,\exists y\ (x+y=0)$; (c) $\forall u\,\forall v\ (m\circ u=m\circ
+v\to u=v)$; (d) $x\in_X m$, sabent que vol dir
+$\exists\bar x\ (x=m\circ\bar x)$.
+\end{exercici}
+
+\begin{exercici}[Transferència]
+En un grup de persones, $G(a,b)$ vol dir \enquote{$a$ ha enviat un missatge
+a $b$}; una persona es pot enviar missatges a ella mateixa. Escriviu amb
+paraules, i digueu quina implica quina: (a) $\forall a\,\exists b\ G(a,b)$;
+(b) $\exists b\,\forall a\ G(a,b)$; (c) $\exists a\,\forall b\ G(a,b)$; (d)
+$\forall b\,\exists a\ G(a,b)$.
+\end{exercici}
+
+\begin{exercici}
+Negueu cada enunciat, fent arribar la negació fins a dins: (a) tots els
+alumnes tenen germans o fan esport; (b) hi ha un alumne que fa bàsquet i no
+canta a la coral; (c) per a tot real $x$ hi ha un real $y$ amb $y^2=x$; (d)
+$f$ és un epimorfisme.
+\end{exercici}
+
+\begin{exercici}
+Trobeu l'error. \enquote{Hi ha un nombre real $x$ amb $x^2=2$, i hi ha un
+nombre real $x$ amb $x^2=3$. Per tant, $2=x^2=3$.} Quina regla s'ha aplicat
+malament?
+\end{exercici}
+
+\begin{exercici}
+Trobeu l'error. \enquote{Sigui $x$ un nombre real. Si $x>0$, aleshores
+$x^3>0$. Per tant, per a tot nombre real $x$, $x^3>0$.} Quin enunciat s'ha
+demostrat en realitat?
+\end{exercici}
+
+\begin{exercici}
+En la demostració del teorema \ref{teo:bimorfisme-iso}, localitzeu un ús de
+cadascuna de les quatre regles dels quantificadors.
+\end{exercici}
+
+\begin{exercici}
+Demostreu per casos que $|xy|=|x|\,|y|$ per a tots els nombres reals $x$ i $y$.
+Quants casos cal considerar?
+\end{exercici}
+
+\begin{exercici}
+Demostreu per reducció a l'absurd que $\sqrt3$ no és racional. On falla el
+mateix argument si l'intentem amb $\sqrt4$?
+\end{exercici}
+
+\begin{exercici}
+Doneu un contraexemple per a cadascun d'aquests enunciats falsos: (a) si
+$g\circ f$ és un epimorfisme, $f$ és un epimorfisme; (b) la suma de dos
+irracionals és irracional; (c) si $a^2=b^2$, aleshores $a=b$; (d) tota part
+de $\Dos$ és equivalent a $\Vv$ o a $\Ff$.
+\end{exercici}
+
+\begin{exercici}
+Demostreu cap enrere que, per a tot real $x>0$, $x+\dfrac1x\ge2$, i després
+escriviu la demostració en l'ordre bo.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que existeix un únic real $x$ amb $x^3=8$. Separeu bé l'existència
+i la unicitat.
+\end{exercici}
+
+\begin{exercici}
+Comproveu amb una taula que
+$\bigl((a\to c)\land(b\to c)\land(a\lor b)\bigr)\to c$ val $\Vv$ a les vuit
+caselles. És la regla de la demostració per casos.
+\end{exercici}
+
+\begin{exercici}
+Siguin $P,Q\colon A\to\Dos$. Demostreu, amb el teorema
+\ref{teo:quantificadors}, que $\forall a\in A\ (P\land Q)(a)$ si i només si
+$\forall a\in A\ P(a)$ i $\forall a\in A\ Q(a)$. Doneu un exemple, amb la
+classe, que mostri que amb $\lor$ en lloc de $\land$ no és cert.
+\end{exercici}
+
+\begin{exercici}
+Siguin $m$ i $n$ les parts de $A$ representades per $P$ i $Q$. Traduïu a
+parts: (a) $\forall a\in A\ \bigl(P(a)\to Q(a)\bigr)$; (b)
+$\exists a\in A\ \bigl(P(a)\land Q(a)\bigr)$; (c) la negació de (a).
+\end{exercici}
+
+\subsection*{Problemes de la lectura clàssica}
+
+\noindent\emph{Aquests problemes venen dels materials clàssics de batxillerat. Es
+resolen en la lectura clàssica, amb elements globals, i fan servir els nombres
+enters, racionals i reals de sempre.}
+
+\begin{exercici}
+En els nombres naturals, què diu cada enunciat, i és cert?
+(1) $\forall x\,\exists y\,(x<y)$; (2) $\exists y\,\forall x\,(x<y)$;
+(3) $\exists x\,\exists y\,(x<y)$; (4) $\exists x\,\forall y\,(x<y)$;
+(5) $\forall x\,\forall y\,(x<y)$.
+\end{exercici}
+
+\begin{exercici}
+Negueu sense posar \enquote{no} davant del quantificador: (1) tots els nois són
+bons; (2) hi ha ratpenats que pesen $3$\,kg o més; (3) $x^2-2x>0$ per a tot
+real $x$; (4) cada casa té una porta blanca.
+\resposta{(1) Algun noi no és bo. (2) Tots els ratpenats pesen menys de
+$3$\,kg. (3) Hi ha un real $x$ amb $x^2-2x\le0$. (4) Hi ha una casa que no té
+cap porta blanca.}
+\end{exercici}
+
+\begin{exercici}
+Trobeu l'error de cada raonament: (1) si la meva tortuga menja una
+hamburguesa, es posa malalta; si es posa malalta, no és feliç; per tant, es
+posa malalta. (2) Si la Frida menja una granota, la Susana menjarà una serp;
+la Frida no menja cap granota; per tant, la Susana no menja cap serp.
+\resposta{(1) La conclusió no se segueix: de les premisses només surt que, si
+menja una hamburguesa, no és feliç. (2) Es nega l'antecedent, i d'això no se
+segueix res.}
+\end{exercici}
+
+\begin{exercici}
+Demostreu pel contrarecíproc que, si el producte $m\cdot n$ de dos enters és
+senar, aleshores $m$ i $n$ són senars.
+\end{exercici}
+
+\begin{exercici}
+Sabent que $n^3-n$, $n^5-n$ i $n^7-n$ són sempre múltiples de $3$, de $5$ i
+de $7$, és cert que $n^k-n$ és sempre múltiple de $k$?
+\resposta{No: per a $k=4$ i $n=2$, $2^4-2=14$, que no és múltiple de $4$. Un
+sol contraexemple refuta un enunciat universal.}
+\end{exercici}

@@ -1,0 +1,76 @@
+% =====================================================================
+%  Complements de la monografia sobre l'estil comú (../common/aprendes.sty).
+%  aprendes.sty ja defineix teorema, proposicio, corollari, axioma,
+%  definicio, exemple, exercici, observacio, prova i solucio. Aquí només
+%  hi afegim el que és propi d'aquesta monografia:
+%    - les caixes «Lectura clàssica» i «Idea clau»;
+%    - les macros de notació (1, 0, 2, V, F, parells, sumes...);
+%    - els estils TikZ dels dibuixos de punts i fletxes.
+% =====================================================================
+\usepackage{tikz-cd}
+\usetikzlibrary{calc,fit,shapes.geometric}
+
+\makeatletter
+
+% --- colors propis, derivats de la paleta d'aprendes --------------------
+\colorlet{principal}{ResultatBlau}       % contorns dels conjunts
+\colorlet{secundari}{AprenFosc}          % detalls i parts destacades
+\colorlet{LecturaColor}{csolu!80!black}  % caixes de lectura clàssica
+\colorlet{IdeaColor}{cexem!55!black}     % caixes d'idea clau
+
+% --- etiqueta: la d'aprendes si existeix (estil sobri), o una de pròpia --
+\providecommand{\etiqueta}[2]{{\color{#1}\bfseries #2.}\hspace{0.6em}}
+
+% --- caixes pròpies, amb el mateix aspecte que els blocs d'aprendes ------
+\usepackage{ragged2e}
+\newtcolorbox{lectura}[1][]{enhanced,breakable,sharp corners,
+  frame hidden,boxrule=0pt,colback=LecturaColor!7,
+  borderline west={1.6pt}{0pt}{LecturaColor},
+  left=8pt,right=4pt,top=4pt,bottom=4pt,
+  before skip=0.8em,after skip=0.8em,
+  before upper={\etiqueta{LecturaColor}{Lectura clàssica#1}}}
+
+\newtcolorbox{ideaclau}{enhanced,breakable,sharp corners,
+  frame hidden,boxrule=0pt,colback=IdeaColor!7,
+  borderline west={1.6pt}{0pt}{IdeaColor},
+  left=8pt,right=4pt,top=4pt,bottom=4pt,
+  before skip=0.8em,after skip=0.8em,
+  before upper={\etiqueta{IdeaColor}{Idea clau}}}
+
+\colorlet{LlengColor}{principal}
+\newtcolorbox{llenguatge}{enhanced,breakable,sharp corners,
+  colframe=LlengColor,boxrule=0.8pt,colback=LlengColor!4,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=0.9em,after skip=0.9em,
+  before upper={\etiqueta{LlengColor}{El llenguatge de la teoria}}}
+
+\makeatother
+
+\emergencystretch=1.5em
+% --- macros de notació --------------------------------------------------
+\newcommand{\Un}{\mathbf{1}}      % conjunt terminal
+\newcommand{\Zero}{\mathbf{0}}    % conjunt inicial
+\newcommand{\Dos}{\mathbf{2}}     % conjunt dels valors de veritat
+\newcommand{\Vv}{\mathsf{V}}      % vertader
+\newcommand{\Ff}{\mathsf{F}}      % fals
+\newcommand{\bang}{\mathord{!}}   % aplicació única cap a 1
+\newcommand{\parell}[2]{\langle #1,#2\rangle}
+\newcommand{\copar}[2]{[#1,#2]}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\pred}{\operatorname{pred}}
+\newcommand{\monoto}{\rightarrowtail}
+\newcommand{\epito}{\twoheadrightarrow}
+\newcommand{\carac}[1]{\chi_{#1}}
+\providecommand{\Parts}{\mathcal{P}}
+
+% --- estils TikZ per als dibuixos interns ------------------------------
+\tikzset{
+  punt/.style={circle,fill=black,inner sep=1.3pt},
+  conjel/.style={draw=principal,thick},
+  fl/.style={-{Stealth[length=2mm]},shorten >=2.5pt,shorten <=2.5pt},
+  etq/.style={font=\small},
+}
+
+% --- respostes breus dels problemes proposats ------------------------------
+\newcommand{\resposta}[1]{\par\smallskip
+  {\small\noindent\textbf{\color{NeutreFosc}Resposta.}\enspace #1}\par}

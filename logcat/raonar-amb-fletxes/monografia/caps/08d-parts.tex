@@ -1,0 +1,614 @@
+\chapter{El conjunt de parts}
+\label{cap:conj-parts}
+
+Una part d'un conjunt $A$ és, des del capítol \ref{cap:monos}, un monomorfisme
+cap a $A$. Les parts de $A$ es poden comparar, intersecar i unir, però no
+formen cap conjunt: no podem parlar d'\enquote{un element que és una part},
+ni d'una aplicació que tingui parts per valors.
+
+Al capítol \ref{cap:conj-aplicacions} les aplicacions van passar de ser
+fletxes a ser, també, elements d'un conjunt. Ara farem el mateix amb les
+parts, i no caldrà cap axioma nou: una part de $A$ es reconeix amb una
+aplicació $A\to\Dos$, i d'aplicacions $A\to\Dos$ ja en tenim un conjunt.
+
+\section{Una llista per a cada activitat}
+
+Tornem al full d'inscripcions del capítol \ref{cap:relacions}: una relació
+$r$ de la classe $C$ al conjunt $A$ de les activitats, on cada línia diu un
+alumne i una activitat. La monitora de la coral el llegeix d'una manera
+particular: en treu \emph{la llista dels inscrits a la coral}. Cada activitat
+té la seva llista, i cada llista és una part de la classe.
+
+El full, llegit així, fa correspondre a cada activitat una part de $C$. Si
+les parts de $C$ fossin els elements d'un conjunt, això seria una aplicació
+\[
+A\longrightarrow\text{(parts de $C$)} .
+\]
+I si el llegim per alumnes, a cada alumne li correspon la part de $A$ de les
+activitats que fa: una aplicació de $C$ cap a les parts de $A$.
+
+És el que vam fer amb l'horari: llegir una taula per files. La diferència és
+que ara la taula és de sí o no (apuntat o no apuntat), i cada fila és un
+predicat.
+
+\section{El conjunt de parts i la pertinença}
+
+\begin{definicio}[Conjunt de parts]\label{def:parts}
+El \textbf{conjunt de parts} d'un conjunt $A$ és el conjunt d'aplicacions de
+$A$ a $\Dos$:
+\[
+\Parts(A)\coloneqq\Dos^A .
+\]
+\end{definicio}
+
+Ve amb la seva avaluació, $\mathrm{ev}\colon\Parts(A)\times A\to\Dos$. Com al
+capítol anterior, per a $\alpha\in_X\Parts(A)$ i $a\in_X A$ escrivim
+$\alpha(a)=\mathrm{ev}\circ\parell{\alpha}{a}$.
+
+\subsection*{El nom d'una part}
+
+\begin{definicio}\label{def:nom-part}
+El \textbf{nom} d'una part $m$ de $A$ és el nom de la seva característica:
+\[
+\ulcorner m\urcorner\coloneqq\ulcorner\carac{m}\urcorner\colon\Un\longrightarrow\Parts(A) .
+\]
+\end{definicio}
+
+És el nom de $m$ \emph{com a part}: un element de $\Parts(A)$. Quan parlem
+del nom d'una part, sempre voldrem dir aquest.
+
+\begin{teorema}[Les parts són els elements globals de $\Parts(A)$]\label{teo:noms-parts}
+\begin{enumerate}
+\item Tot element global de $\Parts(A)$ és el nom d'alguna part de $A$.
+\item Dues parts tenen el mateix nom si i només si són equivalents.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) Un element global de $\Dos^A$ és el nom d'una única aplicació
+$P\colon A\to\Dos$ (teorema \ref{teo:noms}), i $P$ és la característica
+d'alguna part (axioma de representació). (2) Dues aplicacions tenen el mateix
+nom si i només si són iguals (teorema \ref{teo:noms}), i dues parts tenen la
+mateixa característica si i només si són equivalents (teorema
+\ref{teo:equiv-carac}).
+\end{prova}
+
+Al capítol \ref{cap:monos} vam dir que una mateixa part es pot presentar amb
+monomorfismes diferents, i que treballaríem amb una d'elles sense preocupar-nos
+de quina. Ara tenim una cosa millor: totes les presentacions equivalents tenen
+\emph{un sol} nom. La llista de l'equip per ordre alfabètic i la llista per
+dorsals són dos monomorfismes, i un sol element de $\Parts(C)$.
+
+\subsection*{La pertinença és una relació}
+
+L'avaluació és una aplicació $\Parts(A)\times A\to\Dos$: un predicat de dues
+variables. Per l'axioma de representació, representa una part de
+$\Parts(A)\times A$, és a dir, una relació.
+
+\begin{definicio}[Pertinença]\label{def:pertinenca-interna}
+La \textbf{relació de pertinença} de $A$ és la part de $\Parts(A)\times A$
+representada per l'avaluació:
+\[
+\varepsilon_A\hookrightarrow\Parts(A)\times A .
+\]
+Per a $\alpha\in_X\Parts(A)$ i $a\in_X A$ escrivim
+$a\mathrel{\varepsilon}\alpha$ si $\parell{\alpha}{a}\in_X\varepsilon_A$, és a
+dir, si
+\[
+\alpha(a)=\Vv\circ\bang_X .
+\]
+\end{definicio}
+
+Fem servir la lletra $\varepsilon$ per no confondre aquesta relació amb el
+signe $\in_X$, que diu en quin estadi és un element.
+
+\begin{proposicio}\label{prop:pertinenca-noms}
+Sigui $m$ una part de $A$. Per a tot element $a\in_Y A$,
+\[
+a\mathrel{\varepsilon}\ulcorner m\urcorner\circ\bang_Y
+\quad\Longleftrightarrow\quad a\in_Y m .
+\]
+\end{proposicio}
+
+\begin{prova}
+Pel teorema \ref{teo:noms}, avaluar el nom de $\carac{m}$ en $a$ dona
+$\carac{m}\circ a$. I $\carac{m}\circ a=\Vv\circ\bang_Y$ vol dir $a\in_Y m$.
+\end{prova}
+
+\begin{ideaclau}
+La pertinença va començar, al capítol \ref{cap:monos}, com una propietat
+definida amb la composició: pertànyer a una part és passar per ella. Ara és,
+a més, una \emph{relació entre dos conjunts}, el dels elements i el de les
+parts, com \enquote{estar apuntat a}. La teoria clàssica comença per aquí;
+nosaltres hi hem arribat.
+\end{ideaclau}
+
+\section{Famílies de parts i relacions}
+
+\subsection*{Una relació és una aplicació cap a un conjunt de parts}
+
+Sigui $\alpha\colon X\to\Parts(A)$ una aplicació: un element de $\Parts(A)$
+en l'estadi $X$. Pel capítol anterior, correspon a una aplicació
+$X\times A\to\Dos$, i aquesta, a una part de $X\times A$.
+
+\begin{teorema}[Relacions i famílies de parts]\label{teo:relacions-families}
+Siguin $X$ i $A$ dos conjunts.
+\begin{enumerate}
+\item Cada aplicació $\alpha\colon X\to\Parts(A)$ determina una relació
+$S_\alpha$ de $X$ a $A$: la part de $X\times A$ representada per
+$\mathrm{ev}\circ(\alpha\times\id_A)$. Per a $t\in_Y X$ i $a\in_Y A$,
+\[
+t\mathrel{(S_\alpha)_Y}a\quad\Longleftrightarrow\quad
+a\mathrel{\varepsilon}\alpha\circ t .
+\]
+\item Cada relació $r$ de $X$ a $A$ ve d'una única aplicació
+$X\to\Parts(A)$: la transposada de la seva característica $\carac{r}$.
+\item Dues relacions donen la mateixa aplicació si i només si són
+equivalents.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) $\parell{t}{a}$ pertany a $S_\alpha$ si i només si
+$\mathrm{ev}\circ(\alpha\times\id_A)\circ\parell{t}{a}
+=\mathrm{ev}\circ\parell{\alpha\circ t}{a}$ és $\Vv\circ\bang_Y$.
+(2) i (3) Les aplicacions $X\to\Dos^A$ corresponen a les aplicacions
+$X\times A\to\Dos$ (proposició \ref{prop:exp-elements}), i aquestes són les
+característiques de les parts de $X\times A$, una per a cada classe de parts
+equivalents (axioma de representació i teorema \ref{teo:equiv-carac}).
+\end{prova}
+
+\begin{exemple}\label{ex:families}
+\begin{itemize}
+\item \emph{Les inscripcions.} La relació $r$ de $C$ a $A$ dona una aplicació
+$C\to\Parts(A)$: a cada alumne, la part de les activitats que fa. La relació
+inversa, de $A$ a $C$, dona una aplicació $A\to\Parts(C)$: a cada activitat,
+la llista dels seus inscrits. Són les dues lectures del mateix full.
+\item \emph{El qüestionari.} Un full amb diverses preguntes de sí o no és una
+aplicació $Q\times C\to\Dos$, i la seva transposada $Q\to\Parts(C)$ envia cada
+pregunta a la part dels alumnes que hi responen que sí.
+\item \emph{Una part sola.} Quan $X=\Un$, una relació de $\Un$ a $A$ és una
+part de $\Un\times A\cong A$, i l'aplicació $\Un\to\Parts(A)$ és el seu nom.
+\end{itemize}
+\end{exemple}
+
+\begin{observacio}[Un element de $\Parts(A)$ no és sempre una part de $A$]
+Un element global de $\Parts(A)$ és una part de $A$. Un element en l'estadi
+$X$ és una part de $X\times A$: una part de $A$ \emph{per a cada} valor del
+paràmetre, totes alhora. \enquote{La llista dels inscrits}, sense dir de
+quina activitat, no és una part de la classe: és una família de parts, i viu
+en l'estadi \enquote{les activitats}.
+\end{observacio}
+
+\subsection*{La part d'un sol element}
+
+La igualtat és una relació en $A$, la diagonal $\Delta_A$ (capítol
+\ref{cap:relacions}). Com tota relació, dona una aplicació cap al conjunt de
+parts.
+
+\begin{definicio}
+L'aplicació \textbf{singular} de $A$ és la transposada de la característica
+de la diagonal:
+\[
+\sigma_A\colon A\longrightarrow\Parts(A) .
+\]
+\end{definicio}
+
+Per a $x,a\in_Y A$, tenim $a\mathrel{\varepsilon}\sigma_A\circ x$ si i només
+si $x=a$ (teorema \ref{teo:relacions-families} i proposició
+\ref{prop:diagonal}). L'aplicació $\sigma_A$ envia cada element a \enquote{la
+part formada només per ell}.
+
+\begin{proposicio}\label{prop:singular-mono}
+L'aplicació singular $\sigma_A$ és un monomorfisme.
+\end{proposicio}
+
+\begin{prova}
+Siguin $x,y\in_X A$ amb $\sigma_A\circ x=\sigma_A\circ y$. Com que
+$x\mathrel{\varepsilon}\sigma_A\circ x$, també
+$x\mathrel{\varepsilon}\sigma_A\circ y$, i això vol dir $y=x$.
+\end{prova}
+
+Un conjunt es pot veure, doncs, com una part del seu conjunt de parts: cada
+alumne, com la llista on només hi ha ell.
+
+\subsection*{Les classes d'equivalència}
+
+Sigui $r$ una relació d'equivalència en $A$. Com a relació de $A$ a $A$, dona
+una aplicació
+\[
+\kappa_r\colon A\longrightarrow\Parts(A) ,
+\]
+la transposada de $\carac{r}$. Per a $x,a\in_Y A$:
+$a\mathrel{\varepsilon}\kappa_r\circ x$ si i només si $x\mathrel{r_Y}a$. Si
+$x$ és un element global, $\kappa_r\circ x$ és el nom de la classe $[x]$ del
+capítol \ref{cap:relacions}. L'aplicació $\kappa_r$ envia cada element a la
+seva classe: cada alumne, a la part dels seus companys de mes.
+
+\begin{teorema}\label{teo:kappa-nucli}
+Per a tota relació d'equivalència $r$ en $A$, el parell nucli de $\kappa_r$ és
+$r$: per a tot estadi $X$ i tots $x,y\in_X A$,
+\[
+x\mathrel{r_X}y\quad\Longleftrightarrow\quad\kappa_r\circ x=\kappa_r\circ y .
+\]
+\end{teorema}
+
+\begin{prova}
+Suposem $\kappa_r\circ x=\kappa_r\circ y$. Per la reflexivitat,
+$x\mathrel{r_X}x$, és a dir, $x\mathrel{\varepsilon}\kappa_r\circ x$. Per
+tant, $x\mathrel{\varepsilon}\kappa_r\circ y$, que vol dir $y\mathrel{r_X}x$,
+i per la simetria, $x\mathrel{r_X}y$.
+
+Recíprocament, suposem $x\mathrel{r_X}y$. Per la proposició
+\ref{prop:exp-estadi}, $\kappa_r\circ x$ i $\kappa_r\circ y$ són les
+transposades de $\carac{r}\circ(x\times\id_A)$ i
+$\carac{r}\circ(y\times\id_A)$, que són les característiques de dues parts de
+$X\times A$. N'hi ha prou de veure que aquestes dues parts tenen els mateixos
+elements (corol·lari \ref{cor:equiv-elements} i teorema
+\ref{teo:equiv-carac}). Un element $\parell{t}{a}$, en un estadi $Y$, pertany
+a la primera si i només si $(x\circ t)\mathrel{r_Y}a$, i a la segona si i
+només si $(y\circ t)\mathrel{r_Y}a$. Com que
+$(x\circ t)\mathrel{r_Y}(y\circ t)$, pel canvi d'estadi, la simetria i la
+transitivitat fan que les dues condicions siguin equivalents.
+\end{prova}
+
+\begin{corollari}[L'efectivitat, demostrada amb fletxes]\label{cor:efectivitat-teorema}
+Tota relació d'equivalència és el parell nucli d'una aplicació, i és
+equivalent al parell nucli del seu quocient.
+\end{corollari}
+
+\begin{prova}
+La primera afirmació és el teorema. Per a la segona, sigui $q$ un quocient de
+$r$. L'aplicació $\kappa_r$ és compatible amb $r$, i per tant
+$\kappa_r=\bar\kappa\circ q$. Si $q\circ x=q\circ y$, aleshores
+$\kappa_r\circ x=\kappa_r\circ y$, i pel teorema, $x\mathrel{r_X}y$. Així
+$\operatorname{Nuc}(q)\subseteq r$, i l'altra inclusió és la proposició
+\ref{prop:rel-nuc-quot}.
+
+Aquesta demostració i la del teorema només fan servir els axiomes del
+llenguatge de composició, els productes, la representació de les parts, els
+coequalitzadors i els conjunts d'aplicacions. No fan servir l'efectivitat
+(axioma \ref{ax:efectivitat}) ni cap resultat que en depengui, ni la
+separació global.
+\end{prova}
+
+\begin{observacio}[Un axioma que es pot deduir]\label{obs:efectivitat-deduible}
+Al capítol \ref{cap:quocients} vam prendre l'efectivitat com a axioma, i
+continua sent-ho. El que acabem de veure és que, amb els conjunts
+d'aplicacions, també es pot deduir dels altres axiomes, per un camí que no fa
+servir cap resultat que en depengui. Per què el mantenim, doncs? Perquè un
+sistema d'axiomes no ha de ser el més curt possible, sinó el més clar.
+L'efectivitat diu què esperem d'un quocient, i es necessita on apareixen els
+quocients, molt abans de tenir les eines per demostrar-la. I allà és
+necessària de debò: sense els conjunts d'aplicacions i sense la separació
+global, no es dedueix dels altres axiomes (nota a l'axioma
+\ref{ax:efectivitat}). Mantenir-la com a
+axioma permet que els capítols \ref{cap:quocients} i \ref{cap:imatges} es
+llegeixin sense res del que ve després.
+\end{observacio}
+
+\section{Les operacions, com a aplicacions}
+
+\subsection*{La intersecció}
+
+Al capítol \ref{cap:veritat} vam definir la intersecció de dues parts. Ara
+que les parts són elements, la intersecció hauria de ser una aplicació que,
+de dues parts, en doni una tercera. La construïm com la composició del
+capítol anterior: definim una aplicació amb avaluacions i en prenem la
+transposada.
+
+Sigui $T=\Parts(A)\times\Parts(A)$, amb projeccions $\pi_1$ i $\pi_2$.
+L'aplicació
+\[
+{\land}\circ\parell{\,\mathrm{ev}\circ(\pi_1\times\id_A)\,}{\,\mathrm{ev}\circ(\pi_2\times\id_A)\,}
+\colon T\times A\longrightarrow\Dos
+\]
+fa, amb elements, $(\alpha,\beta,a)\mapsto\alpha(a)\land\beta(a)$.
+
+\begin{definicio}\label{def:interseccio-interna}
+L'aplicació d'\textbf{intersecció} és la seva transposada,
+\[
+{\cap_A}\colon\Parts(A)\times\Parts(A)\longrightarrow\Parts(A) .
+\]
+\end{definicio}
+
+Queda determinada per la igualtat
+$(\alpha\cap\beta)(a)=\alpha(a)\land\beta(a)$, per a tots els elements, en
+qualsevol estadi. I fa el que ha de fer.
+
+\begin{proposicio}\label{prop:interseccio-noms}
+Per a dues parts $m$ i $n$ de $A$:
+\ $\ulcorner m\urcorner\cap\ulcorner n\urcorner=\ulcorner m\cap n\urcorner$.
+\end{proposicio}
+
+\begin{prova}
+El valor de l'esquerra en un element $a\in_Y A$ és
+$\carac{m}(a)\land\carac{n}(a)=(\carac{m}\land\carac{n})\circ a$, que és el
+valor del nom de $\carac{m}\land\carac{n}$. Prenent $a=\id_A$, són el nom de
+la mateixa aplicació, la característica de $m\cap n$.
+\end{prova}
+
+\subsection*{Totes les altres}
+
+El que hem fet amb $\land$ es pot fer amb qualsevol connectiu. Canviant
+$\land$ per $\lor$ o per $\to$ obtenim
+\[
+{\cup_A},\ {\Rightarrow_A}\colon\Parts(A)\times\Parts(A)\longrightarrow\Parts(A),
+\]
+i amb la negació, el \textbf{complement}
+$c_A\colon\Parts(A)\to\Parts(A)$, la transposada de $\lnot\circ\mathrm{ev}$.
+Sobre els noms donen el nom de la unió, el de la part representada per
+$\carac{m}\to\carac{n}$, i el del complement. Les dues parts extremes també
+tenen nom: $\top_A=\ulcorner\Vv\circ\bang_A\urcorner$, el de la part total,
+i $\bot_A=\ulcorner\Ff\circ\bang_A\urcorner$, el de la part buida.
+
+Les lleis lògiques es traslladen soles. Si dues formes proposicionals són
+iguals, les aplicacions que defineixen entre conjunts de parts són iguals,
+perquè es construeixen de la mateixa manera a partir de dues aplicacions
+iguals. Per exemple, de la llei de De Morgan en resulta
+\[
+c_A\circ{\cap_A}={\cup_A}\circ(c_A\times c_A) ,
+\]
+una igualtat entre dues aplicacions $\Parts(A)\times\Parts(A)\to\Parts(A)$. La
+taula de quatre files del capítol \ref{cap:veritat} governa ara totes les
+parts de tots els conjunts, i totes les famílies de parts.
+
+\subsection*{La imatge inversa}
+
+Una aplicació $f\colon A\to B$ porta parts de $B$ a parts de $A$, per imatge
+inversa. Com a aplicació entre conjunts de parts, és la transposada de
+$\mathrm{ev}\circ(\id_{\Parts(B)}\times f)\colon\Parts(B)\times A\to\Dos$:
+\[
+f^*\colon\Parts(B)\longrightarrow\Parts(A),\qquad f^*(\beta)(a)=\beta(f(a)) .
+\]
+
+\begin{proposicio}\label{prop:imatge-inversa-interna}
+Per a tota part $n$ de $B$:
+\ $f^*\circ\ulcorner n\urcorner=\ulcorner f^{-1}(n)\urcorner$.
+\end{proposicio}
+
+\begin{prova}
+El valor de l'esquerra en $a\in_Y A$ és $\carac{n}\circ f\circ a$, i
+$\carac{n}\circ f$ és la característica de $f^{-1}(n)$ (definició
+\ref{def:imatge-inversa}).
+\end{prova}
+
+Al capítol \ref{cap:imatges} vam escriure $f^*$ per a l'operació que
+transforma parts de $B$ en parts de $A$. Ara és una aplicació de debò. La seva
+companya, la imatge directa, també ho serà, i en farem els quantificadors al
+capítol següent.
+
+\section{La inclusió, dins de \texorpdfstring{$\Parts(A)$}{P(A)}}
+
+La inclusió compara dues parts de $A$. Ara que les parts són elements de
+$\Parts(A)$, la inclusió ha de ser una relació \emph{en} $\Parts(A)$: una part
+de $\Parts(A)\times\Parts(A)$.
+
+Al capítol \ref{cap:veritat} vam veure que $m\subseteq_A n$ si i només si
+$\carac{m}\to\carac{n}$ és la constant $\Vv$, la característica de la part
+total. Amb les aplicacions que acabem de construir, això es diu
+$\ulcorner m\urcorner\Rightarrow_A\ulcorner n\urcorner=\top_A$.
+
+\begin{definicio}[Inclusió]\label{def:inclusio-interna}
+La \textbf{relació d'inclusió} en $\Parts(A)$ és la part
+\[
+{\subseteq_A}\hookrightarrow\Parts(A)\times\Parts(A)
+\]
+dels parells $(\alpha,\beta)$ amb $\alpha\Rightarrow_A\beta=\top_A$. És a
+dir, la imatge inversa de la diagonal de $\Parts(A)$ per l'aplicació
+$\parell{\Rightarrow_A}{\top_A\circ\bang}$.
+\end{definicio}
+
+Per a $\alpha,\beta\in_X\Parts(A)$ escrivim $\alpha\subseteq\beta$ si
+$\parell{\alpha}{\beta}$ pertany a aquesta part, és a dir, si
+$\alpha\Rightarrow_A\beta=\top_A\circ\bang_X$.
+
+\begin{teorema}\label{teo:inclusio-interna}
+Siguin $\alpha,\beta\in_X\Parts(A)$, i $S_\alpha$ i $S_\beta$ les parts de
+$X\times A$ que els corresponen. Aleshores
+\[
+\alpha\subseteq\beta\quad\Longleftrightarrow\quad
+S_\alpha\subseteq_{X\times A}S_\beta .
+\]
+En particular, per a dues parts $m$ i $n$ de $A$: \
+$\ulcorner m\urcorner\subseteq\ulcorner n\urcorner$ si i només si
+$m\subseteq_A n$.
+\end{teorema}
+
+\begin{prova}
+Siguin $P$ i $Q$ les característiques de $S_\alpha$ i $S_\beta$:
+$P=\mathrm{ev}\circ(\alpha\times\id_A)$, i igual amb $\beta$. Per la
+construcció de $\Rightarrow_A$, l'element $\alpha\Rightarrow_A\beta$ és la
+transposada de $P\to Q$. I $\top_A\circ\bang_X$ és la transposada de
+l'aplicació constant $\Vv\circ\bang_{X\times A}$ (proposició
+\ref{prop:exp-estadi}). Com que la transposada determina l'aplicació,
+$\alpha\subseteq\beta$ si i només si $P\to Q=\Vv\circ\bang_{X\times A}$: si
+i només si $P$ implica $Q$. Pel teorema \ref{teo:implicacio-tautologia},
+això és $S_\alpha\subseteq S_\beta$.
+\end{prova}
+
+Per a dues famílies de parts, $\alpha\subseteq\beta$ vol dir que la inclusió
+val per a cada valor del paràmetre: per exemple, que la llista d'inscrits de
+cada activitat al setembre està continguda en la d'octubre.
+
+Les propietats d'aquesta relació (és reflexiva i transitiva, i dues parts
+incloses l'una en l'altra tenen el mateix nom) la fan una relació
+d'\emph{ordre}. Les estudiarem amb les altres relacions d'ordre, més
+endavant.
+
+\subsection*{Quantes parts té un conjunt?}
+
+Per les lleis del capítol anterior, $\Parts(\Un)=\Dos^\Un\cong\Dos$ i
+$\Parts(A+C)\cong\Parts(A)\times\Parts(C)$: una part d'una suma és una parella
+de parts, una de cada sumand. Per tant, si $A$ és una suma de $m$ còpies de
+$\Un$,
+\[
+\Parts(A)\cong\underbrace{\Dos\times\cdots\times\Dos}_{m} .
+\]
+Donar una part d'un conjunt de $m$ elements és respondre $m$ preguntes de sí
+o no: hi és, el primer?; hi és, el segon?
+
+\section{Lectura clàssica}
+
+En la teoria clàssica, $\Parts(A)$ és el conjunt de tots els subconjunts de
+$A$, i la pertinença $a\in S$ és la noció de partida. Aquí el conjunt de parts
+és $\Dos^A$, i la pertinença és una relació que hem construït. El teorema
+\ref{teo:noms-parts} diu que els elements globals de $\Parts(A)$ són els
+subconjunts de sempre, i la proposició \ref{prop:pertinenca-noms}, que la
+relació $\varepsilon$ és la pertinença de sempre.
+
+Una aplicació $X\to\Parts(A)$ és, clàssicament, una \emph{família de
+subconjunts} de $A$ indexada per $X$, i el teorema
+\ref{teo:relacions-families} és la correspondència habitual entre relacions i
+funcions amb valors en conjunts: a cada $x$, el conjunt dels $a$ relacionats
+amb ell. L'aplicació singular envia $a$ al conjunt $\{a\}$, i $\kappa_r$
+envia $a$ a la seva classe d'equivalència $[a]$. El conjunt de les classes,
+el quocient, es pot veure ara com la imatge de $\kappa_r$: és la construcció
+clàssica del quocient com a conjunt de conjunts.
+
+El recompte: com que $\Dos$ té dos elements globals, un conjunt de $m$
+elements té $2^m$ parts. El conjunt $\Dos$ en té quatre, les que vam trobar al
+capítol \ref{cap:veritat}.
+
+Que el conjunt de parts sigui \enquote{més gran} que el conjunt de partida és
+cert sempre, també per als conjunts infinits: és el teorema de Cantor, que
+veurem quan parlem de comptar i de l'infinit.
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+Demostreu que $\Parts(\Zero)\cong\Un$, i digueu quina és l'única part de
+$\Zero$.
+\end{exercici}
+
+\begin{solucio}
+$\Parts(\Zero)=\Dos^\Zero\cong\Un$ (teorema \ref{teo:exp-senzills}). L'únic
+element global és el nom de l'única aplicació $\Zero\to\Dos$, que és alhora
+la característica de la part total i de la part buida: en $\Zero$ coincideixen.
+\end{solucio}
+
+\begin{exercici}
+Sigui $a$ un element global de $A$. Demostreu que $\sigma_A\circ a$ és el nom
+de la part $a\colon\Un\hookrightarrow A$.
+\end{exercici}
+
+\begin{solucio}
+Per a $b\in_Y A$: $b\mathrel{\varepsilon}\sigma_A\circ a\circ\bang_Y$ si i
+només si $a\circ\bang_Y=b$, és a dir, si i només si $b$ passa per la part
+$a$. Per la proposició \ref{prop:pertinenca-noms}, el nom de la part $a$ té
+els mateixos elements. Dos elements globals de $\Parts(A)$ amb els mateixos
+elements, en tots els estadis, són noms de la mateixa aplicació $A\to\Dos$ (es
+veu prenent $b=\id_A$), i per tant són iguals.
+\end{solucio}
+
+\begin{exercici}
+Demostreu que $c_A\circ c_A=\id_{\Parts(A)}$: el complement del complement és
+la part de partida, ara com una igualtat d'aplicacions.
+\end{exercici}
+
+\begin{solucio}
+L'aplicació $c_A$ és la transposada de $\lnot\circ\mathrm{ev}$, de manera que
+$c_A(\alpha)(a)=\lnot(\alpha(a))$. Aleshores
+$c_A(c_A(\alpha))(a)=\lnot\lnot(\alpha(a))=\alpha(a)$, perquè
+$\lnot\circ\lnot=\id_\Dos$. L'element $c_A(c_A(\alpha))$ i l'element $\alpha$
+tenen la mateixa avaluació, i per la unicitat de la transposada són iguals.
+Prenent $\alpha=\id_{\Parts(A)}$, $c_A\circ c_A=\id$.
+\end{solucio}
+
+\begin{exercici}
+Sigui $f\colon A\to B$ i $r=\operatorname{Nuc}(f)$. Demostreu que, per a un
+element global $a$ de $A$, $\kappa_r\circ a$ és el nom de $f^{-1}(f\circ a)$.
+\end{exercici}
+
+\begin{solucio}
+Per a $x\in_Y A$: $x\mathrel{\varepsilon}\kappa_r\circ a\circ\bang_Y$ si i
+només si $(a\circ\bang_Y)\mathrel{r_Y}x$, és a dir,
+$f\circ a\circ\bang_Y=f\circ x$. I això és dir que $f\circ x$ pertany a la
+part $f\circ a$ de $B$: que $x$ pertany a $f^{-1}(f\circ a)$. Amb el mes de
+naixement: la classe d'un alumne és la part dels nascuts el seu mes.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}[Transferència]
+En una biblioteca, el registre de préstecs és una relació dels lectors als
+llibres. Descriviu amb paraules l'aplicació cap a un conjunt de parts que
+dona, i la que dona la relació inversa. Què és, en aquest exemple, un element
+de $\Parts(L)$ en l'estadi \enquote{els lectors}?
+\end{exercici}
+
+\begin{exercici}[Transferència]
+A l'horari de la classe, per a cada assignatura considerem la part de les
+hores de la setmana en què es fa. Entre quins conjunts va aquesta aplicació?
+De quina relació és la transposada?
+\end{exercici}
+
+\begin{exercici}
+Escriviu els quatre elements globals de $\Parts(\Dos)$ com a noms de parts de
+$\Dos$, i digueu quins són $\sigma_\Dos\circ\Vv$ i $\sigma_\Dos\circ\Ff$.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que $\ulcorner m\urcorner\cup\ulcorner n\urcorner
+=\ulcorner m\cup n\urcorner$ i que
+$c_A\circ\ulcorner m\urcorner=\ulcorner m^c\urcorner$, imitant la proposició
+\ref{prop:interseccio-noms}.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que la relació que correspon a l'aplicació identitat
+$\id\colon\Parts(A)\to\Parts(A)$, pel teorema
+\ref{teo:relacions-families}, és la pertinença $\varepsilon_A$.
+\end{exercici}
+
+\begin{exercici}
+Sigui $r$ una relació de $X$ a $A$, i $\alpha\colon X\to\Parts(A)$ l'aplicació
+que li correspon. Demostreu que, per a $s\colon Y\to X$, l'aplicació
+$\alpha\circ s$ correspon a la imatge inversa de $r$ per $s\times\id_A$. Què
+diu, amb les inscripcions, si $s$ és la part dels alumnes de la primera fila?
+\end{exercici}
+
+\begin{exercici}
+Demostreu que, per a $f\colon A\to B$ i $g\colon B\to D$,
+$(g\circ f)^*=f^*\circ g^*$, i que $(\id_A)^*=\id_{\Parts(A)}$.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que $f^*$ respecta la intersecció: per a
+$\beta,\beta'\in_X\Parts(B)$, \ $f^*(\beta\cap\beta')=f^*(\beta)\cap
+f^*(\beta')$. \emph{Indicació:} compareu les avaluacions.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que $\alpha\subseteq\beta$ si i només si $\alpha\cap\beta=\alpha$,
+per a $\alpha,\beta\in_X\Parts(A)$. \emph{Indicació:} lema
+\ref{lem:incl-carac}, aplicat a les parts de $X\times A$.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que la relació d'inclusió en $\Parts(A)$ és reflexiva i transitiva,
+i que si $\alpha\subseteq\beta$ i $\beta\subseteq\alpha$, aleshores
+$\alpha=\beta$. \emph{Indicació:} teorema \ref{teo:inclusio-interna}.
+\end{exercici}
+
+\begin{exercici}
+Sigui $r$ una relació en $A$ que és reflexiva, i $\kappa_r$ la seva
+transposada. Reviseu la demostració del teorema \ref{teo:kappa-nucli} i
+digueu quina de les dues implicacions continua valent si $r$ no és simètrica
+ni transitiva.
+\end{exercici}
+
+\begin{exercici}
+Sigui $r$ una relació d'equivalència en $A$, i $\kappa_r=m\circ q$ la
+factorització del capítol \ref{cap:imatges}. Demostreu que $q$ és un quocient
+de $A$ per $r$. El quocient es pot veure, doncs, com una part de $\Parts(A)$:
+quina?
+\end{exercici}
+
+\begin{exercici}
+Si $A$ és una suma de tres còpies de $\Un$, quants elements globals té
+$\Parts(A)$? I $\Parts(\Parts(\Dos))$? En quin punt del recompte feu servir
+que $\Dos$ té exactament dos elements globals?
+\end{exercici}

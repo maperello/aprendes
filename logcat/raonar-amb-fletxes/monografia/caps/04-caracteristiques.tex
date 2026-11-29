@@ -1,0 +1,808 @@
+\chapter{Parts, característiques i sumes}
+\label{cap:caracteristiques}
+
+Al capítol \ref{cap:monos} vam aprendre a parlar de les parts d'un conjunt
+sense mirar a dins: una part és un monomorfisme, i pertànyer-hi és passar per
+ella. Al capítol \ref{cap:construccions} vam construir el conjunt
+$\Dos=\Un+\Un$, amb les seves dues injeccions $\Vv$ i $\Ff$, i vam deixar
+unes quantes preguntes obertes: són diferents, $\Vv$ i $\Ff$? Té $\Dos$ algun
+altre element global? Queden separats, els dos sumands d'una suma?
+
+En aquest capítol les respondrem totes. Ens caldran dos axiomes nous. El
+primer diu que les parts d'un conjunt $A$ i les aplicacions $A\to\Dos$ són
+dues maneres de dir el mateix: tota part es reconeix amb una pregunta de sí o
+no. El segon diu com es comporten les sumes: els sumands hi queden separats, i
+aquesta separació es trasllada a qualsevol grup. Amb tots dos podrem partir
+un conjunt en una part i el seu complement.
+
+\section{Una part es reconeix amb una pregunta}
+
+\subsection*{El qüestionari}
+
+La tutora vol saber quins alumnes de la classe $C$ fan algun esport. Ho pot
+saber de dues maneres. Pot demanar la \emph{llista} dels qui en fan: és la
+part $s\colon S\hookrightarrow C$ de l'exemple \ref{ex:parts-classe}. O pot
+passar un full amb la \emph{pregunta} \enquote{Fas algun esport?} i recollir
+les respostes, que només poden ser \emph{sí} o \emph{no}: és una aplicació
+\[
+E\colon C\longrightarrow\Dos ,
+\]
+on $\Vv$ fa de \emph{sí} i $\Ff$ fa de \emph{no}. La llista i la pregunta
+haurien de dir el mateix. Però l'una és una fletxa que arriba a $C$ i l'altra
+una fletxa que en surt: què vol dir, amb fletxes, que diuen el mateix?
+
+Mirem un grup d'alumnes, per exemple els de la primera fila. És un element de
+$C$ en un estadi $X$, és a dir, una aplicació $x\colon X\to C$. Les respostes
+del grup són la composició
+\[
+X\xrightarrow{\;x\;}C\xrightarrow{\;E\;}\Dos .
+\]
+D'altra banda, de $X$ a $\Dos$ hi ha una aplicació molt particular, la que
+respon \emph{sí} a tot arreu: és l'aplicació constant
+\[
+X\xrightarrow{\;\bang_X\;}\Un\xrightarrow{\;\Vv\;}\Dos .
+\]
+Que \emph{tot} el grup respongui que sí és la igualtat
+$E\circ x=\Vv\circ\bang_X$. I que tot el grup sigui a la llista dels qui fan
+esport ja sabem com es diu: $x\in_X s$. La llista i la pregunta diuen el
+mateix quan, per a tots els grups, passa una cosa si i només si passa
+l'altra.
+
+\subsection*{La definició i l'axioma}
+
+\begin{definicio}[Aplicació característica]\label{def:caracteristica}
+Sigui $m\colon S\hookrightarrow A$ una part d'un conjunt $A$. Una aplicació
+$\chi\colon A\to\Dos$ és \textbf{característica} de $m$ si, per a tot estadi
+$X$ i tot element $x\in_X A$,
+\[
+x\in_X m\quad\Longleftrightarrow\quad\chi\circ x=\Vv\circ\bang_X .
+\]
+\end{definicio}
+
+A l'esquerra hi diu que $x$ passa per $m$; a la dreta, que tot l'estadi rep el
+valor $\Vv$. Com sempre, la condició es demana en tots els estadis, i no només
+en l'estadi $\Un$.
+
+\begin{exemple}[Tres maneres de mirar-ho]\label{ex:tres-estadis}
+Sigui $A$ un conjunt de tres alumnes, l'Anna, en Biel i la Carla, i $m$ la
+part dels qui fan esport: l'Anna i la Carla. Sigui $\chi$ la pregunta
+\enquote{fas esport?}.
+\begin{itemize}
+\item \emph{Un element global.} L'Anna, tota sola, és un element de $A$ en
+l'estadi $\Un$. Pertany a $m$, i $\chi$ hi val $\Vv$.
+\item \emph{Una parella que hi pertany.} Prenem com a estadi $\Dos$, i
+l'element $x=\copar{\text{Anna}}{\text{Carla}}\colon\Dos\to A$: una parella
+d'alumnes. Passa per $m$, perquè totes dues fan esport, i
+$\chi\circ x=\Vv\circ\bang_\Dos$: tota la parella respon que sí.
+\item \emph{Una parella que no hi pertany.} Prenem ara
+$y=\copar{\text{Anna}}{\text{Biel}}\colon\Dos\to A$. No passa per $m$: si hi
+passés, en Biel, que és $y\circ\Ff$, també hi passaria. I $\chi\circ y$ no és
+constant: val $\Vv$ en un lloc i $\Ff$ en l'altre.
+\end{itemize}
+L'element $y$ no pertany a $m$, tot i que \enquote{una part} d'ell sí. Pertànyer
+és cosa de tot l'estadi: o hi passa tot, o no hi passa. El que la
+característica afegeix és el detall: $\chi\circ y$ diu, lloc per lloc, qui hi
+és i qui no. Per això no n'hi ha prou de mirar els elements globals per saber
+què és una part: cal poder preguntar per qualsevol grup, i és el que fa la
+definició en demanar \enquote{per a tot estadi $X$}.
+\end{exemple}
+
+Fins ara no sabem si una part té cap aplicació característica, ni si en pot
+tenir més d'una, ni si una aplicació $A\to\Dos$ qualsevol és la característica
+d'alguna part. Res del que tenim no ho assegura: la separació global permet
+comparar dues aplicacions que ja existeixen, però no en fa existir cap. Ho
+demanem amb un axioma.
+
+\begin{axioma}[Representació de les parts]\label{ax:repr}
+En el món de les aplicacions, tota part té una única aplicació característica,
+i tota aplicació cap a $\Dos$ és la característica d'alguna part.
+\end{axioma}
+
+L'aplicació característica d'una part $m$ l'escrivim $\carac{m}$. I d'una
+aplicació $P\colon A\to\Dos$ direm que \textbf{representa} les parts que la
+tenen per característica. Amb el qüestionari: tota llista té la seva pregunta,
+i només una; i tota pregunta de sí o no té la llista dels qui responen que sí.
+
+Vegem tres característiques que es poden calcular de seguida.
+
+\begin{proposicio}\label{prop:carac-basiques}
+\begin{enumerate}
+\item La característica de la part total $\id_A\colon A\hookrightarrow A$ és
+l'aplicació constant $\Vv\circ\bang_A$.
+\item La característica de la part $\Vv\colon\Un\hookrightarrow\Dos$ és la
+identitat $\id_\Dos$.
+\item La característica de la part $\Ff\colon\Un\hookrightarrow\Dos$ és la
+negació $\lnot$.
+\end{enumerate}
+\end{proposicio}
+
+\begin{prova}
+En els tres casos comprovem que l'aplicació proposada compleix la condició de
+la definició \ref{def:caracteristica}; com que la característica és única, ha
+de ser ella.
+
+(1) Tot element $x\in_X A$ pertany a la part total, perquè $x=\id_A\circ x$.
+I sempre $(\Vv\circ\bang_A)\circ x=\Vv\circ\bang_X$, perquè $\bang_A\circ x$ és
+una aplicació $X\to\Un$, i només n'hi ha una. Els dos costats de la condició
+es compleixen sempre.
+
+(2) Sigui $x\in_X\Dos$. Que $x$ pertanyi a la part $\Vv$ vol dir que
+$x=\Vv\circ u$ per a alguna $u\colon X\to\Un$; però l'única és $\bang_X$. Per
+tant, $x\in_X\Vv$ si i només si $x=\Vv\circ\bang_X$, és a dir,
+$\id_\Dos\circ x=\Vv\circ\bang_X$.
+
+(3) Igual que abans, $x\in_X\Ff$ si i només si $x=\Ff\circ\bang_X$. Recordem
+que $\lnot\circ\Ff=\Vv$, $\lnot\circ\Vv=\Ff$ i $\lnot\circ\lnot=\id_\Dos$
+(exemple \ref{ex:negacio}). Si $x=\Ff\circ\bang_X$, component amb $\lnot$
+obtenim $\lnot\circ x=\Vv\circ\bang_X$. I si $\lnot\circ x=\Vv\circ\bang_X$,
+component una altra vegada amb $\lnot$ obtenim $x=\Ff\circ\bang_X$.
+\end{prova}
+
+\subsection*{La mateixa part, la mateixa pregunta}
+
+Al capítol \ref{cap:monos} vam veure que una mateixa part es pot presentar amb
+monomorfismes diferents: la llista de l'equip per ordre alfabètic i la llista
+per dorsals són dues parts equivalents de la classe. La pregunta
+\enquote{Ets de l'equip?} és la mateixa per a totes dues.
+
+\begin{teorema}[Parts equivalents, mateixa característica]\label{teo:equiv-carac}
+Siguin $m$ i $n$ dues parts d'un conjunt $A$. Aleshores
+\[
+m\equiv_A n\quad\Longleftrightarrow\quad\carac{m}=\carac{n} .
+\]
+\end{teorema}
+
+\begin{prova}
+Suposem que $\carac{m}=\carac{n}$. Per a tot estadi $X$ i tot $x\in_X A$,
+\[
+x\in_X m\iff\carac{m}\circ x=\Vv\circ\bang_X
+\iff\carac{n}\circ x=\Vv\circ\bang_X\iff x\in_X n .
+\]
+Les dues parts tenen els mateixos elements, i per tant són equivalents
+(corol·lari \ref{cor:equiv-elements}).
+
+Recíprocament, si $m\equiv_A n$, les dues parts tenen els mateixos elements
+(el mateix corol·lari). Aleshores $\carac{m}$ compleix la condició de ser
+característica de $n$: per a tot $x\in_X A$, $x\in_X n$ si i només si
+$x\in_X m$, si i només si $\carac{m}\circ x=\Vv\circ\bang_X$. Com que la
+característica de $n$ és única, $\carac{m}=\carac{n}$.
+\end{prova}
+
+\begin{ideaclau}
+L'axioma parla de dues coses diferents, i convé no confondre-les. La
+característica d'una part és única \emph{com a fletxa}. La part que representa
+una aplicació $P\colon A\to\Dos$, en canvi, només és única \emph{llevat
+d'equivalència}: si $m$ ho és, també ho és $m\circ k$ per a qualsevol
+isomorfisme $k$. És el que ja sabíem: de llistes n'hi pot haver moltes, de
+pregunta només n'hi ha una.
+\end{ideaclau}
+
+\subsection*{Una promesa complerta: els bimorfismes}
+
+Al capítol \ref{cap:monos} vam deixar una pregunta pendent: en el món de les
+aplicacions, una fletxa que és alhora monomorfisme i epimorfisme, és un
+isomorfisme? Al metro amb recorreguts, no. Ara podem respondre.
+
+\begin{teorema}\label{teo:bimorfisme-iso}
+En el món de les aplicacions, tot bimorfisme és un isomorfisme.
+\end{teorema}
+
+\begin{prova}
+Sigui $f\colon A\to B$ un monomorfisme i un epimorfisme. Com que és un
+monomorfisme, és una part de $B$, i té una característica
+$\carac{f}\colon B\to\Dos$.
+
+\emph{Primer pas.} L'element $f\in_A B$ pertany a la part $f$, perquè
+$f=f\circ\id_A$. Per la definició de característica,
+$\carac{f}\circ f=\Vv\circ\bang_A$. D'altra banda,
+$(\Vv\circ\bang_B)\circ f=\Vv\circ\bang_A$. Tenim, doncs,
+\[
+\carac{f}\circ f=(\Vv\circ\bang_B)\circ f ,
+\]
+i com que $f$ és un epimorfisme el podem cancel·lar:
+$\carac{f}=\Vv\circ\bang_B$.
+
+\emph{Segon pas.} Llegim ara la definició de característica amb l'element
+$\id_B\in_B B$. Com que $\carac{f}\circ\id_B=\Vv\circ\bang_B$, l'element
+$\id_B$ pertany a la part $f$: hi ha una aplicació $g\colon B\to A$ amb
+$f\circ g=\id_B$.
+
+\emph{Tercer pas.} Aleshores $f\circ(g\circ f)=(f\circ g)\circ f=f=f\circ\id_A$,
+i com que $f$ és un monomorfisme, $g\circ f=\id_A$. Per tant, $g$ és la
+inversa de $f$.
+\end{prova}
+
+La demostració fa servir l'axioma de representació, i no val en qualsevol món
+de fletxes. Fixeu-vos també en el primer pas: una part que és un epimorfisme
+té la mateixa característica que la part total.
+
+\section{Imatges inverses}
+
+\subsection*{Les taquilles}
+
+A l'institut hi ha taquilles. Sigui $T$ el conjunt de les taquilles ocupades,
+i $t\colon T\to C$ l'aplicació \enquote{de qui és}. Hi ha alumnes sense
+taquilla i alumnes que en tenen dues; tant se val. Quines taquilles són
+d'alumnes que fan esport?
+
+No cal preparar cap llista nova. La pregunta \enquote{l'amo d'aquesta taquilla
+fa esport?} és una aplicació $T\to\Dos$, i ja la tenim: és la composició
+\[
+T\xrightarrow{\;t\;}C\xrightarrow{\;E\;}\Dos .
+\]
+Per l'axioma de representació, aquesta aplicació representa una part de $T$.
+Hem traslladat una part de $C$ a una part de $T$ component amb $t$.
+
+\begin{definicio}[Imatge inversa]\label{def:imatge-inversa}
+Siguin $m\colon S\hookrightarrow A$ una part de $A$ i $f\colon B\to A$ una
+aplicació. Una \textbf{imatge inversa} de $m$ per $f$ és una part de $B$ que
+té per característica $\carac{m}\circ f$. L'escrivim $f^{-1}(m)$.
+\end{definicio}
+\[
+\begin{tikzcd}[column sep=large]
+B \arrow[r,"f"] \arrow[rr,bend right=25,"\carac{f^{-1}(m)}"'] & A \arrow[r,"\carac{m}"] & \Dos
+\end{tikzcd}
+\]
+N'hi ha, per l'axioma de representació, i dues de qualssevol són equivalents,
+pel teorema \ref{teo:equiv-carac}. Com sempre, tant se val quina triem.
+
+\begin{proposicio}[Els elements d'una imatge inversa]\label{prop:imatge-inversa}
+Per a tot estadi $X$ i tot element $y\in_X B$,
+\[
+y\in_X f^{-1}(m)\quad\Longleftrightarrow\quad f\circ y\in_X m .
+\]
+\end{proposicio}
+
+\begin{prova}
+Per la definició de característica, aplicada primer a $f^{-1}(m)$ i després a
+$m$,
+\[
+y\in_X f^{-1}(m)\iff(\carac{m}\circ f)\circ y=\Vv\circ\bang_X
+\iff\carac{m}\circ(f\circ y)=\Vv\circ\bang_X\iff f\circ y\in_X m .
+\]
+\end{prova}
+
+Un grup de taquilles pertany a la imatge inversa quan tots els seus amos fan
+esport. Recordeu que $f\circ y$ és el valor $f(y)$: la proposició diu que
+\emph{$y$ pertany a $f^{-1}(m)$ quan $f(y)$ pertany a $m$}.
+
+\begin{observacio}[El quadrat d'una imatge inversa]\label{obs:quadrat}
+Sigui $n\colon T\hookrightarrow B$ una imatge inversa de $m$ per $f$. L'element
+$n\in_T B$ pertany a $n$, i per la proposició, $f\circ n\in_T m$: hi ha una
+única aplicació $u\colon T\to S$ amb $f\circ n=m\circ u$.
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+T \arrow[r,"u"] \arrow[d,hook,"n"'] & S \arrow[d,hook,"m"]\\
+B \arrow[r,"f"'] & A
+\end{tikzcd}
+\]
+Amb les taquilles, $u$ diu de quina línia de la llista d'esportistes és l'amo
+de cada taquilla. Aquest quadrat té una propietat que el determina: sempre que
+dues aplicacions $y\colon X\to B$ i $z\colon X\to S$ compleixen
+$f\circ y=m\circ z$, hi ha una única $k\colon X\to T$ amb $n\circ k=y$ i
+$u\circ k=z$. En efecte, $f\circ y\in_X m$, i per tant $y\in_X n$, amb un únic
+testimoni $k$; i de $m\circ u\circ k=f\circ n\circ k=f\circ y=m\circ z$ en
+resulta $u\circ k=z$, perquè $m$ és un monomorfisme. Un quadrat amb aquesta
+propietat s'anomena un \emph{quadrat cartesià}.
+\end{observacio}
+
+\begin{ideaclau}
+No hem definit la imatge inversa mirant què hi ha a dins de $B$, sinó
+component la pregunta amb $f$. \emph{Traslladar una part enrere és compondre
+la seva característica.}
+\end{ideaclau}
+
+\section{Les sumes separen}
+
+\subsection*{El que encara no sabíem}
+
+La propietat de la suma diu quines aplicacions en \emph{surten}: les definides
+per casos. No diu res de com hi estan situats els dos sumands. Al capítol
+\ref{cap:construccions} vam veure un món on el segon sumand es menja el
+primer, i vam avisar que caldria un axioma perquè, en el món de les
+aplicacions, això no passés.
+
+Tornem a la sortida conjunta de 1r A i 1r B, amb la llista d'assistents
+$A+B$. D'una llista així n'esperem dues coses.
+
+La primera, que no confongui ningú: que dos alumnes de 1r A no ocupin la
+mateixa línia, i que cap línia no sigui alhora d'un alumne de 1r A i d'un de
+1r B. Els dos grups hi han de ser sencers i \emph{separats}.
+
+La segona és més subtil. El dia de la sortida, els assistents es reparteixen
+en autocars. Sigui $X$ el conjunt dels viatgers del primer autocar, i
+$x\colon X\to A+B$ l'aplicació que diu quina línia de la llista és cada
+viatger. Dins l'autocar hi ha els de 1r A i els de 1r B: dues parts de $X$.
+Esperem que l'autocar sigui, ell també, la suma d'aquestes dues parts: que per
+decidir una cosa sobre els viatgers n'hi hagi prou de decidir-la per als uns i
+per als altres. La separació de la llista s'ha de \emph{traslladar} a qualsevol
+grup.
+
+\subsection*{Sumes disjuntes i estables}
+
+Diguem-ho amb fletxes. Les dues parts de l'autocar són imatges inverses.
+
+\begin{definicio}\label{def:disjunta-estable}
+Sigui $S$, amb $i_1\colon A\to S$ i $i_2\colon B\to S$, una suma de $A$ i $B$
+en què les dues injeccions són monomorfismes, i per tant parts de $S$.
+\begin{itemize}
+\item La suma és \textbf{disjunta} si tota imatge inversa de la part $i_2$ per
+l'aplicació $i_1$ té per domini un conjunt inicial.
+\item La suma és \textbf{estable} si, per a tota aplicació $x\colon X\to S$ i
+totes les imatges inverses $j_1\colon X_1\hookrightarrow X$ de $i_1$ per $x$
+i $j_2\colon X_2\hookrightarrow X$ de $i_2$ per $x$, el conjunt $X$ amb $j_1$ i
+$j_2$ és una suma de $X_1$ i $X_2$.
+\end{itemize}
+\end{definicio}
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+X_1 \arrow[r,hook,"j_1"] \arrow[d,"x_1"'] & X \arrow[d,"x"] & X_2 \arrow[l,hook',"j_2"'] \arrow[d,"x_2"]\\
+A \arrow[r,hook,"i_1"'] & S & B \arrow[l,hook',"i_2"]
+\end{tikzcd}
+\]
+Les aplicacions $x_1$ i $x_2$ del dibuix les trobarem al teorema
+\ref{teo:descomposicio}. Llegim la primera condició amb elements. Per la proposició
+\ref{prop:imatge-inversa}, un element $y$ de $A$ pertany a la imatge inversa
+de $i_2$ per $i_1$ quan $i_1\circ y$ pertany a $i_2$: quan, un cop posat a la
+suma, ve també de $B$. La part de $A$ formada pel que ve dels dos sumands
+alhora ha de ser tan petita com es pot: ha de tenir per domini un conjunt
+inicial.
+
+\begin{axioma}[Disjunció i estabilitat de les sumes]\label{ax:sumes-disj}
+En el món de les aplicacions, les injeccions de tota suma són monomorfismes, i
+tota suma és disjunta i estable.
+\end{axioma}
+
+L'axioma parla de \emph{tota} suma: de qualsevol conjunt amb dues aplicacions
+que compleixi la propietat de la suma, i no només de la que hem fixat i
+escrivim $A+B$. Ho farem servir de seguida.\footnote{A \emph{Conjunts} aquest axioma porta el número 13,
+perquè allà n'hi ha un d'anterior sobre quadrats cartesians. Aquí no ens cal:
+els quadrats que necessitem els dona l'axioma de representació.}
+
+\subsection*{Només des d'un conjunt inicial es pot arribar a \texorpdfstring{$\Zero$}{0}}
+
+Entre les bosses, una aplicació cap a la bossa buida hauria de triar, per a
+cada cosa, una cosa de la bossa buida. Només és possible si la bossa de
+sortida també és buida. Ara ho podem demostrar per als conjunts.
+
+\begin{proposicio}[El conjunt inicial és estricte]\label{prop:inicial-estricte}
+Si hi ha una aplicació $f\colon X\to\Zero$, aleshores $X$ és un conjunt
+inicial, i $f$ és un isomorfisme.
+\end{proposicio}
+
+\begin{prova}
+\emph{Primer pas: $\Zero$, amb $\id_\Zero$ i $\id_\Zero$, és una suma de
+$\Zero$ i $\Zero$.} En efecte, donades dues aplicacions $a,b\colon\Zero\to T$,
+són iguals, perquè de $\Zero$ a $T$ només n'hi ha una; i l'única aplicació
+$h\colon\Zero\to T$ amb $h\circ\id_\Zero=a$ i $h\circ\id_\Zero=b$ és $h=a$.
+
+\emph{Segon pas: $X$, amb $\id_X$ i $\id_X$, és una suma de $X$ i $X$.}
+Calculem la imatge inversa de la part $\id_\Zero$ per $f$. La seva
+característica és
+$\carac{\id_\Zero}\circ f=\Vv\circ\bang_\Zero\circ f=\Vv\circ\bang_X$, que és
+la característica de la part total $\id_X$ (proposició
+\ref{prop:carac-basiques}). Per tant, $\id_X$ és una imatge inversa de
+$\id_\Zero$ per $f$. Com que la suma del primer pas és estable, $X$ amb
+$\id_X$ i $\id_X$ és una suma.
+
+\emph{Tercer pas.} Aquesta suma és disjunta: tota imatge inversa de la part
+$\id_X$ per l'aplicació $\id_X$ té per domini un conjunt inicial. Però una
+d'aquestes imatges inverses és la mateixa $\id_X$, perquè
+$\carac{\id_X}\circ\id_X=\carac{\id_X}$. El seu domini és $X$, i per tant $X$
+és inicial. Finalment, entre dos conjunts inicials només hi ha una aplicació, i
+és un isomorfisme (teorema \ref{teo:unicitat-inicial}).
+\end{prova}
+
+Què ha passat? Si $X$, amb la identitat dues vegades, és una suma de $X$ i
+$X$, els dos sumands hi són tots dos sencers i un damunt de l'altre: el que
+tenen en comú és tot $X$. La disjunció obliga que el que tenen en comú sigui
+inicial.
+
+\subsection*{El lema dels sumands separats}
+
+La proposició següent recull, en una forma còmoda, tot el que ens cal de la
+disjunció. La farem servir quatre vegades.
+
+\begin{lema}[Sumands separats]\label{lem:separats}
+Sigui $S$, amb $i_1\colon A\to S$ i $i_2\colon B\to S$, una suma de $A$ i $B$.
+Si dues aplicacions $y\colon X\to A$ i $z\colon X\to B$ compleixen
+\[
+i_1\circ y=i_2\circ z ,
+\]
+aleshores $X$ és un conjunt inicial.
+\end{lema}
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+X \arrow[r,"z"] \arrow[d,"y"'] & B \arrow[d,hook,"i_2"]\\
+A \arrow[r,hook,"i_1"'] & S
+\end{tikzcd}
+\]
+
+\begin{prova}
+Sigui $j\colon D\hookrightarrow A$ una imatge inversa de la part $i_2$ per
+$i_1$. Per la disjunció, $D$ és inicial. La igualtat $i_1\circ y=i_2\circ z$
+diu que l'element $i_1\circ y$ pertany a la part $i_2$, amb testimoni $z$.
+Per la proposició \ref{prop:imatge-inversa}, $y\in_X j$: hi ha una aplicació
+$\bar y\colon X\to D$. Com que $D$ és inicial, hi ha una aplicació
+$D\to\Zero$, i component-les obtenim una aplicació $X\to\Zero$. Per la
+proposició \ref{prop:inicial-estricte}, $X$ és inicial.
+\end{prova}
+
+Amb elements: un element de $A$ i un element de $B$, en el mateix estadi $X$,
+només poden anar a parar al mateix element de la suma si l'estadi és inicial.
+A la sortida conjunta, cap grup de viatgers no pot ser alhora, sencer, de 1r A
+i de 1r B, tret del grup on no hi ha ningú.
+
+\section{Els dos valors de veritat}
+
+Ja podem respondre les preguntes que teníem pendents sobre $\Dos$.
+
+\begin{teorema}\label{teo:v-diferent-f}
+Els elements globals $\Vv$ i $\Ff$ de $\Dos$ són diferents.
+\end{teorema}
+
+\begin{prova}
+Per reducció a l'absurd. Si fos $\Vv=\Ff$, tindríem
+$\Vv\circ\id_\Un=\Ff\circ\id_\Un$. Pel lema dels sumands separats, aplicat a
+la suma $\Dos=\Un+\Un$ amb $y=z=\id_\Un$, el conjunt $\Un$ seria inicial, i
+per tant isomorf a $\Zero$. Això contradiu l'axioma de no-degeneració.
+\end{prova}
+
+Per la proposició \ref{prop:des-de-dos}, donar una aplicació $\Dos\to A$ és
+donar dos elements globals de $A$. Ara sabem que, quan són diferents, són
+realment dues tries diferents.
+
+\begin{teorema}[Un conjunt sense elements globals]\label{teo:sense-globals}
+Un conjunt és inicial si i només si no té cap element global.
+\end{teorema}
+
+\begin{prova}
+Si $X$ és inicial i tingués un element global $a\colon\Un\to X$, component-lo
+amb l'aplicació $X\to\Zero$ tindríem una aplicació $\Un\to\Zero$, i no n'hi ha
+cap (teorema \ref{teo:zero-sense-punts}).
+
+Recíprocament, suposem que $X$ no té cap element global. Les aplicacions
+$\Vv\circ\bang_X$ i $\Ff\circ\bang_X$, de $X$ a $\Dos$, tenen el mateix valor
+en tots els elements globals de $X$, perquè no n'hi ha cap. Per la separació
+global, $\Vv\circ\bang_X=\Ff\circ\bang_X$. Pel lema dels sumands separats, amb
+$y=z=\bang_X$, el conjunt $X$ és inicial.
+\end{prova}
+
+Queda resolt, doncs, l'avís que vam fer al capítol \ref{cap:punts}: en el món
+de les aplicacions, l'únic conjunt sense elements globals és l'inicial. La
+demostració ha fet servir la separació global, i havia de ser així: en el món
+de les bosses amb una moneda de l'exemple \ref{ex:monedes}, on la separació
+global falla, hi ha una bossa sense elements globals que no és
+inicial.\footnote{Aquesta demostració fa servir la separació global, i en
+depenen també els dos corol·laris que venen, sobre els elements globals d'una
+suma i de $\Dos$. \emph{Conjunts} la fa servir en el mateix punt.}
+
+\subsection*{Un grup que arriba a una suma}
+
+\begin{teorema}[Descomposició]\label{teo:descomposicio}
+Sigui $x\colon X\to A+B$ una aplicació, i siguin
+$j_1\colon X_1\hookrightarrow X$ i $j_2\colon X_2\hookrightarrow X$ imatges
+inverses de les injeccions $i_1$ i $i_2$ per $x$. Aleshores:
+\begin{enumerate}
+\item $X$, amb $j_1$ i $j_2$, és una suma de $X_1$ i $X_2$;
+\item hi ha aplicacions úniques $x_1\colon X_1\to A$ i $x_2\colon X_2\to B$
+amb $x\circ j_1=i_1\circ x_1$ i $x\circ j_2=i_2\circ x_2$;
+\item les parts $j_1$ i $j_2$ són disjuntes: si un element $w\in_W X$ pertany
+a totes dues, l'estadi $W$ és inicial.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) És l'estabilitat de la suma $A+B$. (2) L'element $j_1\in_{X_1}X$ pertany a
+la part $j_1$; per la proposició \ref{prop:imatge-inversa},
+$x\circ j_1\in_{X_1}i_1$, i el testimoni és $x_1$, que és únic. Igual amb
+$j_2$. (3) Si $w=j_1\circ a=j_2\circ b$, aleshores
+\[
+i_1\circ(x_1\circ a)=x\circ j_1\circ a=x\circ w=x\circ j_2\circ b=i_2\circ(x_2\circ b),
+\]
+i pel lema dels sumands separats, $W$ és inicial.
+\end{prova}
+
+A l'autocar: $X_1$ són els viatgers de 1r A, $X_2$ els de 1r B, i $x_1$ i
+$x_2$ diuen quin alumne de la seva classe és cadascun. Un grup de viatgers
+$x\colon X\to A+B$ no ha de venir sencer d'un sumand; el que sí que passa és
+que \emph{es parteix} en dos grups, cadascun dels quals ve sencer d'un sumand.
+
+Quan l'estadi és $\Un$, no hi ha res a partir.
+
+\begin{corollari}[Els elements globals d'una suma]\label{cor:globals-suma}
+Tot element global de $A+B$ passa per una de les dues injeccions, i només per
+una: o bé és $i_1\circ a$ per a un únic element global $a$ de $A$, o bé és
+$i_2\circ b$ per a un únic element global $b$ de $B$.
+\end{corollari}
+
+\begin{prova}
+Sigui $x\colon\Un\to A+B$, i apliquem-hi el teorema de descomposició: $\Un$,
+amb $j_1$ i $j_2$, és una suma de $X_1$ i $X_2$.
+
+\emph{Algun dels dos, $X_1$ o $X_2$, té un element global.} Si cap dels dos no
+en tingués, tots dos serien inicials (teorema \ref{teo:sense-globals}).
+Aleshores, per a cada conjunt $T$ hi hauria una única aplicació $X_1\to T$ i
+una única $X_2\to T$, i per la propietat de la suma, una única aplicació
+$\Un\to T$. És a dir, $\Un$ seria inicial, contra l'axioma de no-degeneració.
+
+\emph{Si $X_1$ té un element global, $x$ passa per $i_1$.} Sigui
+$a'\colon\Un\to X_1$. La composició $j_1\circ a'$ és una aplicació
+$\Un\to\Un$, i per tant és $\id_\Un$. Aleshores
+\[
+x=x\circ j_1\circ a'=i_1\circ(x_1\circ a') ,
+\]
+i $a=x_1\circ a'$ és un element global de $A$. Igualment, si $X_2$ té un
+element global, $x$ passa per $i_2$.
+
+\emph{No passa per totes dues.} Si $x=i_1\circ a=i_2\circ b$, pel lema dels
+sumands separats $\Un$ seria inicial. \emph{I l'element $a$ és únic}, perquè
+$i_1$ és un monomorfisme.
+\end{prova}
+
+\begin{corollari}\label{cor:dos-elements}
+El conjunt $\Dos$ té exactament dos elements globals: $\Vv$ i $\Ff$.
+\end{corollari}
+
+\begin{prova}
+Un element global de $\Dos=\Un+\Un$ és $\Vv\circ a$ o $\Ff\circ b$, amb $a$ i
+$b$ elements globals de $\Un$. L'únic és $\id_\Un$. I $\Vv\neq\Ff$.
+\end{prova}
+
+Ara el nom $\Dos$ ja diu el que sembla. I podem donar nom a les coses.
+
+\begin{definicio}\label{def:predicat}
+Un \textbf{valor de veritat} és un element global de $\Dos$: $\Vv$ o $\Ff$. Un
+\textbf{predicat}, o \textbf{propietat}, sobre un conjunt $A$ és una aplicació
+$P\colon A\to\Dos$. Si $x\in_X A$, el valor de $P$ en $x$ és la composició
+$P(x)=P\circ x\colon X\to\Dos$. Diem que $x$ \textbf{compleix} $P$ si
+$P\circ x=\Vv\circ\bang_X$.
+\end{definicio}
+
+Per l'axioma de representació, els elements que compleixen $P$ són exactament
+els de la part que $P$ representa.
+
+Quan $a$ és un element global, $P(a)$ és un valor de veritat: $\Vv$ o $\Ff$,
+i res més. Quan $x$ és un element en un altre estadi, $P(x)$ és una aplicació
+$X\to\Dos$, que no ha de ser constant: a la primera fila, uns poden fer esport
+i uns altres no.
+
+\begin{exemple}[Un grup que no és ni sí ni no]\label{ex:id-dos}
+L'element $\id_\Dos\in_\Dos\Dos$ no pertany ni a la part $\Vv$ ni a la part
+$\Ff$. Si fos $\id_\Dos=\Vv\circ u$, amb $u\colon\Dos\to\Un$, component amb
+$\Ff$ tindríem $\Ff=\Vv\circ u\circ\Ff=\Vv$, perquè $u\circ\Ff=\id_\Un$; i
+$\Vv\neq\Ff$. Igual amb $\Ff$. El teorema de descomposició diu què passa:
+l'estadi $\Dos$ es parteix en les seves dues còpies de $\Un$, i cadascuna ve
+d'un sumand.
+\end{exemple}
+
+\section{La part buida i el complement}
+
+\begin{proposicio}[La part buida]\label{prop:part-buida}
+Per a cada conjunt $A$, l'única aplicació $\Zero\to A$ és un monomorfisme. És
+la \textbf{part buida} de $A$, i la seva característica és l'aplicació
+constant $\Ff\circ\bang_A$.
+\end{proposicio}
+
+\begin{prova}
+Sigui $o\colon\Zero\to A$. Si $u,v\colon X\to\Zero$, el conjunt $X$ és inicial
+(proposició \ref{prop:inicial-estricte}), i de $X$ a $\Zero$ només hi ha una
+aplicació: $u=v$. Per tant, $o$ és un monomorfisme.
+
+Sigui ara $x\in_X A$. D'una banda, $x\in_X o$ si i només si $X$ és inicial: si
+$x=o\circ\bar x$, hi ha una aplicació $\bar x\colon X\to\Zero$ i $X$ és
+inicial; i si $X$ és inicial, $x$ i $o\circ\bar x$, on $\bar x$ és l'única
+aplicació $X\to\Zero$, són dues aplicacions $X\to A$, i només n'hi ha una.
+D'altra banda, $(\Ff\circ\bang_A)\circ x=\Ff\circ\bang_X$, i la igualtat
+$\Ff\circ\bang_X=\Vv\circ\bang_X$ es compleix si i només si $X$ és inicial: si
+es compleix, ho diu el lema dels sumands separats; i si $X$ és inicial, de $X$
+a $\Dos$ només hi ha una aplicació. Les dues condicions són, doncs,
+equivalents, i $\Ff\circ\bang_A$ és la característica de $o$.
+\end{prova}
+
+La pregunta que tothom respon que sí representa la part total; la que tothom
+respon que no, la part buida. I si donem la volta a totes les respostes?
+
+\begin{definicio}[Complement]\label{def:complement}
+Sigui $m$ una part de $A$. Un \textbf{complement} de $m$ és una part de $A$
+que té per característica $\lnot\circ\carac{m}$. L'escrivim $m^c$.
+\end{definicio}
+
+Si $m$ és la part dels qui fan esport, $m^c$ és la part que representa la
+pregunta \enquote{És fals que facis esport?}: la dels qui no en fan.
+
+\begin{teorema}[Una part i el seu complement]\label{teo:complement}
+Sigui $m\colon S\hookrightarrow A$ una part de $A$, i
+$m^c\colon S'\hookrightarrow A$ un complement.
+\begin{enumerate}
+\item Per a tot $x\in_X A$: \ $x\in_X m^c$ si i només si
+$\carac{m}\circ x=\Ff\circ\bang_X$.
+\item El conjunt $A$, amb $m$ i $m^c$, és una suma de $S$ i $S'$.
+\item Les parts $m$ i $m^c$ són disjuntes: si un element $w\in_W A$ pertany a
+totes dues, l'estadi $W$ és inicial.
+\item $(m^c)^c\equiv_A m$.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) Per definició, $x\in_X m^c$ si i només si
+$\lnot\circ\carac{m}\circ x=\Vv\circ\bang_X$. Component amb $\lnot$ als dos
+costats, com a la proposició \ref{prop:carac-basiques}, això equival a
+$\carac{m}\circ x=\Ff\circ\bang_X$.
+
+(2) Mirem l'aplicació $\carac{m}\colon A\to\Dos=\Un+\Un$. La part $m$ és una
+imatge inversa de la part $\Vv$ per $\carac{m}$, perquè la característica de
+$\Vv$ és $\id_\Dos$ i $\id_\Dos\circ\carac{m}=\carac{m}$. I la part $m^c$ és
+una imatge inversa de la part $\Ff$, perquè la característica de $\Ff$ és
+$\lnot$. Per l'estabilitat de la suma $\Dos$, $A$ amb $m$ i $m^c$ és una suma.
+
+(3) És l'apartat (3) del teorema de descomposició, aplicat a $\carac{m}$.
+
+(4) La característica de $(m^c)^c$ és
+$\lnot\circ\lnot\circ\carac{m}=\carac{m}$, i dues parts amb la mateixa
+característica són equivalents.
+\end{prova}
+\[
+\begin{tikzcd}[row sep=large,column sep=large]
+S \arrow[r,hook,"m"] \arrow[d,"\bang_S"'] & A \arrow[d,"\carac{m}"] & S' \arrow[l,hook',"m^c"'] \arrow[d,"\bang_{S'}"]\\
+\Un \arrow[r,hook,"\Vv"'] & \Dos & \Un \arrow[l,hook',"\Ff"]
+\end{tikzcd}
+\]
+
+L'apartat (2) diu una cosa que fem cada dia sense pensar-hi. La classe és la
+suma dels qui fan esport i dels qui no en fan: per organitzar la tarda de
+divendres n'hi ha prou de dir què faran els uns (entrenament) i què faran els
+altres (biblioteca), i això defineix, per casos, què fa tothom. \emph{Tota
+pregunta de sí o no parteix el conjunt en una suma.}
+
+\begin{observacio}[\enquote{No pertànyer} i \enquote{pertànyer al complement}]
+\label{obs:no-pertanyer}
+Per a un element global $a$ de $A$, el valor $\carac{m}\circ a$ és $\Vv$ o
+$\Ff$. Per tant,
+\[
+a\in m^c\quad\Longleftrightarrow\quad a\notin m .
+\]
+En un altre estadi, això \emph{no} és cert. Si a la primera fila uns fan esport
+i uns altres no, el grup no pertany a $m$ i tampoc no pertany a $m^c$.
+L'element $\id_\Dos$ de l'exemple \ref{ex:id-dos} n'és el cas més senzill.
+Que un grup no pertanyi a $m$ vol dir que \emph{no tots} hi són; que pertanyi
+a $m^c$ vol dir que \emph{cap} no hi és.
+\end{observacio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}\label{exr:suma-iso}
+Sigui $S$, amb $i_1\colon A\to S$ i $i_2\colon B\to S$, una suma de $A$ i $B$,
+i siguin $k\colon A'\to A$ i $l\colon B'\to B$ dos isomorfismes. Demostreu que
+$S$, amb $i_1\circ k$ i $i_2\circ l$, és una suma de $A'$ i $B'$.
+\end{exercici}
+
+\begin{solucio}
+Siguin $f\colon A'\to T$ i $g\colon B'\to T$. Una aplicació $h\colon S\to T$
+compleix $h\circ i_1\circ k=f$ si i només si $h\circ i_1=f\circ k^{-1}$, i
+compleix $h\circ i_2\circ l=g$ si i només si $h\circ i_2=g\circ l^{-1}$. Per
+la propietat de la suma, hi ha una única $h$ amb $h\circ i_1=f\circ k^{-1}$ i
+$h\circ i_2=g\circ l^{-1}$. A la llista de la sortida, tant se val si els
+alumnes de 1r A hi arriben amb la llista alfabètica o amb la de dorsals.
+\end{solucio}
+
+\begin{exercici}
+Siguin $m\colon S\hookrightarrow A$ una part i $k\colon S'\to S$ un
+isomorfisme. Demostreu, directament amb la definició, que
+$\carac{m\circ k}=\carac{m}$.
+\end{exercici}
+
+\begin{solucio}
+Un element $x\in_X A$ passa per $m\circ k$ si i només si passa per $m$: si
+$x=m\circ k\circ t$, el testimoni per a $m$ és $k\circ t$; i si
+$x=m\circ\bar x$, aleshores $x=(m\circ k)\circ(k^{-1}\circ\bar x)$. Per tant,
+$\carac{m}$ compleix la condició de ser característica de $m\circ k$, i com
+que la característica és única, és ella.
+\end{solucio}
+
+\begin{exercici}
+Siguin $m$ una part de $A$, $f\colon B\to A$ i $g\colon D\to B$. Demostreu
+que $g^{-1}(f^{-1}(m))\equiv_D(f\circ g)^{-1}(m)$.
+\end{exercici}
+
+\begin{solucio}
+La característica de $f^{-1}(m)$ és $\carac{m}\circ f$; la de
+$g^{-1}(f^{-1}(m))$ és, doncs, $(\carac{m}\circ f)\circ g$. La de
+$(f\circ g)^{-1}(m)$ és $\carac{m}\circ(f\circ g)$. Per l'associativitat són
+la mateixa aplicació, i dues parts amb la mateixa característica són
+equivalents (teorema \ref{teo:equiv-carac}). Amb les taquilles: si cada clau
+obre una taquilla, les claus d'esportistes són les que obren taquilles
+d'esportistes.
+\end{solucio}
+
+\begin{exercici}
+Siguin $m$ una part de $A$ i $f\colon B\to A$. Demostreu que
+$f^{-1}(m^c)\equiv_B(f^{-1}(m))^c$.
+\end{exercici}
+
+\begin{solucio}
+La característica de $f^{-1}(m^c)$ és $(\lnot\circ\carac{m})\circ f$, i la de
+$(f^{-1}(m))^c$ és $\lnot\circ(\carac{m}\circ f)$. Són la mateixa aplicació.
+Fixeu-vos que no hem parlat d'elements: tota la demostració és
+l'associativitat.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}[Transferència]
+En una biblioteca, $L$ és el conjunt dels llibres i $P\colon L\to\Dos$ el
+predicat \enquote{està en préstec}. Digueu què són, amb paraules: (a) la part
+que representa $P$; (b) el seu complement; (c) si $e\colon E\to L$ diu de
+quin llibre és cada exemplar d'una prestatgeria, la part de $E$ que representa
+$P\circ e$; (d) la igualtat $P\circ e=\Ff\circ\bang_E$.
+\end{exercici}
+
+\begin{exercici}[Transferència]
+A la sortida conjunta, sigui $x\colon X\to A+B$ el grup dels qui han demanat
+menú vegetarià. Descriviu les dues parts de $X$ que dona el teorema de
+descomposició, i les aplicacions $x_1$ i $x_2$. Què diu l'apartat (3)?
+\end{exercici}
+
+\begin{exercici}
+Sigui $P\colon A\to\Dos$ un predicat i $m$ una part representada per $P$.
+Demostreu
+que $m$ és un isomorfisme si i només si $P=\Vv\circ\bang_A$.
+\end{exercici}
+
+\begin{exercici}
+Sigui $f\colon B\to A$ una aplicació. Demostreu que la imatge inversa de la
+part total és la part total, i que la de la part buida és la part buida: $f^{-1}(\id_A)\equiv_B\id_B$, i igualment
+amb la part buida.
+\end{exercici}
+
+\begin{exercici}
+Siguin $f\colon B\to A$ una aplicació i $m$ i $n$ dues parts de $A$.
+Demostreu que si $m\subseteq_A n$, aleshores
+$f^{-1}(m)\subseteq_B f^{-1}(n)$.
+\emph{Indicació:} feu servir la proposició \ref{prop:imatge-inversa} i el
+teorema \ref{teo:incl-pert}.
+\end{exercici}
+
+\begin{exercici}
+Sigui $m\colon S\hookrightarrow A$ una part. Demostreu que la imatge inversa
+de $m$ per l'aplicació $m$ mateixa és la part total de $S$.
+\emph{Indicació:} calculeu $\carac{m}\circ m$.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que $A+\Zero\cong A$ fent servir el teorema
+\ref{teo:complement} amb la part total de $A$.
+\end{exercici}
+
+\begin{exercici}
+Si $A$ té $3$ elements globals i $B$ en té $4$, quants en té $A+B$? Ara ja
+podeu respondre la pregunta que va quedar oberta al capítol
+\ref{cap:construccions}. Quin resultat feu servir?
+\end{exercici}
+
+\subsection*{Problemes de la lectura clàssica}
+
+\noindent\emph{Aquests problemes venen dels materials clàssics de batxillerat. Es
+resolen en la lectura clàssica, amb elements globals, i fan servir els nombres
+enters, racionals i reals de sempre.}
+
+\begin{exercici}
+En $\Z$, siguin $A$ la part dels múltiples de $2$, $B$ la dels múltiples de
+$3$, $C$ la dels enters de la forma $4n-1$ i $D$ la dels de la forma $4n+1$.
+Trobeu $A\cap B$, $C\cup D$, $C\cap D$, $A^c$ i $A\cap(C\cup D)$. Expresseu
+$C$ i $D$ com a imatges inverses d'elements per l'aplicació
+$r\colon\Z\to\{0,1,2,3\}$ que dona el residu de dividir per $4$.
+\resposta{$A\cap B$: múltiples de $6$; $C\cup D$: senars; $C\cap D$ és buida;
+$A^c$: senars; $A\cap(C\cup D)$ és buida. $C=r^{-1}(3)$ i $D=r^{-1}(1)$.}
+\end{exercici}
+
+\begin{exercici}
+Una asseguradora té un conjunt de clients $U$. Siguin $A$ la part dels
+adults, $B$ la de les dones i $C$ la dels casats. (a) Descriviu amb paraules
+$A^c$, $B\cap A^c$, $A\cap B$, $A\cup B$ i $B\cap C^c$. (b) Expresseu amb
+operacions: els adults casats; els homes menors no casats; els menors, o els
+homes casats. (c) Escriviu el predicat que representa cada part de (b) a
+partir de $\carac{A}$, $\carac{B}$ i $\carac{C}$.
+\end{exercici}

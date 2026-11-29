@@ -1,0 +1,943 @@
+\chapter{Relacions i equivalències}
+\label{cap:relacions}
+
+\enquote{Està apuntat a}, \enquote{és el tutor de}, \enquote{seu al costat
+de}, \enquote{ha nascut el mateix mes que}, \enquote{és més petit o igual
+que}. Les relacions són a tot arreu. Una aplicació assigna a cada element
+exactament un valor; una relació és més lliure: un element pot estar
+relacionat amb molts, amb un o amb cap.
+
+En aquest capítol direm què és una relació amb fletxes, i ho farem sense cap
+axioma nou: una relació serà una part d'un producte, i tot el que sabem de les
+parts i dels productes hi servirà. Estudiarem amb detall les relacions
+d'\emph{equivalència}, les que diuen que dos elements \enquote{tenen el
+mateix} alguna cosa, i arribarem al resultat central: tota aplicació
+determina una relació d'equivalència, construïda només amb fletxes.
+
+\section{Una relació és una part d'un producte}
+
+\subsection*{El full d'inscripcions}
+
+L'institut ofereix activitats a la tarda: bàsquet, coral, teatre, escacs.
+Sigui $C$ el conjunt dels alumnes de la classe i $A$ el de les activitats. Al
+tauler hi ha un full d'inscripcions, i a cada línia del full hi ha un alumne i
+una activitat. Hi ha alumnes que surten en dues línies, perquè fan dues
+activitats, i n'hi ha que no surten en cap.
+
+Què és aquest full, amb fletxes? És un conjunt $I$, el de les línies, amb
+dues aplicacions: \enquote{qui s'apunta}, $I\to C$, i \enquote{a què
+s'apunta}, $I\to A$. La parella de totes dues és una sola aplicació
+\[
+r\colon I\longrightarrow C\times A .
+\]
+I com que ningú no s'apunta dues vegades a la mateixa activitat, dues línies
+diferents no donen mai el mateix parell: $r$ és un monomorfisme. El full
+d'inscripcions és una \emph{part} del producte $C\times A$.
+
+\begin{definicio}[Relació]\label{def:relacio}
+Una \textbf{relació} d'un conjunt $A$ a un conjunt $B$ és una part del
+producte $A\times B$:
+\[
+r\colon R\hookrightarrow A\times B .
+\]
+Les seves \textbf{projeccions} són $r_1\coloneqq p_1\circ r\colon R\to A$ i
+$r_2\coloneqq p_2\circ r\colon R\to B$. Quan $A=B$ diem que és una relació
+\textbf{en} $A$.
+\end{definicio}
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+& R \arrow[ld,"r_1"'] \arrow[d,hook,"r"] \arrow[rd,"r_2"] & \\
+A & A\times B \arrow[l,"p_1"] \arrow[r,"p_2"'] & B
+\end{tikzcd}
+\]
+Com que les projeccions determinen (proposició \ref{prop:proj-determinen}),
+$r=\parell{r_1}{r_2}$: donar una relació és donar un conjunt $R$ amb dues
+aplicacions, una cap a $A$ i una cap a $B$, que juntes no confonen.
+
+\subsection*{Estar relacionats}
+
+\begin{definicio}\label{def:relacionats}
+Sigui $r\colon R\hookrightarrow A\times B$ una relació, i siguin $x\in_X A$ i
+$y\in_X B$ dos elements en un mateix estadi $X$. Diem que $x$ i $y$ estan
+\textbf{relacionats} per $r$, i ho escrivim $x\mathrel{r_X}y$, si el parell
+$\parell{x}{y}$ pertany a la part $r$:
+\[
+x\mathrel{r_X}y\quad\Longleftrightarrow\quad\parell{x}{y}\in_X r .
+\]
+Per a dos elements globals $a$ i $b$ escrivim simplement $a\mathrel{r}b$.
+\end{definicio}
+
+Desfent la definició de pertinença: $x\mathrel{r_X}y$ vol dir que hi ha una
+aplicació $t\colon X\to R$, el testimoni, amb
+\[
+r_1\circ t=x\qquad\text{i}\qquad r_2\circ t=y .
+\]
+
+\begin{exemple}\label{ex:inscripcions}
+Al full d'inscripcions:
+\begin{itemize}
+\item \emph{Elements globals.} Per a una alumna $a$ i una activitat $b$,
+$a\mathrel{r}b$ vol dir que hi ha una línia del full que diu \enquote{$a$,
+$b$}: l'alumna està apuntada a l'activitat.
+\item \emph{Un altre estadi.} Preguntem als alumnes de la primera fila a quina
+activitat van avui. Tenim dos elements en l'estadi \enquote{la primera fila}:
+qui són, $x\colon X\to C$, i què diuen, $y\colon X\to A$. Que
+$x\mathrel{r_X}y$ vol dir que \emph{tots} estan apuntats a l'activitat que
+han dit. El testimoni $t$ assenyala, per a cadascú, la seva línia del full.
+\end{itemize}
+\end{exemple}
+
+Com tota part, una relació té una característica, i això en dona una segona
+lectura.
+
+\begin{proposicio}[Una relació és un predicat de dues variables]\label{prop:rel-carac}
+Sigui $r$ una relació de $A$ a $B$, amb característica
+$\carac{r}\colon A\times B\to\Dos$. Per a tots $x\in_X A$ i $y\in_X B$,
+\[
+x\mathrel{r_X}y\quad\Longleftrightarrow\quad
+\carac{r}\circ\parell{x}{y}=\Vv\circ\bang_X .
+\]
+\end{proposicio}
+
+\begin{prova}
+És la definició de característica (definició \ref{def:caracteristica}),
+aplicada a l'element $\parell{x}{y}$ de $A\times B$.
+\end{prova}
+
+El full d'inscripcions i la pregunta \enquote{l'alumne $a$ està apuntat a
+l'activitat $b$?} diuen el mateix, com al capítol
+\ref{cap:caracteristiques}. I per l'axioma de representació, tota pregunta de
+sí o no sobre parells és la d'alguna relació.
+
+\begin{proposicio}[Canvi d'estadi]\label{prop:rel-estadi}
+Si $x\mathrel{r_X}y$ i $u\colon Y\to X$ és una aplicació, aleshores
+$(x\circ u)\mathrel{r_Y}(y\circ u)$.
+\end{proposicio}
+
+\begin{prova}
+Si $t$ és un testimoni de $x\mathrel{r_X}y$, aleshores $t\circ u$ ho és de
+l'altra: $r_1\circ t\circ u=x\circ u$ i $r_2\circ t\circ u=y\circ u$.
+\end{prova}
+
+Si tots els de la primera fila estan apuntats al que han dit, també ho estan
+els dos del racó.
+
+\begin{exemple}[Relacions amb nombres]
+Entre els nombres naturals, \enquote{ser més petit o igual},
+\enquote{dividir} i \enquote{tenir el mateix residu en dividir per $3$} són
+relacions: $2\le5$, $3$ divideix $12$, i $7$ i $10$ tenen el mateix residu.
+Les farem servir com a exemples, igual que hem fet servir els nombres en
+altres capítols, sense haver-los construït encara.
+\end{exemple}
+
+Dues relacions de $A$ a $B$ són \emph{la mateixa relació} quan són parts
+equivalents de $A\times B$: quan relacionen els mateixos elements, en tots
+els estadis (corol·lari \ref{cor:equiv-elements}). La llista d'inscripcions
+per ordre d'arribada i la mateixa llista passada a net per ordre alfabètic
+són la mateixa relació.
+
+\section{Els grafs de les aplicacions}
+
+\subsection*{Tota aplicació és una relació}
+
+Cada alumne té exactament un tutor. Això és una aplicació
+$t\colon C\to P$, de la classe al conjunt dels professors. Però també ho
+podem escriure com un full de dues columnes, \enquote{alumne, tutor}, amb una
+línia per a cada alumne. Aquest full és una relació de $C$ a $P$, i ja la
+coneixem: és el graf de $t$.
+
+Recordem que el graf d'una aplicació $f\colon A\to B$ és
+$\gamma_f=\parell{\id_A}{f}\colon A\to A\times B$, i que és una part de
+$A\times B$ (proposició \ref{prop:graf-part}). És, doncs, una relació de $A$
+a $B$, amb projeccions $\id_A$ i $f$.
+
+\begin{proposicio}\label{prop:graf-relacio}
+Per a tots $x\in_X A$ i $y\in_X B$: \ $x\mathrel{(\gamma_f)_X}y$ si i només
+si $y=f\circ x$.
+\end{proposicio}
+
+\begin{prova}
+Un testimoni és una aplicació $t\colon X\to A$ amb $\id_A\circ t=x$ i
+$f\circ t=y$. La primera igualtat obliga $t=x$, i aleshores la segona diu
+$y=f\circ x$.
+\end{prova}
+
+Estar relacionat pel graf de $f$ és \emph{ser el valor}: $y=f(x)$.
+
+\subsection*{Quines relacions són grafs?}
+
+El full dels tutors i el full d'inscripcions són tots dos relacions. Què té
+el primer que no tingui el segon? Que cada alumne hi surt exactament una
+vegada. Al full d'inscripcions n'hi ha que surten dues vegades i n'hi ha que
+no hi surten.
+
+\begin{teorema}[Les relacions que són grafs]\label{teo:grafs}
+Sigui $r\colon R\hookrightarrow A\times B$ una relació. Són equivalents:
+\begin{enumerate}
+\item $r$ és equivalent al graf d'una aplicació $f\colon A\to B$;
+\item la projecció $r_1\colon R\to A$ és un isomorfisme;
+\item per a cada element global $a$ de $A$ hi ha un únic element global $b$
+de $B$ tal que $a\mathrel{r}b$.
+\end{enumerate}
+En aquest cas, l'aplicació és $f=r_2\circ r_1^{-1}$, i és única.
+\end{teorema}
+
+\begin{prova}
+\emph{(1) implica (2).} Si $r\equiv\gamma_f$, hi ha un isomorfisme
+$k\colon R\to A$ amb $r=\gamma_f\circ k$ (teorema \ref{teo:parts-equiv}).
+Aleshores $r_1=p_1\circ\gamma_f\circ k=k$, que és un isomorfisme.
+
+\emph{(2) implica (1).} Sigui $f=r_2\circ r_1^{-1}$. Aleshores
+\[
+\gamma_f\circ r_1=\parell{\id_A}{f}\circ r_1=\parell{r_1}{f\circ r_1}
+=\parell{r_1}{r_2}=r ,
+\]
+i com que $r_1$ és un isomorfisme, $r\equiv\gamma_f$. L'aplicació és única:
+si $\gamma_f\equiv\gamma_g$, per la proposició \ref{prop:graf-relacio} amb
+$x=\id_A$, de $\id_A\mathrel{\gamma_f}f$ en resulta $\id_A\mathrel{\gamma_g}f$,
+és a dir, $f=g$.
+
+\emph{(2) implica (3).} Sigui $a$ un element global de $A$, i
+$t=r_1^{-1}\circ a$, que és un element global de $R$. Posem $b=r_2\circ t$.
+Aleshores $r_1\circ t=a$ i $r_2\circ t=b$: $a\mathrel{r}b$. I és únic: si
+$a\mathrel{r}b'$ amb testimoni $t'$, de $r_1\circ t'=a=r_1\circ t$ en resulta
+$t'=t$, i per tant $b'=b$.
+
+\emph{(3) implica (2).} Veurem que $r_1$ és un epimorfisme i un
+monomorfisme, i aplicarem el teorema \ref{teo:bimorfisme-iso}.
+
+\emph{És un epimorfisme.} Per a cada element global $a$ de $A$ hi ha un $b$
+amb $a\mathrel{r}b$, i el testimoni és un element global $t$ de $R$ amb
+$r_1\circ t=a$. Per tant, $r_1$ és exhaustiva, i és un epimorfisme
+(proposició \ref{prop:epi-exhaustiva}).
+
+\emph{És un monomorfisme.} N'hi ha prou de veure que no confon elements
+globals (proposició \ref{prop:mono-injectiva}). Siguin $t$ i $t'$ dos
+elements globals de $R$ amb $r_1\circ t=r_1\circ t'=a$, i posem
+$b=r_2\circ t$ i $b'=r_2\circ t'$. Aleshores $a\mathrel{r}b$ i
+$a\mathrel{r}b'$, i per la unicitat, $b=b'$. Així $r\circ t$ i $r\circ t'$
+tenen les mateixes projeccions, i són iguals; com que $r$ és un
+monomorfisme, $t=t'$.
+\end{prova}
+
+La condició (3) és la lectura clàssica del teorema, i és l'única que fa
+servir la separació global: a través de les dues proposicions que hem citat
+per veure que $r_1$ és un epimorfisme i un monomorfisme.\footnote{Sense la
+separació global, la condició (3) s'ha de demanar en tots els estadis: per a
+tot $x\in_X A$ hi ha un únic $y\in_X B$ amb $x\mathrel{r_X}y$. És l'exercici
+\ref{exr:grafs-estadis}.}
+
+\begin{exemple}\label{ex:grafs-dos}
+Al capítol \ref{cap:veritat} vam veure que $\Dos\times\Dos$ té quatre
+caselles. Una relació en $\Dos$ és una part de $\Dos\times\Dos$: una tria de
+caselles.
+\begin{itemize}
+\item La relació formada per les caselles sí--no i no--sí: $\Vv$ només està
+relacionat amb $\Ff$, i $\Ff$ només amb $\Vv$. Cada element té exactament un
+relacionat. És un graf: el de la negació.
+\item La relació formada per les caselles sí--sí i sí--no: $\Vv$ està
+relacionat amb dos elements, i $\Ff$ amb cap. No és el graf de cap aplicació.
+\end{itemize}
+\end{exemple}
+
+\begin{ideaclau}
+La teoria clàssica \emph{defineix} una funció com una relació en què cada
+element té exactament un relacionat. Aquí és un teorema, i la manera com
+l'hem demostrat és instructiva: l'aplicació no s'ha obtingut
+\enquote{assignant a cada $a$ el seu $b$}, cosa que no sabem fer, sinó
+invertint un isomorfisme, $f=r_2\circ r_1^{-1}$. I l'isomorfisme ha sortit del
+teorema dels bimorfismes.
+\end{ideaclau}
+
+\section{La relació inversa i la diagonal}
+
+\subsection*{Llegir el full a l'inrevés}
+
+El full d'inscripcions diu a quines activitats està apuntat cada alumne. El
+monitor de la coral el llegeix a l'inrevés: quins alumnes té apuntats cada
+activitat. És el mateix full, amb les columnes intercanviades.
+
+Intercanviar les columnes és una aplicació. Sigui
+\[
+\sigma\coloneqq\parell{p_2}{p_1}\colon A\times B\longrightarrow B\times A .
+\]
+Per l'exercici \ref{exr:parell-comp}, $\sigma\circ\parell{x}{y}=\parell{y}{x}$.
+Feta dues vegades torna on érem, i per tant és un isomorfisme.
+
+\begin{definicio}[Relació inversa]\label{def:inversa}
+La \textbf{inversa} d'una relació $r\colon R\hookrightarrow A\times B$ és la
+relació de $B$ a $A$
+\[
+\operatorname{Inv}(r)\coloneqq\sigma\circ r\colon R\hookrightarrow B\times A .
+\]
+\end{definicio}
+
+És un monomorfisme perquè és la composició de dos monomorfismes (proposició
+\ref{prop:comp-mono}). El conjunt $R$ és el mateix: només canvia l'ordre de
+les dues projeccions.
+
+\begin{proposicio}\label{prop:inversa}
+Per a tots $x\in_X A$ i $y\in_X B$: \
+$y\mathrel{\operatorname{Inv}(r)_X}x$ si i només si $x\mathrel{r_X}y$. A més,
+$\operatorname{Inv}(\operatorname{Inv}(r))=r$.
+\end{proposicio}
+
+\begin{prova}
+Un testimoni $t$ de $x\mathrel{r_X}y$ compleix $r\circ t=\parell{x}{y}$, i
+aleshores $\sigma\circ r\circ t=\parell{y}{x}$: el mateix $t$ és testimoni de
+l'altra. I a l'inrevés, component amb la inversa de $\sigma$. La darrera
+afirmació diu que intercanviar dues vegades és no fer res.
+\end{prova}
+
+\begin{exemple}
+La inversa de \enquote{$a$ és més petit o igual que $b$} és \enquote{$b$ és
+més gran o igual que $a$}. La inversa del graf \enquote{alumne, tutor} és el
+full \enquote{tutor, alumne}, que \emph{no} és un graf: un tutor té molts
+alumnes. La inversa d'un graf només és un graf quan l'aplicació és un
+isomorfisme (exercici \ref{exr:inversa-graf}).
+\end{exemple}
+
+\subsection*{La igualtat és una relació}
+
+\begin{definicio}[Diagonal]
+La \textbf{diagonal} d'un conjunt $A$ és el graf de la identitat:
+\[
+\Delta_A\coloneqq\parell{\id_A}{\id_A}\colon A\hookrightarrow A\times A .
+\]
+\end{definicio}
+
+\begin{proposicio}[La diagonal és la igualtat]\label{prop:diagonal}
+Per a tots $x,y\in_X A$: \ $x\mathrel{(\Delta_A)_X}y$ si i només si $x=y$. A
+més, $\operatorname{Inv}(\Delta_A)=\Delta_A$.
+\end{proposicio}
+
+\begin{prova}
+És la proposició \ref{prop:graf-relacio} amb $f=\id_A$. I
+$\sigma\circ\parell{\id_A}{\id_A}=\parell{\id_A}{\id_A}$.
+\end{prova}
+
+Si el full té una línia per a cada alumne, i a cada línia hi diu el mateix
+nom dues vegades, és la diagonal.
+
+\begin{ideaclau}
+\textbf{La igualtat entre elements és una relació, definida amb fletxes.} La
+seva característica, $\carac{\Delta_A}\colon A\times A\to\Dos$, és la
+pregunta \enquote{són iguals?}. En el cas de $\Dos$ ja la coneixíem: val
+$\Vv$ exactament a les caselles sí--sí i no--no, i pel teorema
+\ref{teo:taules} és el bicondicional, $\carac{\Delta_\Dos}={\leftrightarrow}$.
+\end{ideaclau}
+
+\section{Reflexivitat, simetria i transitivitat}
+
+\subsection*{Tres propietats}
+
+En aquesta secció i les següents, $r\colon R\hookrightarrow A\times A$ és una
+relació \emph{en} un conjunt $A$.
+
+\begin{definicio}\label{def:rst}
+Una relació $r$ en $A$ és
+\begin{itemize}
+\item \textbf{reflexiva} si $x\mathrel{r_X}x$;
+\item \textbf{simètrica} si $x\mathrel{r_X}y$ implica $y\mathrel{r_X}x$;
+\item \textbf{transitiva} si $x\mathrel{r_X}y$ i $y\mathrel{r_X}z$ impliquen
+$x\mathrel{r_X}z$;
+\end{itemize}
+en tots tres casos, per a tot estadi $X$ i tots els elements $x,y,z\in_X A$.
+\end{definicio}
+
+\begin{exemple}\label{ex:rst}
+Entre els alumnes de la classe:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\small\begin{tabular}{@{}p{0.42\textwidth}ccc@{}}
+\textbf{Relació} & \textbf{reflexiva} & \textbf{simètrica} & \textbf{transitiva}\\\hline
+ha nascut el mateix mes que & sí & sí & sí\\
+seu al costat de & no & sí & no sempre\\
+és almenys tan alt com & sí & no sempre & sí\\
+ha enviat un missatge a & no sempre & no sempre & no sempre
+\end{tabular}
+\end{center}
+Els \enquote{sí} i el \enquote{no} valen en qualsevol classe: ningú no seu al
+costat d'ell mateix. Els \enquote{no sempre} depenen de la classe concreta.
+Si l'Anna seu al costat d'en Biel, i en Biel al costat de la Carla, l'Anna no
+seu al costat de la Carla, i la relació no és transitiva. Si l'Anna és més
+alta que en Biel, en Biel no és almenys tan alt com l'Anna, i la relació no és
+simètrica; només ho seria si tots fessin exactament la mateixa alçada. I
+enviar un missatge no obliga ningú a contestar, ni a escriure's a un mateix:
+tot depèn dels missatges que s'hagin enviat de debò.
+\end{exemple}
+
+Les tres propietats es demanen en tots els estadis, com sempre. Per
+comprovar-les en un exemple, però, n'hi ha prou de mirar els elements globals,
+com hem fet a la taula.
+
+\begin{proposicio}[Comprovar amb elements globals]\label{prop:rst-globals}
+Una relació en $A$ és reflexiva, simètrica o transitiva si i només si compleix
+la propietat corresponent per als elements globals de $A$.
+\end{proposicio}
+
+\begin{prova}
+Si la compleix en tots els estadis, la compleix en l'estadi $\Un$. Per al
+recíproc, fem la transitivitat; les altres dues es fan igual. Suposem que la
+propietat val per als elements globals, i siguin $x,y,z\in_X A$ amb
+$x\mathrel{r_X}y$ i $y\mathrel{r_X}z$. Per a cada element global $t$ de $X$,
+el canvi d'estadi (proposició \ref{prop:rel-estadi}) dona
+$(x\circ t)\mathrel{r}(y\circ t)$ i $(y\circ t)\mathrel{r}(z\circ t)$, i per
+la hipòtesi, $(x\circ t)\mathrel{r}(z\circ t)$. Per la proposició
+\ref{prop:rel-carac},
+\[
+\carac{r}\circ\parell{x}{z}\circ t=\Vv=\Vv\circ\bang_X\circ t .
+\]
+Les aplicacions $\carac{r}\circ\parell{x}{z}$ i $\Vv\circ\bang_X$ tenen el
+mateix valor en tots els elements globals de $X$. Per la separació global són
+iguals, i això vol dir $x\mathrel{r_X}z$.
+\end{prova}
+
+\subsection*{Les tres propietats, amb fletxes}
+
+Cadascuna de les tres propietats es pot dir sense elements: afirma que
+existeix una certa aplicació. Pensem en la relació com un full de dues
+columnes.
+
+\begin{itemize}
+\item \emph{Reflexiva}: per a cada element $a$ hi ha la línia
+\enquote{$a$, $a$}. Hi ha d'haver una aplicació $e\colon A\to R$ que la
+trobi.
+\item \emph{Simètrica}: per a cada línia \enquote{$a$, $b$} hi ha la línia
+\enquote{$b$, $a$}. Hi ha d'haver una aplicació $s\colon R\to R$ que giri
+cada línia.
+\item \emph{Transitiva}: per a cada dues línies encadenades, \enquote{$a$,
+$b$} i \enquote{$b$, $c$}, hi ha la línia \enquote{$a$, $c$}. Hi ha d'haver
+una aplicació $c$ que, de dues línies encadenades, en doni la tercera.
+\end{itemize}
+
+Per a la tercera ens cal el conjunt de les \emph{parelles de línies
+encadenades}. Una parella de línies és un element de $R\times R$, amb
+projeccions $\pi_1$ i $\pi_2$. Estan encadenades quan el segon nom de la
+primera és el primer nom de la segona. Sigui, doncs,
+\[
+j\colon T\hookrightarrow R\times R
+\]
+la imatge inversa de la diagonal $\Delta_A$ per l'aplicació
+$\parell{r_2\circ\pi_1}{r_1\circ\pi_2}\colon R\times R\to A\times A$. Per les
+proposicions \ref{prop:imatge-inversa} i \ref{prop:diagonal}, un parell
+$\parell{u}{v}\in_X R\times R$ pertany a $T$ exactament quan
+$r_2\circ u=r_1\circ v$.
+
+\begin{teorema}[Formulació estructural]\label{teo:rst-fletxes}
+Sigui $r\colon R\hookrightarrow A\times A$ una relació en $A$.
+\begin{enumerate}
+\item $r$ és reflexiva si i només si hi ha una aplicació $e\colon A\to R$
+amb $r_1\circ e=\id_A$ i $r_2\circ e=\id_A$. És a dir, si
+$\Delta_A\subseteq r$.
+\item $r$ és simètrica si i només si hi ha una aplicació $s\colon R\to R$
+amb $r_1\circ s=r_2$ i $r_2\circ s=r_1$. És a dir, si
+$r\subseteq\operatorname{Inv}(r)$.
+\item $r$ és transitiva si i només si hi ha una aplicació $c\colon T\to R$
+amb $r_1\circ c=r_1\circ\pi_1\circ j$ i $r_2\circ c=r_2\circ\pi_2\circ j$.
+\end{enumerate}
+\end{teorema}
+\[
+\begin{tikzcd}[column sep=large]
+A \arrow[r,dashed,"e"] \arrow[rd,hook,"\Delta_A"'] & R \arrow[d,hook,"r"] &[2em]
+R \arrow[r,dashed,"s"] \arrow[rd,hook,"\operatorname{Inv}(r)"'] & R \arrow[d,hook,"r"]\\
+& A\times A & & A\times A
+\end{tikzcd}
+\]
+
+\begin{prova}
+En els tres casos la idea és la mateixa: si la propietat val per a tots els
+elements, l'apliquem a un element ben triat, i el seu testimoni és
+l'aplicació que busquem.
+
+(1) Si $r$ és reflexiva, en particular $\id_A\mathrel{r_A}\id_A$, i el
+testimoni és una $e\colon A\to R$ amb $r_1\circ e=\id_A=r_2\circ e$.
+Recíprocament, si tenim $e$, per a tot $x\in_X A$ l'aplicació $e\circ x$ és
+un testimoni de $x\mathrel{r_X}x$.
+
+(2) Les projeccions $r_1$ i $r_2$ són dos elements de $A$ en l'estadi $R$,
+i $r_1\mathrel{r_R}r_2$, amb testimoni $\id_R$. Si $r$ és simètrica,
+$r_2\mathrel{r_R}r_1$, i el testimoni és una $s\colon R\to R$ amb
+$r_1\circ s=r_2$ i $r_2\circ s=r_1$. Recíprocament, si tenim $s$ i $t$ és un
+testimoni de $x\mathrel{r_X}y$, aleshores $s\circ t$ ho és de
+$y\mathrel{r_X}x$.
+
+(3) Posem $u=\pi_1\circ j$ i $v=\pi_2\circ j$, de $T$ a $R$: la primera i la
+segona línia de cada parella encadenada. Com que $j$ pertany a $T$,
+$r_2\circ u=r_1\circ v$. En l'estadi $T$ tenim tres elements de $A$,
+\[
+x=r_1\circ u,\qquad y=r_2\circ u=r_1\circ v,\qquad z=r_2\circ v ,
+\]
+amb $x\mathrel{r_T}y$ (testimoni $u$) i $y\mathrel{r_T}z$ (testimoni $v$). Si
+$r$ és transitiva, $x\mathrel{r_T}z$, i el testimoni és la $c$ que busquem.
+Recíprocament, suposem que tenim $c$, i siguin $x\mathrel{r_X}y$ amb
+testimoni $u'$ i $y\mathrel{r_X}z$ amb testimoni $v'$. Com que
+$r_2\circ u'=y=r_1\circ v'$, el parell $\parell{u'}{v'}$ pertany a $T$:
+$\parell{u'}{v'}=j\circ k$ per a alguna $k\colon X\to T$. Aleshores
+$c\circ k$ és un testimoni de $x\mathrel{r_X}z$:
+$r_1\circ c\circ k=r_1\circ\pi_1\circ j\circ k=r_1\circ u'=x$, i igualment
+$r_2\circ c\circ k=z$.
+\end{prova}
+
+Fixeu-vos en el mètode, que ja vam fer servir al capítol \ref{cap:punts}
+per a la igualtat d'aplicacions: per saber què passa amb \emph{tots} els
+elements, n'hi ha prou de mirar-ne un de sol, el més general. Per a la
+reflexivitat és $\id_A$; per a la simetria, el parell de projeccions de $R$;
+per a la transitivitat, la parella encadenada de $T$.
+
+\begin{observacio}
+Si $r$ és simètrica, aleshores $r\subseteq\operatorname{Inv}(r)$, i aplicant
+$\operatorname{Inv}$ als dos costats, $\operatorname{Inv}(r)\subseteq r$. Per
+tant, una relació és simètrica exactament quan és equivalent a la seva
+inversa: quan el full, llegit a l'inrevés, és el mateix full.
+\end{observacio}
+
+\section{Relacions d'equivalència}
+
+\begin{definicio}
+Una relació en $A$ és una \textbf{relació d'equivalència} si és reflexiva,
+simètrica i transitiva.
+\end{definicio}
+
+A l'exemple \ref{ex:rst} només n'hi havia una que ho fos en qualsevol
+classe: \enquote{ha nascut el mateix mes que}. Vegem-ne dues més.
+
+\begin{exemple}[El mateix residu]\label{ex:residus}
+Entre els nombres enters, diem que $a$ i $b$ són \emph{congruents mòdul $3$}
+si $a-b$ és múltiple de $3$. Comprovem les tres propietats amb elements
+globals, com permet la proposició \ref{prop:rst-globals}.
+\begin{itemize}
+\item Reflexiva: $a-a=0$, que és múltiple de $3$.
+\item Simètrica: si $a-b=3k$, aleshores $b-a=3(-k)$.
+\item Transitiva: si $a-b=3k$ i $b-c=3m$, aleshores $a-c=3(k+m)$.
+\end{itemize}
+\end{exemple}
+
+\begin{exemple}[La mateixa direcció]\label{ex:rectes}
+Entre les rectes del pla, diem que dues rectes tenen la \emph{mateixa
+direcció} si són paral·leles o són la mateixa recta. És reflexiva, perquè hem
+tingut la precaució d'incloure-hi \enquote{o són la mateixa}. És simètrica. I
+és transitiva: dues rectes amb la mateixa direcció que una tercera tenen la
+mateixa direcció. En canvi, \enquote{ser perpendiculars} no és una relació
+d'equivalència: no és reflexiva ni transitiva.
+\end{exemple}
+
+\begin{exemple}[La més petita i la més gran]
+La diagonal $\Delta_A$ és una relació d'equivalència: la igualtat és
+reflexiva, simètrica i transitiva. És la més petita de totes, perquè una
+relació reflexiva conté la diagonal. A l'altre extrem, la part total de
+$A\times A$, que relaciona tots els elements amb tots, també ho és.
+\end{exemple}
+
+Els tres exemples de debò, el mes, el residu i la direcció, s'assemblen. En
+tots tres, estar relacionats vol dir \emph{tenir el mateix} alguna cosa: el
+mateix mes de naixement, el mateix residu, la mateixa direcció. Darrere de
+cada un hi ha una aplicació.
+
+\section{El parell nucli d'una aplicació}
+
+\subsection*{Tenir el mateix valor}
+
+Sigui $n\colon C\to M$ l'aplicació que diu el mes de naixement de cada
+alumne, on $M$ és el conjunt dels dotze mesos. Dos alumnes han nascut el
+mateix mes quan $n$ hi té el mateix valor. Com es construeix aquesta
+relació amb fletxes? Volem la part de $C\times C$ dels parells d'alumnes amb
+el mateix mes. Enviem cada parell d'alumnes al parell dels seus mesos, amb
+$n\times n\colon C\times C\to M\times M$, i preguntem si aquests dos mesos són
+iguals. La igualtat de mesos és la diagonal de $M$.
+
+\begin{definicio}[Parell nucli]\label{def:nucli}
+El \textbf{parell nucli} d'una aplicació $f\colon A\to B$ és la relació en
+$A$ que és imatge inversa de la diagonal de $B$ per $f\times f$:
+\[
+\operatorname{Nuc}(f)\coloneqq(f\times f)^{-1}(\Delta_B)\colon
+K\hookrightarrow A\times A .
+\]
+\end{definicio}
+\[
+\begin{tikzcd}[column sep=large]
+A\times A \arrow[r,"f\times f"] & B\times B \arrow[r,"\carac{\Delta_B}"] & \Dos
+\end{tikzcd}
+\]
+La seva característica és la pregunta \enquote{tenen el mateix valor per
+$f$?}, que es fa en dos temps: calcular els dos valors, i preguntar si són
+iguals.
+
+\begin{proposicio}\label{prop:nucli-elements}
+Per a tots $x,y\in_X A$:
+\[
+x\mathrel{\operatorname{Nuc}(f)_X}y\quad\Longleftrightarrow\quad
+f\circ x=f\circ y .
+\]
+\end{proposicio}
+
+\begin{prova}
+Per la proposició \ref{prop:imatge-inversa}, $\parell{x}{y}$ pertany a
+$\operatorname{Nuc}(f)$ si i només si $(f\times f)\circ\parell{x}{y}$ pertany
+a $\Delta_B$. Per la definició de $f\times f$ i l'exercici
+\ref{exr:parell-comp},
+$(f\times f)\circ\parell{x}{y}=\parell{f\circ x}{f\circ y}$. I per la
+proposició \ref{prop:diagonal}, aquest parell pertany a la diagonal si i
+només si $f\circ x=f\circ y$.
+\end{prova}
+
+\begin{teorema}\label{teo:nucli-equivalencia}
+El parell nucli de qualsevol aplicació és una relació d'equivalència.
+\end{teorema}
+
+\begin{prova}
+Per la proposició anterior, les tres propietats són les de la igualtat
+d'aplicacions. Reflexiva: $f\circ x=f\circ x$. Simètrica: si
+$f\circ x=f\circ y$, aleshores $f\circ y=f\circ x$. Transitiva: si
+$f\circ x=f\circ y$ i $f\circ y=f\circ z$, aleshores $f\circ x=f\circ z$. I
+valen en tots els estadis, sense haver de passar pels elements globals.
+\end{prova}
+
+Pel teorema \ref{teo:rst-fletxes}, el parell nucli té les seves aplicacions
+$e$, $s$ i $c$. No les hem hagut de construir a mà.
+
+\begin{exemple}\label{ex:nuclis}
+\begin{itemize}
+\item \emph{El mes.} El parell nucli de $n\colon C\to M$ és \enquote{ha
+nascut el mateix mes que}.
+\item \emph{El residu.} Sigui $\rho$ l'aplicació que a cada enter li fa
+correspondre el seu residu en dividir per $3$, que és $0$, $1$ o $2$. El seu
+parell nucli és la congruència mòdul $3$ de l'exemple \ref{ex:residus}: dos
+enters tenen el mateix residu exactament quan la seva diferència és múltiple
+de $3$.
+\item \emph{La direcció.} Sigui $d$ l'aplicació que a cada recta del pla li fa
+correspondre el seu pendent, o la paraula \enquote{vertical} si no en té. El
+seu parell nucli és \enquote{tenir la mateixa direcció}.
+\item \emph{Els extrems.} El parell nucli de la identitat $\id_A$ és la
+diagonal: $x=y$. El de $\bang_A\colon A\to\Un$ és la part total: sempre
+$\bang_A\circ x=\bang_A\circ y$.
+\end{itemize}
+\end{exemple}
+
+En els tres primers casos, el teorema ens estalvia la comprovació que vam fer
+a mà a la secció anterior: una relació de la forma \enquote{tenir el mateix
+valor per $f$} és d'equivalència sense haver de comprovar res.
+
+\begin{observacio}[Per què \enquote{parell}]
+Les dues projeccions del parell nucli, $k_1,k_2\colon K\to A$, compleixen
+$f\circ k_1=f\circ k_2$, perquè $k_1$ i $k_2$ estan relacionades, amb
+testimoni $\id_K$. I són el parell més general amb aquesta propietat: sempre
+que dues aplicacions $x,y\colon X\to A$ compleixen $f\circ x=f\circ y$, hi ha
+una única $t\colon X\to K$ amb $k_1\circ t=x$ i $k_2\circ t=y$. És la
+proposició \ref{prop:nucli-elements}, llegida amb testimonis.
+\end{observacio}
+
+\begin{ideaclau}
+\textbf{Tota aplicació determina una relació d'equivalència}, el seu parell
+nucli, i l'hem construïda només amb fletxes: un producte, una diagonal i una
+imatge inversa. La pregunta natural és la recíproca: tota relació
+d'equivalència és el parell nucli d'alguna aplicació? Amb el que tenim no es
+pot respondre. Serà el tema del capítol següent.
+\end{ideaclau}
+
+\section{Les classes d'equivalència}
+
+\subsection*{Els companys de mes}
+
+Fixem una alumna, la Júlia. Els alumnes que han nascut el mateix mes que ella
+formen una part de la classe: la seva \emph{classe d'equivalència}. Si la
+Júlia és del març, és la part dels alumnes nascuts al març.
+
+En general, sigui $r$ una relació d'equivalència en $A$ i $a$ un element
+global de $A$. Volem la part de $A$ dels elements relacionats amb $a$. La
+pregunta \enquote{estàs relacionat amb $a$?} és la pregunta de dues variables
+$\carac{r}$ amb la primera variable fixada en $a$.
+
+\begin{definicio}[Classe d'equivalència]\label{def:classe}
+Sigui $r$ una relació d'equivalència en $A$, i $a$ un element global de $A$.
+La \textbf{classe} de $a$ és la part de $A$
+\[
+[a]\coloneqq\parell{a\circ\bang_A}{\id_A}^{-1}(r) ,
+\]
+la imatge inversa de $r$ per l'aplicació
+$\parell{a\circ\bang_A}{\id_A}\colon A\to A\times A$.
+\end{definicio}
+
+L'aplicació $\parell{a\circ\bang_A}{\id_A}$ posa $a$ al costat de cada
+element: envia $x$ a $(a,x)$.
+
+\begin{proposicio}\label{prop:classe-elements}
+Per a tot $x\in_X A$: \ $x\in_X[a]$ si i només si
+$(a\circ\bang_X)\mathrel{r_X}x$. En particular, un element global $b$ pertany
+a $[a]$ si i només si $a\mathrel{r}b$.
+\end{proposicio}
+
+\begin{prova}
+Per la proposició \ref{prop:imatge-inversa}, $x\in_X[a]$ si i només si
+$\parell{a\circ\bang_A}{\id_A}\circ x=\parell{a\circ\bang_X}{x}$ pertany a
+$r$.
+\end{prova}
+
+Un grup pertany a la classe de la Júlia quan tots els seus membres han nascut
+el mateix mes que ella.
+
+\begin{teorema}[Les classes]\label{teo:classes}
+Sigui $r$ una relació d'equivalència en $A$, i siguin $a$ i $b$ dos elements
+globals de $A$.
+\begin{enumerate}
+\item $a$ pertany a $[a]$.
+\item Si $a\mathrel{r}b$, aleshores $[a]\equiv_A[b]$.
+\item Si $a$ i $b$ no estan relacionats, les classes $[a]$ i $[b]$ són
+disjuntes: si un element $w\in_W A$ pertany a totes dues, l'estadi $W$ és
+inicial.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) Per la reflexivitat, $a\mathrel{r}a$.
+
+(2) Suposem $a\mathrel{r}b$, i sigui $x\in_X[b]$:
+$(b\circ\bang_X)\mathrel{r_X}x$. Canviant d'estadi per $\bang_X$ (proposició
+\ref{prop:rel-estadi}), de $a\mathrel{r}b$ en resulta
+$(a\circ\bang_X)\mathrel{r_X}(b\circ\bang_X)$. Per la transitivitat,
+$(a\circ\bang_X)\mathrel{r_X}x$: $x\in_X[a]$. Així $[b]\subseteq_A[a]$. Com
+que per la simetria també $b\mathrel{r}a$, el mateix argument dona
+$[a]\subseteq_A[b]$.
+
+(3) Demostrem el contrarecíproc: si un element $w\in_W A$ pertany a totes
+dues classes i $W$ no és inicial, aleshores $a\mathrel{r}b$. Tenim
+$(a\circ\bang_W)\mathrel{r_W}w$ i $(b\circ\bang_W)\mathrel{r_W}w$. Per la
+simetria i la transitivitat,
+$(a\circ\bang_W)\mathrel{r_W}(b\circ\bang_W)$. Com que $W$ no és inicial, té
+un element global $t$ (teorema \ref{teo:sense-globals}). Canviant d'estadi
+per $t$, i com que $\bang_W\circ t=\id_\Un$, obtenim $a\mathrel{r}b$.
+\end{prova}
+
+Dos elements globals estan relacionats o no ho estan.\footnote{L'apartat (3)
+del teorema fa servir el teorema \ref{teo:sense-globals}, i per tant la
+separació global.} Per tant, \emph{dues
+classes d'equivalència o bé són equivalents com a parts de $A$, o bé són
+disjuntes}. A la classe, els
+alumnes nascuts al març i els nascuts al maig no tenen ningú en comú; i la
+classe de la Júlia i la d'en Marc, si tots dos són del març, són parts
+equivalents.
+
+\begin{exemple}\label{ex:classes-nucli}
+Quan la relació és un parell nucli, $r=\operatorname{Nuc}(f)$, la classe de
+$a$ és la part dels elements que tenen el mateix valor que $a$:
+$x\in_X[a]$ si i només si $f\circ x=f\circ a\circ\bang_X$. És la imatge
+inversa per $f$ de l'element global $f\circ a$ de $B$, vist com una part.
+\begin{itemize}
+\item Per al mes de naixement: la classe d'un alumne és la part dels nascuts
+el seu mes.
+\item Per a la congruència mòdul $3$ hi ha tres classes: la dels múltiples de
+$3$, que és $[0]$; la dels enters de residu $1$, que és $[1]$, i també $[4]$ i
+$[-2]$; i la dels de residu $2$.
+\item Per a les rectes: la classe d'una recta és el feix de totes les rectes
+amb la seva direcció.
+\end{itemize}
+\end{exemple}
+
+\begin{observacio}[Una classe i el conjunt de les classes]
+Cada classe és una part de $A$, i sabem construir-la. Una altra cosa molt
+diferent és tenir \emph{el conjunt de totes les classes}: un conjunt nou, amb
+un element per a cada classe, i una aplicació de $A$ cap a ell que digui de
+quina classe és cada element. A l'exemple del mes sembla que el tenim, el
+conjunt $M$ dels mesos. Però no del tot: potser ningú de la classe no ha
+nascut a l'agost, i aleshores l'agost no és la classe de ningú. I per a una
+relació d'equivalència que no vingui d'una aplicació, no tenim res. Construir
+aquest conjunt, el \emph{quocient}, demanarà eines noves. És la mateixa
+pregunta amb què hem tancat la secció anterior.
+\end{observacio}
+
+\section{Lectura clàssica}
+
+En la teoria clàssica, una relació de $A$ a $B$ és un subconjunt del producte
+cartesià: un conjunt de parells $(a,b)$. És la nostra definició, mirada en els
+elements globals. La relació inversa és el conjunt dels parells girats, i la
+diagonal, el dels parells $(a,a)$.
+
+Una \emph{funció} es defineix, clàssicament, com una relació en què cada
+element de $A$ està relacionat amb exactament un element de $B$. Aquí
+l'aplicació és el punt de partida, i aquesta descripció és el teorema
+\ref{teo:grafs}: caracteritza les relacions que són grafs.
+
+La classe d'equivalència d'un element és, clàssicament, el conjunt
+\[
+[a]=\{x\in A: a\mathrel{r}x\} ,
+\]
+i el teorema \ref{teo:classes} és el resultat conegut: les classes formen una
+\emph{partició} de $A$, és a dir, tot element és en alguna classe, i dues
+classes diferents no tenen cap element en comú. La teoria clàssica construeix
+tot seguit el conjunt de les classes, $A/r$, com un conjunt de conjunts.
+Nosaltres hi arribarem per un altre camí, dient què ha de complir.
+
+Hi ha una altra família important de relacions, les d'\emph{ordre}, com
+\enquote{ser més petit o igual} o la inclusió de parts. Les tractarem més
+endavant.
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+Sigui $r$ la relació en $\Dos$ representada pel condicional
+${\to}\colon\Dos\times\Dos\to\Dos$. Digueu quines caselles té, i si és
+reflexiva, simètrica o transitiva.
+\end{exercici}
+
+\begin{solucio}
+Per la taula del condicional, té les caselles sí--sí, no--sí i no--no:
+$a\mathrel{r}b$ vol dir $a\to b=\Vv$. Comprovem amb elements globals
+(proposició \ref{prop:rst-globals}). Reflexiva: $\Vv\to\Vv=\Vv$ i
+$\Ff\to\Ff=\Vv$. No és simètrica: $\Ff\mathrel{r}\Vv$, però $\Vv\to\Ff=\Ff$.
+Transitiva: l'única manera que falli és $a\mathrel{r}b$, $b\mathrel{r}c$ i
+$a\to c=\Ff$, és a dir, $a=\Vv$ i $c=\Ff$; però aleshores de $\Vv\to b=\Vv$
+en resulta $b=\Vv$, i $\Vv\to\Ff$ no és $\Vv$. No és una relació
+d'equivalència: és un ordre, el que posa $\Ff$ per sota de $\Vv$.
+\end{solucio}
+
+\begin{exercici}\label{exr:nucli-mono}
+Demostreu que una aplicació $f\colon A\to B$ és un monomorfisme si i només si
+el seu parell nucli és equivalent a la diagonal $\Delta_A$.
+\end{exercici}
+
+\begin{solucio}
+Sempre $\Delta_A\subseteq\operatorname{Nuc}(f)$, perquè el parell nucli és
+reflexiu (teorema \ref{teo:rst-fletxes}). L'altra inclusió,
+$\operatorname{Nuc}(f)\subseteq\Delta_A$, diu, llegida per pertinença
+(teorema \ref{teo:incl-pert}) i amb les proposicions
+\ref{prop:nucli-elements} i \ref{prop:diagonal}: per a tot estadi $X$ i tots
+$x,y\in_X A$, si $f\circ x=f\circ y$, aleshores $x=y$. És la definició de
+monomorfisme. Una aplicació no confon elements exactament quan \enquote{tenir
+el mateix valor} és el mateix que \enquote{ser iguals}.
+\end{solucio}
+
+\begin{exercici}\label{exr:inversa-graf}
+Sigui $f\colon A\to B$. Demostreu que la inversa del graf,
+$\operatorname{Inv}(\gamma_f)$, és equivalent al graf d'una aplicació
+$B\to A$ si i només si $f$ és un isomorfisme.
+\end{exercici}
+
+\begin{solucio}
+La relació $\operatorname{Inv}(\gamma_f)=\sigma\circ\gamma_f=\parell{f}{\id_A}$
+va de $B$ a $A$, i la seva primera projecció és $f$. Pel teorema
+\ref{teo:grafs}, és un graf si i només si aquesta primera projecció és un
+isomorfisme. I aleshores l'aplicació és $\id_A\circ f^{-1}=f^{-1}$: la
+inversa del graf de $f$ és el graf de la inversa de $f$.
+\end{solucio}
+
+\begin{exercici}
+Entre els nombres reals, considerem la relació $x^2=y^2$. Demostreu que és
+d'equivalència sense comprovar les tres propietats, i descriviu les classes.
+\end{exercici}
+
+\begin{solucio}
+És el parell nucli de l'aplicació \enquote{elevar al quadrat}, $q(x)=x^2$, i
+per tant és d'equivalència (teorema \ref{teo:nucli-equivalencia}). La classe
+d'un nombre $a$ és la part dels $x$ amb $x^2=a^2$: conté $a$ i $-a$, i res
+més. Totes les classes tenen dos elements, tret de la del zero, que només té
+el zero.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}[Transferència]
+En una biblioteca, cada línia del registre de préstecs diu un lector i un
+llibre que té en préstec. Descriviu aquesta relació amb fletxes: quins són els
+conjunts $A$, $B$ i $R$, i què diuen $r_1$ i $r_2$? Què diu la relació
+inversa? És el graf d'alguna aplicació? I la inversa, sabent que un llibre
+només pot estar prestat a un lector?
+\end{exercici}
+
+\begin{exercici}
+Per a cadascuna d'aquestes relacions en $\Dos$, donades per les seves
+caselles, digueu si és el graf d'una aplicació, i de quina: (a) sí--sí i
+no--no; (b) sí--sí i no--sí; (c) sí--no; (d) les quatre caselles.
+\end{exercici}
+
+\begin{exercici}
+Digueu si són reflexives, simètriques i transitives: (a) entre persones,
+\enquote{és germà o germana de}; (b) entre nombres naturals, \enquote{divideix};
+(c) entre nombres reals, $|x-y|<1$; (d) entre rectes del pla, \enquote{ser
+perpendiculars}; (e) entre parts d'un conjunt, la inclusió.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que la diagonal està inclosa en tota relació reflexiva, i que és
+l'única relació d'equivalència en $A$ que és el graf d'una aplicació.
+\end{exercici}
+
+\begin{exercici}
+Siguin $r$ i $r'$ dues relacions de $A$ a $B$. Demostreu que si
+$r\subseteq r'$, aleshores
+$\operatorname{Inv}(r)\subseteq\operatorname{Inv}(r')$.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que la intersecció de dues relacions d'equivalència en $A$ és una
+relació d'equivalència. \emph{Indicació:} teorema \ref{teo:interseccio}. Si
+una és \enquote{haver nascut el mateix mes} i l'altra \enquote{anar al mateix
+grup de tutoria}, què diu la intersecció?
+\end{exercici}
+
+\begin{exercici}
+Siguin $f\colon A\to B$ i $g\colon B\to D$. Demostreu que
+$\operatorname{Nuc}(f)\subseteq\operatorname{Nuc}(g\circ f)$, i que si $g$ és
+un monomorfisme són equivalents. Interpreteu-ho amb $f$ \enquote{el dia de
+naixement} i $g$ \enquote{el mes d'un dia}.
+\end{exercici}
+
+\begin{exercici}
+Entre els punts del pla, \enquote{estar a la mateixa distància de l'origen}
+és una relació. Demostreu que és d'equivalència trobant una aplicació de la
+qual sigui el parell nucli, i descriviu-ne les classes.
+\end{exercici}
+
+\begin{exercici}
+Entre els nombres reals, $x\sim y$ si $x-y$ és un nombre enter. Comproveu que
+és una relació d'equivalència i descriviu la classe de $0$ i la de
+$\tfrac12$.
+\end{exercici}
+
+\begin{exercici}
+Sigui $r$ una relació en $A$ que és simètrica i transitiva. Trobeu l'error
+d'aquest raonament: \enquote{Sigui $a$ un element. Com que $a\mathrel{r}b$,
+per simetria $b\mathrel{r}a$, i per transitivitat $a\mathrel{r}a$. Per tant,
+$r$ és reflexiva.} Doneu un exemple d'una relació en $\Dos$ simètrica i
+transitiva que no sigui reflexiva.
+\end{exercici}
+
+\begin{exercici}\label{exr:grafs-estadis}
+Demostreu que una relació $r\colon R\hookrightarrow A\times B$ és equivalent
+al graf d'una aplicació si i només si, per a tot estadi $X$ i tot
+$x\in_X A$, hi ha un únic $y\in_X B$ amb $x\mathrel{r_X}y$. \emph{Indicació:}
+per a una de les implicacions, preneu $x=\id_A$. Heu fet servir la separació
+global?
+\end{exercici}
+
+\begin{exercici}
+Sigui $r=\operatorname{Nuc}(f)$, amb projeccions $k_1,k_2\colon K\to A$.
+Construïu explícitament l'aplicació $e\colon A\to K$ de la reflexivitat i
+l'aplicació $s\colon K\to K$ de la simetria, fent servir l'observació sobre
+el parell més general.
+\end{exercici}
+
+\subsection*{Problemes de la lectura clàssica}
+
+\noindent\emph{Aquests problemes venen dels materials clàssics de batxillerat. Es
+resolen en la lectura clàssica, amb elements globals, i fan servir els nombres
+enters, racionals i reals de sempre.}
+
+\begin{exercici}
+Quines relacions són d'equivalència? Trobeu en cada cas l'aplicació de la
+qual són el nucli, i descriviu-ne les classes. (a) Tenir la mateixa alçada,
+entre els alumnes d'una classe. (b) Equidistar d'un punt fix $O$, entre els
+punts del pla. (c) Estar alineats amb un punt fix $O$, entre els punts del
+pla diferents de $O$. (d) En els nombres reals, $x\sim y$ si $|x-y|<1$.
+\resposta{(a) El nucli de \enquote{alçada}. (b) El nucli de \enquote{distància
+a $O$}: les classes són les circumferències de centre $O$, i el punt $O$.
+(c) El nucli de \enquote{recta que passa per $O$}. (d) No és transitiva.}
+\end{exercici}
+
+\begin{exercici}
+Quines relacions en un conjunt $A$ són alhora simètriques i antisimètriques?
+(La definició d'antisimètrica és al capítol \ref{cap:ordres}.)
+\resposta{Exactament les que estan incloses en la diagonal $\Delta_A$: les
+parts de la diagonal, i no només la igualtat.}
+\end{exercici}

@@ -1,0 +1,627 @@
+\chapter[Els quantificadors com a fletxes]{Els quantificadors\\ com a fletxes}
+\label{cap:quantificadors}
+
+Al capítol \ref{cap:demostracions} vam aprendre a fer servir \enquote{per a
+tot} i \enquote{existeix}: què volen dir, com es neguen, amb quines regles
+entren i surten d'una demostració. I vam deixar una cosa pendent. Per a un
+predicat de dues variables, com \enquote{la taquilla $t$ és de l'alumne $a$},
+l'enunciat \enquote{$a$ té alguna taquilla} té un valor per a cada alumne;
+però una llista de valors no és una aplicació. Ens faltava una construcció
+que, d'un predicat sobre parells, en fes un predicat sobre alumnes.
+
+Ara la tenim a l'abast. Amb el conjunt de parts del capítol
+\ref{cap:conj-parts}, \enquote{per a tot} i \enquote{existeix} resulten ser
+dues preguntes molt senzilles que es fan a una part. Són fletxes, com ho eren
+\enquote{i}, \enquote{o} i \enquote{no}. No caldrà cap axioma nou.
+
+\section{Dues preguntes sobre una llista}
+
+Tornem al full d'inscripcions, llegit per activitats: a cada activitat, la
+llista dels seus inscrits, que és una part de la classe. De cada llista en
+podem preguntar dues coses.
+\begin{itemize}
+\item \emph{Hi són tots?} La llista de l'activitat és tota la classe?
+\item \emph{Hi ha algú?} La llista té algun inscrit?
+\end{itemize}
+Són dues preguntes de sí o no sobre una \emph{part} de la classe. Com que les
+parts de la classe són els elements de $\Parts(C)$, són dos predicats sobre
+el conjunt de parts:
+\[
+\Parts(C)\longrightarrow\Dos .
+\]
+I un cop els tenim, només cal compondre. L'aplicació $A\to\Parts(C)$ que
+envia cada activitat a la seva llista, seguida de la pregunta \enquote{hi són
+tots?}, és un predicat sobre les activitats: \enquote{tots els alumnes hi
+estan apuntats}. Hem passat d'un predicat de dues variables, \enquote{$c$
+està apuntat a $a$}, a un d'una sola, amb fletxes.
+
+\section{El quantificador universal}
+
+\subsection*{La definició}
+
+Recordem que $\top_A\colon\Un\to\Parts(A)$ és el nom de la part total de $A$.
+És un element global de $\Parts(A)$, i per tant una part de $\Parts(A)$. Té
+una característica.
+
+\begin{definicio}[Quantificador universal]\label{def:forall}
+El \textbf{quantificador universal} de $A$ és la característica de $\top_A$:
+\[
+\forall_A\coloneqq\carac{\top_A}\colon\Parts(A)\longrightarrow\Dos .
+\]
+Per a un predicat de dues variables $Q\colon X\times A\to\Dos$, amb
+transposada $\hat Q\colon X\to\Parts(A)$, escrivim
+\[
+\forall_A Q\coloneqq\forall_A\circ\hat Q\colon X\longrightarrow\Dos .
+\]
+\end{definicio}
+
+La pregunta $\forall_A$ és \enquote{ets tota $A$?}. I $\forall_A Q$ és el
+predicat sobre $X$ que es llegeix \enquote{per a tot $a$, $Q(x,a)$}: primer es
+fixa $x$, que deixa una part de $A$, i després es pregunta si és tota.
+
+\begin{teorema}[El que diu $\forall$]\label{teo:forall}
+Sigui $Q\colon X\times A\to\Dos$ i $t\in_Y X$. Són equivalents:
+\begin{enumerate}
+\item $t$ compleix $\forall_A Q$, és a dir,
+$(\forall_A Q)\circ t=\Vv\circ\bang_Y$;
+\item $Q\circ(t\times\id_A)$ és l'aplicació constant $\Vv$ de $Y\times A$;
+\item per a tot canvi d'estadi $s\colon Z\to Y$ i tot element $a\in_Z A$,
+\ $Q(t\circ s,a)=\Vv\circ\bang_Z$.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+Per la definició de característica, (1) diu que l'element
+$\hat Q\circ t$ de $\Parts(A)$ pertany a la part $\top_A$, és a dir, que
+$\hat Q\circ t=\top_A\circ\bang_Y$. Aquests dos elements són les transposades
+de $Q\circ(t\times\id_A)$ i de $\Vv\circ\bang_{Y\times A}$ (proposició
+\ref{prop:exp-estadi}). Com que la transposada determina l'aplicació, (1)
+equival a (2). I (2) equival a (3): si $Q\circ(t\times\id_A)$ és constant
+$\Vv$, ho és després de compondre amb qualsevol element $\parell{s}{a}$ de
+$Y\times A$; i a l'inrevés, n'hi ha prou de prendre l'element identitat de
+$Y\times A$, que és $\parell{p_1}{p_2}$: l'element $\parell{s}{a}$ amb
+$s=p_1$ i $a=p_2$.
+\end{prova}
+
+L'apartat (3) és el que esperàvem: $t$ compleix \enquote{per a tot $a$,
+$Q(t,a)$} quan $Q(t,a)$ és cert per a \emph{tots} els $a$, en tots els
+estadis. La demostració ha estat una igualtat de transposades. No ha calgut
+comparar valors en els elements globals.
+
+\begin{proposicio}[Canvi d'estadi]\label{prop:forall-estadi}
+Per a tota $s\colon Y\to X$: \
+$(\forall_A Q)\circ s=\forall_A\bigl(Q\circ(s\times\id_A)\bigr)$.
+\end{proposicio}
+
+\begin{prova}
+La transposada de $Q\circ(s\times\id_A)$ és $\hat Q\circ s$ (proposició
+\ref{prop:exp-estadi}).
+\end{prova}
+
+Quantificar i després restringir-se a un grup és el mateix que restringir-se
+al grup i després quantificar.
+
+\begin{exemple}\label{ex:forall-casos}
+\begin{itemize}
+\item \emph{Les inscripcions.} Si $Q\colon A\times C\to\Dos$ diu
+\enquote{l'alumne $c$ està apuntat a l'activitat $a$}, aleshores
+$\forall_C Q\colon A\to\Dos$ és \enquote{a l'activitat $a$ hi està apuntada
+tota la classe}.
+\item \emph{El conjunt $\Dos$.} Una part de $\Dos$ és donada per dos valors
+de veritat, i $\Parts(\Dos)\cong\Dos\times\Dos$. La pregunta \enquote{ets tota
+$\Dos$?} val $\Vv$ exactament quan tots dos valors són $\Vv$: sota aquest
+isomorfisme, $\forall_\Dos$ és la conjunció. \emph{Quantificar sobre dos
+casos és dir \enquote{i}.}
+\item \emph{El conjunt $\Zero$.} $\Parts(\Zero)\cong\Un$: l'única part de
+$\Zero$ és la total. Per tant, $\forall_\Zero$ val $\Vv$: \enquote{tots els
+unicorns d'aquesta aula són verds}, com al capítol \ref{cap:demostracions},
+ara com un càlcul.
+\end{itemize}
+\end{exemple}
+
+\section{El quantificador existencial}
+
+\subsection*{Algú és el contrari de ningú}
+
+Una llista té algú quan no és cert que tothom en sigui fora: quan el seu
+complement no és tota la classe.
+
+\begin{definicio}[Quantificador existencial]\label{def:exists}
+El \textbf{quantificador existencial} de $A$ és
+\[
+\exists_A\coloneqq\lnot\circ\forall_A\circ c_A\colon\Parts(A)\longrightarrow\Dos ,
+\]
+on $c_A$ és el complement. Per a $Q\colon X\times A\to\Dos$ escrivim
+$\exists_A Q\coloneqq\exists_A\circ\hat Q\colon X\to\Dos$.
+\end{definicio}
+
+\begin{teorema}[Negació dels quantificadors]\label{teo:negacio-fletxes}
+Com a aplicacions $\Parts(A)\to\Dos$,
+\[
+\lnot\circ\exists_A=\forall_A\circ c_A,\qquad
+\lnot\circ\forall_A=\exists_A\circ c_A .
+\]
+En conseqüència, per a tot predicat $Q\colon X\times A\to\Dos$,
+\[
+\lnot(\exists_A Q)=\forall_A(\lnot Q),\qquad
+\lnot(\forall_A Q)=\exists_A(\lnot Q) .
+\]
+\end{teorema}
+
+\begin{prova}
+La primera igualtat és la definició, composta amb $\lnot$, perquè
+$\lnot\circ\lnot=\id_\Dos$. La segona: $\exists_A\circ c_A=\lnot\circ\forall_A\circ c_A\circ c_A
+=\lnot\circ\forall_A$, perquè $c_A\circ c_A$ és la identitat (capítol
+\ref{cap:conj-parts}). Per als predicats, n'hi ha prou d'observar que
+$c_A\circ\hat Q$ és la transposada de $\lnot\circ Q$.
+\end{prova}
+
+Les dues regles de negació del capítol \ref{cap:demostracions}, que allà
+eren regles del llenguatge, aquí són igualtats entre fletxes. \enquote{No és
+cert que tots hagin aprovat} i \enquote{algú no ha aprovat} són el mateix
+predicat.
+
+\begin{observacio}[Una igualtat no és una desigualtat]\label{obs:exists-igualtat}
+Que una família de parts $\alpha\in_X\Parts(A)$ compleixi $\exists_A$ vol dir
+$\exists_A\circ\alpha=\Vv\circ\bang_X$, que per la definició és
+\[
+\forall_A\circ c_A\circ\alpha=\Ff\circ\bang_X .
+\]
+És una \emph{igualtat} entre dues fletxes. No s'ha de confondre amb la frase
+\enquote{$\alpha$ no és la part buida}, $\alpha\neq\bot_A\circ\bang_X$, que
+és una \emph{desigualtat}, dita des de fora. Per a un element global, les
+dues coses coincideixen, com veurem a la lectura clàssica; en general, no. I
+tampoc no diu que hi hagi un element $a\in_X A$ que es pugui assenyalar: diu
+que el complement no és tot, a cap part no buida de l'estadi. És el mateix
+avís que vam fer amb la unió i amb la imatge.
+\end{observacio}
+
+\begin{exemple}
+A $\Dos$, la pregunta \enquote{tens algú?} val $\Ff$ exactament quan tots dos
+valors són $\Ff$: sota l'isomorfisme $\Parts(\Dos)\cong\Dos\times\Dos$,
+$\exists_\Dos$ és la disjunció. I a $\Zero$, $\exists_\Zero$ val $\Ff$:
+no hi ha cap unicorn.
+\end{exemple}
+
+\section{Quantificar és transportar parts}
+
+\subsection*{Al llarg d'una projecció}
+
+Un predicat sobre $X\times A$ representa una part de $X\times A$, i un
+predicat sobre $X$, una part de $X$. Els quantificadors, doncs, transporten
+parts de $X\times A$ a parts de $X$, en el sentit de la projecció
+$p\colon X\times A\to X$.
+
+\begin{definicio}\label{def:quant-projeccio}
+Sigui $S$ una part de $X\times A$, amb característica $Q$. Escrivim
+$\forall_p(S)$ i $\exists_p(S)$ per a les parts de $X$ representades per
+$\forall_A Q$ i $\exists_A Q$.
+\end{definicio}
+
+En l'exemple de les inscripcions, si $S$ és la part dels parells
+\enquote{alumne, activitat} que surten al full, $\exists_p(S)$ és la part dels alumnes que fan alguna
+activitat, i $\forall_p(S)$, la dels que les fan totes.
+
+\begin{exemple}[El full d'inscripcions]\label{ex:inscripcions-taula}
+Amb quatre alumnes i tres activitats, el predicat $Q$ sobre $X\times A$ és
+una taula, i els dos quantificadors n'afegeixen dues columnes:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l|ccc|cc@{}}
+ & teatre & música & escacs & $\forall_A Q$ & $\exists_A Q$\\\hline
+Anna & $\Vv$ & $\Vv$ & $\Vv$ & $\Vv$ & $\Vv$\\
+Bernat & $\Vv$ & $\Ff$ & $\Ff$ & $\Ff$ & $\Vv$\\
+Clara & $\Vv$ & $\Vv$ & $\Ff$ & $\Ff$ & $\Vv$\\
+David & $\Ff$ & $\Ff$ & $\Ff$ & $\Ff$ & $\Ff$
+\end{tabular}
+\end{center}
+D'una sola relació entre alumnes i activitats en surten dues aplicacions
+diferents $X\to\Dos$: \enquote{les fa totes} i \enquote{en fa alguna}. La
+primera representa la part $\forall_p(S)$, que només conté l'Anna; la segona,
+la part $\exists_p(S)$, que conté tothom menys en David. Cada fila es resumeix
+amb una conjunció en un cas i amb una disjunció en l'altre, i per això
+$\forall_p(S)$ sempre està inclosa en $\exists_p(S)$ quan hi ha alguna
+activitat.
+
+La mateixa taula es pot llegir per columnes, quantificant sobre els alumnes:
+\enquote{tothom fa teatre?} (no, per en David) i \enquote{algú fa escacs?}
+(sí, l'Anna). Són dos predicats més, ara sobre les activitats. Quantificar
+és sempre triar una de les dues variables i fer-la desaparèixer.
+\end{exemple}
+
+En l'altre sentit ja teníem la imatge inversa: $p^*(n)$ és la part de
+$X\times A$ dels parells $(x,a)$ amb $x$ en $n$, sense cap condició sobre
+$a$.
+
+\begin{teorema}[Les dues adjuncions]\label{teo:adjuncions-projeccio}
+Siguin $S$ una part de $X\times A$ i $n$ una part de $X$. Aleshores
+\[
+p^*(n)\subseteq S\quad\Longleftrightarrow\quad n\subseteq\forall_p(S),
+\]
+\[
+\exists_p(S)\subseteq n\quad\Longleftrightarrow\quad S\subseteq p^*(n) .
+\]
+\end{teorema}
+
+\begin{prova}
+\emph{La primera.} Sigui $n\colon N\hookrightarrow X$. La part $p^*(n)$ és
+equivalent a $n\times\id_A\colon N\times A\hookrightarrow X\times A$, perquè
+un parell $\parell{t}{a}$ hi pertany exactament quan $t$ pertany a $n$. Per
+tant, $p^*(n)\subseteq S$ si i només si l'element $n\times\id_A$ pertany a
+$S$, és a dir, si $Q\circ(n\times\id_A)$ és constant $\Vv$. Pel teorema
+\ref{teo:forall}, això equival que l'element $n$ de $X$ compleixi
+$\forall_A Q$: que $n$ passi per $\forall_p(S)$.
+
+\emph{La segona.} Pel teorema \ref{teo:negacio-fletxes},
+$\exists_p(S)$ és el complement de $\forall_p(S^c)$. Com que el complement
+inverteix la inclusió (corol·lari \ref{cor:compl-inclusio}),
+$\exists_p(S)\subseteq n$ equival a $n^c\subseteq\forall_p(S^c)$, i per la
+primera adjunció, a $p^*(n^c)\subseteq S^c$. La imatge inversa respecta el
+complement, de manera que això és $(p^*(n))^c\subseteq S^c$, i tornant a
+invertir, $S\subseteq p^*(n)$.
+\end{prova}
+
+Llegim-les. La primera: \enquote{tots els de $n$ estan apuntats a totes les
+activitats} es pot dir mirant els parells o mirant els alumnes. La segona:
+\enquote{tots els que fan alguna activitat són de $n$} és el mateix que
+\enquote{totes les línies del full són d'alumnes de $n$}. De $\exists_p$ en
+diem \emph{adjunt per l'esquerra} de $p^*$, i de $\forall_p$, \emph{adjunt
+per la dreta}:
+\[
+\exists_p\dashv p^*\dashv\forall_p .
+\]
+
+\subsection*{Al llarg d'una aplicació qualsevol}
+
+Sigui ara $f\colon A\to B$. Volem transportar parts de $A$ a parts de $B$:
+per a una part $s$ de $A$, la part dels $b$ tals que \emph{existeix} un $a$
+de $s$ amb $f(a)=b$. Ja tenim tot el que cal per escriure-ho amb fletxes: la
+pertinença, la igualtat (la característica $\delta_B$ de la diagonal de $B$),
+la conjunció i el quantificador $\exists_A$.
+
+\begin{definicio}\label{def:quant-f}
+Sigui $f\colon A\to B$. Considerem el predicat de tres variables
+\[
+h\colon(\Parts(A)\times B)\times A\longrightarrow\Dos,\qquad
+h(\alpha,b,a)=\alpha(a)\land\delta_B(f(a),b) .
+\]
+L'aplicació $\exists_A h\colon\Parts(A)\times B\to\Dos$ té una transposada,
+\[
+\exists_f\colon\Parts(A)\longrightarrow\Parts(B) ,
+\]
+el \textbf{quantificador existencial al llarg de $f$}. El
+\textbf{quantificador universal al llarg de $f$} és
+$\forall_f\coloneqq c_B\circ\exists_f\circ c_A$.
+\end{definicio}
+
+Per a una part $s$ de $A$, escrivim $\exists_f(s)$ i $\forall_f(s)$ per a
+les parts de $B$ que tenen per nom $\exists_f\circ\ulcorner s\urcorner$ i
+$\forall_f\circ\ulcorner s\urcorner$. Desfent les definicions:
+\begin{itemize}
+\item $\exists_f(s)$ és $\exists_q(S')$, on $q\colon B\times A\to B$ és la
+projecció i $S'$ la part de $B\times A$ dels parells $(b,a)$ amb $a$ en $s$ i
+$f(a)=b$;
+\item $\forall_f(s)$ és el complement de $\exists_f(s^c)$: la part dels $b$
+tals que \emph{tots} els $a$ amb $f(a)=b$ són de $s$.
+\end{itemize}
+
+\begin{teorema}\label{teo:adjuncions-f}
+Per a tota aplicació $f\colon A\to B$, tota part $s$ de $A$ i tota part $n$
+de $B$,
+\[
+\exists_f(s)\subseteq n\iff s\subseteq f^*(n),\qquad\qquad
+f^*(n)\subseteq s\iff n\subseteq\forall_f(s) .
+\]
+És a dir, $\exists_f\dashv f^*\dashv\forall_f$.
+\end{teorema}
+
+\begin{prova}
+\emph{La primera.} Per la segona adjunció del teorema anterior,
+$\exists_q(S')\subseteq n$ si i només si $S'\subseteq q^*(n)$: si per a tot
+parell $(b,a)$, en qualsevol estadi, amb $a$ en $s$ i $f(a)=b$, l'element $b$
+pertany a $n$. Com que $b$ ha de ser $f(a)$, això diu que per a tot $a$ de
+$s$, $f(a)$ pertany a $n$: que tot element de $s$ és de $f^*(n)$. Pel teorema
+\ref{teo:incl-pert}, és $s\subseteq f^*(n)$.
+
+\emph{La segona} surt de la primera passant als complements, com al teorema
+anterior: $n\subseteq\forall_f(s)$ equival a $\exists_f(s^c)\subseteq n^c$, a
+$s^c\subseteq f^*(n^c)=(f^*(n))^c$, i a $f^*(n)\subseteq s$.
+\end{prova}
+
+\begin{exemple}
+Sigui $n\colon C\to M$ el mes de naixement, i $b$ la part de la classe dels
+qui fan bàsquet. $\exists_n(b)$ és la part dels mesos en què ha nascut algú
+de bàsquet. $\forall_n(b)$ és la part dels mesos tals que \emph{tots} els
+nascuts aquell mes fan bàsquet; hi entren, també, els mesos en què no ha
+nascut ningú.
+\end{exemple}
+
+\section{La imatge, una altra vegada}
+
+Al capítol \ref{cap:imatges} vam definir la imatge d'una aplicació com la
+part més petita per la qual passa, i la imatge directa $f_*(s)$ com la
+imatge de $f\circ s$. Per demostrar que n'hi havia vam fer servir els
+quocients i, en un punt, la separació global. Ara en tenim una altra
+construcció.
+
+\begin{teorema}[La imatge, amb quantificadors]\label{teo:imatge-quantificadors}
+Sigui $f\colon A\to B$.
+\begin{enumerate}
+\item La part $\exists_f(\id_A)$ de $B$ és una imatge de $f$: $f$ hi passa,
+i està inclosa en tota part per la qual passi $f$.
+\item Si $f=m\circ e$ amb $m$ una imatge de $f$, aleshores $e$ és un
+epimorfisme.
+\item Per a tota part $s$ de $A$: \ $\exists_f(s)\equiv_B f_*(s)$.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) Per l'adjunció, $\exists_f(\id_A)\subseteq n$ si i només si
+$\id_A\subseteq f^*(n)$, és a dir, si $f^*(n)$ és la part total de $A$, i
+això vol dir que $f$ passa per $n$. Prenent $n=\exists_f(\id_A)$: $f$ hi
+passa. I és la més petita.
+
+(2) Siguin $u,v\colon I\to T$ amb $u\circ e=v\circ e$. Sigui
+$k\colon K\hookrightarrow I$ la part dels elements $x$ de $I$ amb
+$u\circ x=v\circ x$: la imatge inversa de la diagonal de $T$ per
+$\parell{u}{v}$. L'element $e$ hi pertany: $e=k\circ e'$. Aleshores
+$f=(m\circ k)\circ e'$ passa per la part $m\circ k$ de $B$, i com que $m$ és
+la part més petita, $m\subseteq m\circ k$: hi ha $j$ amb
+$m=m\circ k\circ j$, i $k\circ j=\id_I$. Així $\id_I$ pertany a $k$, que vol
+dir $u=v$.
+
+(3) Per l'adjunció, $\exists_f(s)\subseteq n$ si i només si
+$s\subseteq f^*(n)$, i per la proposició \ref{prop:imatge-inversa} això vol
+dir que $f\circ s$ passa per $n$. Així, $\exists_f(s)$ és la part més petita
+per la qual passa $f\circ s$: és una imatge de $f\circ s$ (definició
+\ref{def:imatge}), que és el que hem anomenat $f_*(s)$.
+\end{prova}
+
+\begin{corollari}[Factorització]\label{cor:factoritzacio-estructural}
+Tota aplicació és un epimorfisme seguit d'un monomorfisme, d'una sola manera
+llevat d'un únic isomorfisme compatible.
+\end{corollari}
+
+\begin{prova}
+L'existència és el teorema. La unicitat és la proposició
+\ref{prop:factoritzacio-unica}, la demostració de la qual només fa servir
+que $m$ és la part més petita i que tot bimorfisme és un isomorfisme.
+\end{prova}
+
+Aquesta demostració no fa servir la separació global, ni els quocients, ni
+l'efectivitat. El que queda del capítol \ref{cap:imatges} amb la demostració
+d'allà és un sol fet: que el primer temps de la factorització, $e$, és el
+quocient del domini pel parell nucli de $f$. També es pot demostrar sense la
+separació global, però per un camí més llarg que no seguirem.
+
+L'exemple que vam anomenar \enquote{la llavor d'un quantificador} (exemple
+\ref{ex:imatge-existeix}) ja ha germinat: els alumnes que surten en alguna
+línia del full són, alhora, la imatge de la primera projecció i el resultat
+d'aplicar $\exists$.
+
+\section{Les regles del capítol \ref{cap:demostracions}, amb fletxes}
+
+Les quatre regles dels quantificadors són els dos sentits de les dues
+adjuncions. Sigui $S$ una part de $X\times A$, i $p$ la projecció.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\small\begin{tabular}{@{}p{0.08\textwidth}p{0.36\textwidth}p{0.44\textwidth}@{}}
+\textbf{Regla} & \textbf{Amb parts} & \textbf{Què diu}\\\hline
+$\forall$E & $p^*(\forall_p(S))\subseteq S$ & si $x$ compleix \enquote{per a
+tot $a$}, el compleix amb qualsevol $a$\\
+$\forall$I & si $p^*(n)\subseteq S$, aleshores $n\subseteq\forall_p(S)$ & si
+es demostra per als $x$ de $n$ i un $a$ del qual no se suposa res, val per a
+tot $a$\\
+$\exists$I & $S\subseteq p^*(\exists_p(S))$ & un parell $(x,a)$ de $S$ és un
+testimoni que $x$ compleix \enquote{existeix $a$}\\
+$\exists$E & si $S\subseteq p^*(n)$, aleshores $\exists_p(S)\subseteq n$ & si
+de $S(x,a)$ se'n dedueix una cosa que no parla de $a$, se'n dedueix de
+\enquote{existeix $a$}
+\end{tabular}
+\end{center}
+
+Les dues primeres són la primera adjunció del teorema
+\ref{teo:adjuncions-projeccio} ($p^*\dashv\forall_p$): la regla $\forall$E és
+el cas $n=\forall_p(S)$. Les dues últimes són la segona
+($\exists_p\dashv p^*$): la regla $\exists$I és el cas $n=\exists_p(S)$.
+
+Les condicions que al capítol \ref{cap:demostracions} calia vigilar hi són
+soles. A $\forall$I, la hipòtesi és $p^*(n)$, una part que ve de $X$: no pot
+dir res de $a$, i això és \enquote{$a$ és arbitrari}. A $\exists$E, la
+conclusió és $p^*(n)$: no pot parlar de $a$, i això és \enquote{el testimoni
+no surt a la conclusió}. Fixeu-vos també que $\exists$E no dona cap
+testimoni: diu que el que val per a tots els testimonis possibles val per a
+l'existència.
+
+\begin{exemple}[L'ordre dels quantificadors]\label{ex:ordre-fletxes}
+Sigui $Q$ un predicat sobre $A\times B$. Al capítol \ref{cap:demostracions}
+vam veure que \enquote{existeix $a$ tal que, per a tot $b$, $Q(a,b)$}
+implica \enquote{per a tot $b$ existeix $a$ amb $Q(a,b)$}, i no a l'inrevés.
+El raonament era: sigui $a$ un testimoni ($\exists$E); sigui $b$ arbitrari
+($\forall$I); com que $Q(a,b)$ val per a tot $b$, val per a aquest
+($\forall$E); i $a$ és un testimoni per a aquest $b$ ($\exists$I). Cada pas
+és una de les quatre inclusions de la taula, i la cadena sencera demostra una
+inclusió entre dues parts. Amb les taquilles: la part on \enquote{hi ha una
+taquilla que és de tots} està inclosa en la part on \enquote{cadascú té una
+taquilla}.
+\end{exemple}
+
+\begin{ideaclau}
+Els quantificadors són fletxes: $\forall_A$ i $\exists_A$, de $\Parts(A)$ a
+$\Dos$. Quantificar un predicat és compondre la seva transposada amb una
+d'elles. Les regles de negació són igualtats de fletxes, i les regles de
+demostració, els dos sentits de dues adjuncions. Tota la lògica que al
+capítol \ref{cap:demostracions} era el llenguatge amb què parlàvem de les
+fletxes és ara a dins del món de les aplicacions.
+\end{ideaclau}
+
+\section{Lectura clàssica}
+
+Per a un element global $x$ de $X$, el valor $(\forall_A Q)(x)$ és un valor
+de veritat. Pel teorema \ref{teo:forall}, és $\Vv$ quan $Q(x,a)$ val $\Vv$
+per a tots els elements $a$ en tots els estadis; i per la separació global,
+n'hi ha prou que valgui per a tots els elements \emph{globals} $a$. És el
+\enquote{per a tot} de sempre.
+
+Per a l'existencial: $(\exists_A Q)(x)$ és $\Vv$ quan
+$(\forall_A\lnot Q)(x)$ és $\Ff$, és a dir, quan no és cert que $Q(x,a)$
+sigui $\Ff$ per a tots els elements globals $a$. Com que un valor de veritat
+que no és $\Ff$ és $\Vv$, això vol dir que \emph{hi ha} algun element global
+$a$ amb $Q(x,a)=\Vv$. És l'\enquote{existeix} de sempre, i és el teorema
+\ref{teo:quantificadors} del capítol \ref{cap:demostracions}, que ara diu
+exactament quins són els valors de dues fletxes.
+
+En la teoria clàssica, $\exists_f(S)$ és el conjunt $f(S)$ dels valors, i
+$\forall_f(S)$ el conjunt dels $b$ tals que tota la seva antiimatge és dins
+$S$. I la doble relació del teorema \ref{teo:adjuncions-f} es demostra
+element a element.
+
+En un estadi qualsevol, \enquote{existeix} no dona un testimoni en aquell
+mateix estadi (observació \ref{obs:exists-igualtat}). Amb l'axioma d'elecció,
+sí: és l'apartat (1) del teorema \ref{teo:amb-eleccio}.
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+Comproveu que $\forall_\Dos$ fa de conjunció: per a una aplicació
+$u\colon\Dos\to\Dos$ amb valors $a=u\circ\Vv$ i $b=u\circ\Ff$,
+$\forall_\Dos\circ\ulcorner u\urcorner=a\land b$.
+\end{exercici}
+
+\begin{solucio}
+Sigui $k\colon\Parts(\Dos)\to\Dos\times\Dos$ l'isomorfisme del capítol
+\ref{cap:conj-aplicacions}, que envia cada element a la parella dels seus
+valors en $\Vv$ i en $\Ff$ (exercici \ref{exr:avaluar-en}). Envia el nom de
+$u$ a $\parell{a}{b}$, i en particular $\top_\Dos$, el nom de la constant
+$\Vv$, a la casella $\parell{\Vv}{\Vv}$. La conjunció és, per definició, la
+característica d'aquesta casella. Per tant, $\land\circ k$ és la
+característica de la imatge inversa de la casella per $k$, que és la part
+$\top_\Dos$; és a dir, $\land\circ k=\forall_\Dos$. Aplicant-ho al nom de
+$u$: $\forall_\Dos\circ\ulcorner u\urcorner=\land\circ\parell{a}{b}=a\land b$.
+No hem hagut de distingir casos: el quantificador universal de $\Dos$ i la
+conjunció són la característica de la mateixa part.
+\end{solucio}
+
+\begin{exercici}
+Demostreu que la inclusió del capítol \ref{cap:conj-parts} es pot escriure
+amb el quantificador universal: per a $\alpha,\beta\in_X\Parts(A)$,
+\ $\alpha\subseteq\beta$ si i només si
+$\forall_A\circ(\alpha\Rightarrow_A\beta)=\Vv\circ\bang_X$.
+\end{exercici}
+
+\begin{solucio}
+Per la definició de $\forall_A$ com a característica de $\top_A$, la igualtat
+de la dreta diu que $\alpha\Rightarrow_A\beta=\top_A\circ\bang_X$, que és la
+definició \ref{def:inclusio-interna}. \enquote{$\alpha$ està inclosa en
+$\beta$} és \enquote{per a tot $a$, si $a$ és de $\alpha$, és de $\beta$}.
+\end{solucio}
+
+\begin{exercici}
+Sigui $f=\bang_A\colon A\to\Un$. Què són $\exists_f(\id_A)$ i
+$\forall_f(s)$, per a una part $s$ de $A$?
+\end{exercici}
+
+\begin{solucio}
+Són parts de $\Un$. $\exists_f(\id_A)$ és la imatge de $\bang_A$: la part
+total de $\Un$ si $A$ té algun element global (aleshores $\bang_A$ té una
+secció i és un epimorfisme), i la part buida si $A$ és inicial; no hi ha
+més casos, pel teorema \ref{teo:sense-globals}. Respon la
+pregunta \enquote{$A$ té algú?}. I per l'adjunció, $\forall_f(s)$ és total si
+i només si $f^*(\id_\Un)=\id_A\subseteq s$: si $s$ és tota $A$. Són
+$\exists_A$ i $\forall_A$, vistos com a parts de $\Un$.
+\end{solucio}
+
+\begin{exercici}
+Demostreu, amb l'adjunció, que $\exists_f$ respecta la inclusió: si
+$s\subseteq_A s'$, aleshores $\exists_f(s)\subseteq_B\exists_f(s')$.
+\end{exercici}
+
+\begin{solucio}
+Prenent $n=\exists_f(s')$ a l'adjunció, $s'\subseteq f^*(\exists_f(s'))$.
+Per tant, $s\subseteq f^*(\exists_f(s'))$, i per l'adjunció en l'altre
+sentit, $\exists_f(s)\subseteq\exists_f(s')$. És la regla $\exists$I seguida
+de la regla $\exists$E.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}[Transferència]
+En una biblioteca, $Q(l,b)$ diu \enquote{el lector $l$ té en préstec el
+llibre $b$}. Descriviu amb paraules els predicats $\exists_B Q$ i
+$\forall_B Q$ sobre els lectors, i els que s'obtenen quantificant sobre els
+lectors. Quins d'aquests quatre predicats poden ser constants $\Ff$? Digueu en
+quines circumstàncies.
+\end{exercici}
+
+\begin{exercici}[Transferència]
+Amb el mes de naixement $n\colon C\to M$ i la part $s$ dels alumnes que tenen
+germans, descriviu $\exists_n(s)$, $\forall_n(s)$, $n^*(\exists_n(s))$ i
+$n^*(\forall_n(s))$, i ordeneu per inclusió les tres parts de $C$: $s$ i les
+dues últimes.
+\end{exercici}
+
+\begin{exercici}
+Comproveu que $\exists_\Dos$ fa de disjunció, a partir de l'exercici resolt
+sobre $\forall_\Dos$ i de la llei de De Morgan.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que, per a tot predicat $Q\colon X\times A\to\Dos$ i tota
+$s\colon Y\to X$, \ $(\exists_A Q)\circ s=\exists_A(Q\circ(s\times\id_A))$.
+\end{exercici}
+
+\begin{exercici}
+Sigui $Q\colon X\times A\to\Dos$ un predicat que no depèn de $a$:
+$Q=P\circ p$, amb $P\colon X\to\Dos$. Demostreu que $P$ implica
+$\forall_A Q$. Si $A$ té algun element global, demostreu que
+$\forall_A Q=P$. Què passa si $A=\Zero$?
+\end{exercici}
+
+\begin{exercici}
+Demostreu que $\forall_A$ respecta la conjunció: per a
+$Q,Q'\colon X\times A\to\Dos$, \
+$\forall_A(Q\land Q')=\forall_A Q\land\forall_A Q'$. \emph{Indicació:}
+teorema \ref{teo:forall} i teorema \ref{teo:interseccio}. Doneu un exemple,
+amb la classe, que mostri que amb la disjunció no és cert.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que $s\subseteq f^*(\exists_f(s))$ i que
+$f^*(\forall_f(s))\subseteq s$, per a tota part $s$ de $A$. Quines regles del
+capítol \ref{cap:demostracions} són?
+\end{exercici}
+
+\begin{exercici}
+Demostreu que $\forall_f$ respecta la intersecció i $\exists_f$ la unió, fent
+servir només les adjuncions i que la intersecció és la part més gran inclosa
+en les dues i la unió la més petita que les conté.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que si $f\colon A\to B$ és un monomorfisme, aleshores
+$f^*(\exists_f(s))\equiv_A s$ per a tota part $s$ de $A$.
+\end{exercici}
+
+\begin{exercici}
+Escriviu amb detall l'exemple \ref{ex:ordre-fletxes}: per a un predicat $Q$
+sobre $A\times B$, demostreu que $\exists_A\forall_B Q$ implica
+$\forall_B\exists_A Q$, indicant a cada pas quina de les quatre inclusions de
+la taula feu servir, i on cal el canvi d'estadi.
+\end{exercici}
+
+\begin{exercici}
+Demostreu, amb el teorema \ref{teo:imatge-quantificadors}, que $f\colon A\to
+B$ és un epimorfisme si i només si $\exists_f(\id_A)$ és la part total de
+$B$. Compareu la demostració amb la del teorema \ref{teo:epi-imatge-total}:
+quina de les dues fa servir la separació global?
+\end{exercici}
+
+\begin{exercici}
+Expliqueu amb les vostres paraules què ha canviat, entre el capítol
+\ref{cap:demostracions} i aquest, en la manera d'entendre la frase
+\enquote{tots els alumnes de la classe fan esport}. Què era aleshores, i què
+és ara?
+\end{exercici}

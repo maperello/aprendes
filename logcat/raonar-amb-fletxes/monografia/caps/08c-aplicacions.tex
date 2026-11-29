@@ -1,0 +1,627 @@
+\chapter{Conjunts d'aplicacions}
+\label{cap:conj-aplicacions}
+
+Des del capítol \ref{cap:punts}, una aplicació de $A$ a $B$ és una fletxa. Les
+aplicacions de $A$ a $B$ no formen, de moment, cap conjunt: no podem parlar
+d'\enquote{un element que és una aplicació}, ni d'una aplicació que tingui per
+valors altres aplicacions. I tanmateix ho fem cada dia: l'horari de dilluns,
+la taula del $7$, el preu segons l'edat són aplicacions que tractem com a
+coses.
+
+La teoria clàssica ho resol dient \enquote{el conjunt de totes les funcions
+de $A$ a $B$}. Nosaltres farem com sempre: direm què ha de complir un conjunt
+perquè els seus elements \emph{facin} d'aplicacions de $A$ a $B$, i
+demanarem amb un axioma que n'hi hagi. La clau és una idea que tothom coneix:
+una taula de dues entrades es pot llegir fila per fila.
+
+\section{Una taula es pot llegir per files}
+
+\subsection*{L'horari}
+
+L'horari de la classe diu, per a cada dia i cada hora, quina assignatura
+toca. Si $D$ és el conjunt dels dies, $H$ el de les hores i $S$ el de les
+assignatures, l'horari és una aplicació de dues variables,
+\[
+h\colon D\times H\longrightarrow S .
+\]
+Però hi ha una altra manera de mirar-lo. Cada dia té el \emph{seu} horari:
+l'horari de dilluns, que diu quina assignatura toca a cada hora de dilluns,
+és una aplicació $H\to S$. L'horari sencer és, doncs, una cosa que a cada dia
+li fa correspondre una aplicació $H\to S$.
+
+Si hi hagués un conjunt $E$ els elements del qual fossin \enquote{els horaris
+d'un dia}, les aplicacions $H\to S$, la segona lectura seria una aplicació
+d'una sola variable,
+\[
+\hat h\colon D\longrightarrow E .
+\]
+I per recuperar la primera a partir de la segona ens caldria una manera
+d'\emph{avaluar}: donats un horari d'un dia i una hora, dir quina assignatura
+toca. És a dir, una aplicació $E\times H\to S$.
+
+Les dues lectures han de dir el mateix: l'assignatura de dilluns a les deu és
+el que l'horari de dilluns diu a les deu. I qualsevol taula s'ha de poder
+llegir per files, d'una sola manera. Ja tenim la definició.
+
+\section{El conjunt d'aplicacions}
+
+\subsection*{La definició}
+
+Abans, una observació de càlcul que farem servir sovint. Per a aplicacions
+$f\colon X\to X'$, $f'\colon X'\to X''$, $g\colon A\to A'$ i
+$g'\colon A'\to A''$,
+\[
+(f'\times g')\circ(f\times g)=(f'\circ f)\times(g'\circ g) ,
+\]
+perquè totes dues tenen les projeccions $f'\circ f\circ p_1$ i
+$g'\circ g\circ p_2$. I per a dos elements $t\in_Y X$ i $a\in_Y A$,
+$(f\times g)\circ\parell{t}{a}=\parell{f\circ t}{g\circ a}$.
+
+\begin{definicio}[Exponencial]\label{def:exponencial}
+Siguin $A$ i $B$ dos conjunts. Un \textbf{exponencial}, o \textbf{conjunt
+d'aplicacions}, de $A$ a $B$
+és un conjunt $E$ amb una aplicació
+\[
+\mathrm{ev}\colon E\times A\longrightarrow B ,
+\]
+anomenada \textbf{avaluació}, amb la propietat següent: per a tot conjunt $X$
+i tota aplicació $h\colon X\times A\to B$ hi ha una \emph{única} aplicació
+$\hat h\colon X\to E$ tal que
+\[
+\mathrm{ev}\circ(\hat h\times\id_A)=h .
+\]
+De $\hat h$ en diem la \textbf{transposada} de $h$.
+\end{definicio}
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+X\times A \arrow[d,dashed,"\hat h\times\id_A"'] \arrow[rd,"h"] & \\
+E\times A \arrow[r,"\mathrm{ev}"'] & B
+\end{tikzcd}
+\]
+Amb l'horari: $X$ són els dies, $A$ les hores, $B$ les assignatures. La
+transposada envia cada dia al seu horari, i la igualtat diu que avaluar
+l'horari d'un dia en una hora és mirar la taula.
+
+Diguem-ho amb elements, que és com s'entén. Per a $u\in_Y E$ i $a\in_Y A$,
+escrivim
+\[
+u(a)\coloneqq\mathrm{ev}\circ\parell{u}{a} ,
+\]
+i en diem \emph{avaluar $u$ en $a$}. Aleshores la condició de la definició
+diu que, per a tots $t\in_Y X$ i $a\in_Y A$,
+\[
+\hat h(t)(a)=h(t,a) .
+\]
+L'element $\hat h(t)$ de $E$ fa de \enquote{l'aplicació $h$ amb la primera
+variable fixada en $t$}.
+
+\begin{axioma}[Exponencials]\label{ax:conj-aplicacions}
+En el món de les aplicacions, per a tot parell de conjunts $A$ i $B$ hi ha un
+exponencial de $A$ a $B$.
+\end{axioma}
+
+Com amb el producte i la suma, el que hem definit és un objecte terminal d'un
+món de candidats.\footnote{A \emph{Conjunts}
+és l'axioma 17.} Un candidat és un conjunt $X$ amb una aplicació
+$X\times A\to B$, i la definició diu que des de cada candidat hi ha una única
+fletxa cap a $(E,\mathrm{ev})$ que respecta les aplicacions cap a $B$.
+
+\begin{proposicio}[Unicitat]\label{prop:exp-unic}
+Dos conjunts d'aplicacions de $A$ a $B$, $(E,\mathrm{ev})$ i
+$(E',\mathrm{ev}')$, són isomorfs per un únic isomorfisme $k\colon E\to E'$
+amb $\mathrm{ev}'\circ(k\times\id_A)=\mathrm{ev}$.
+\end{proposicio}
+
+\begin{prova}
+La propietat de $E'$, aplicada a $\mathrm{ev}$, dona una única $k$ amb
+$\mathrm{ev}'\circ(k\times\id_A)=\mathrm{ev}$; la de $E$, aplicada a
+$\mathrm{ev}'$, dona $k'$ amb $\mathrm{ev}\circ(k'\times\id_A)=\mathrm{ev}'$.
+Aleshores
+$\mathrm{ev}\circ((k'\circ k)\times\id_A)=\mathrm{ev}=\mathrm{ev}\circ(\id_E\times\id_A)$,
+i per la unicitat de la transposada, $k'\circ k=\id_E$. Igualment,
+$k\circ k'=\id_{E'}$.
+\end{prova}
+
+Per a cada parell de conjunts en fixem un, que escrivim $B^A$, amb la seva
+avaluació $\mathrm{ev}\colon B^A\times A\to B$. Tant se val quin triem.
+
+\begin{exemple}\label{ex:transposades}
+\begin{itemize}
+\item \emph{La calculadora.} La suma de nombres reals és una aplicació
+$+\colon\R\times\R\to\R$. La seva transposada, $\R\to\R^\R$, envia cada nombre
+$c$ a l'aplicació \enquote{sumar $c$}. La tecla \enquote{$+5$} és el valor
+d'aquesta transposada en $5$.
+\item \emph{El qüestionari.} La tutora passa un full amb diverses preguntes de
+sí o no. Si $Q$ és el conjunt de les preguntes, les respostes són una
+aplicació $Q\times C\to\Dos$: a cada pregunta i cada alumne, una resposta. La
+transposada, $Q\to\Dos^C$, envia cada pregunta al \emph{predicat} que defineix
+sobre la classe.
+\item \emph{La conjunció.} La transposada de
+${\land}\colon\Dos\times\Dos\to\Dos$ és una aplicació $\Dos\to\Dos^\Dos$. Per
+la taula, $\Vv\land b=b$ i $\Ff\land b=\Ff$: fixar la primera variable en
+$\Vv$ dona la identitat, i fixar-la en $\Ff$, la constant $\Ff$.
+\end{itemize}
+\end{exemple}
+
+\begin{exemple}[Una taula petita, escrita del tot]\label{ex:assistencia}
+Siguin $X$ el conjunt de dos dies, dilluns i dimarts; $A$ el de dos alumnes,
+l'Anna i en Biel; i $B=\Dos$. El full d'assistència és una aplicació
+$h\colon X\times A\to\Dos$:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l|cc@{}}
+$h$ & Anna & Biel\\\hline
+dilluns & $\Vv$ & $\Ff$\\
+dimarts & $\Vv$ & $\Vv$
+\end{tabular}
+\end{center}
+Què és $\Dos^A$? El conjunt de les files possibles: una fila és una aplicació
+$A\to\Dos$, i n'hi ha quatre, $(\Vv,\Vv)$, $(\Vv,\Ff)$, $(\Ff,\Vv)$ i
+$(\Ff,\Ff)$. La transposada $\hat h\colon X\to\Dos^A$ envia cada dia a la
+\emph{seva} fila:
+\[
+\hat h(\text{dilluns})=(\Vv,\Ff),\qquad\hat h(\text{dimarts})=(\Vv,\Vv) .
+\]
+I l'avaluació torna a llegir la casella:
+$\mathrm{ev}\bigl(\hat h(\text{dilluns}),\text{Biel}\bigr)=h(\text{dilluns},\text{Biel})=\Ff$.
+La taula $h$ i la llista de files $\hat h$ contenen la mateixa informació,
+ordenada de dues maneres: és tot el que diu la propietat de l'exponencial.
+Un altre full d'assistència donaria una altra $\hat h$, i cada aplicació
+$X\to\Dos^A$ és la d'un únic full.
+\end{exemple}
+
+\section{Les aplicacions com a elements}
+
+\subsection*{Un element és una família d'aplicacions}
+
+Què és un element de $B^A$? La definició ho diu directament.
+
+\begin{proposicio}\label{prop:exp-elements}
+Per a tot conjunt $X$, les aplicacions $X\times A\to B$ i els elements de
+$B^A$ en l'estadi $X$ es corresponen: a cada $h$, la seva transposada
+$\hat h$; a cada $u\in_X B^A$, l'aplicació $\mathrm{ev}\circ(u\times\id_A)$.
+\end{proposicio}
+
+\begin{prova}
+La transposada de $\mathrm{ev}\circ(u\times\id_A)$ és $u$, perquè $u$ compleix
+la igualtat que la caracteritza. I la definició diu que
+$\mathrm{ev}\circ(\hat h\times\id_A)=h$.
+\end{prova}
+
+Un element de $B^A$ en l'estadi $X$ és, doncs, \emph{una aplicació de $A$ a
+$B$ que depèn d'un paràmetre de $X$}: una família d'aplicacions, una per a
+cada dia. L'horari de la classe és un element del conjunt dels horaris d'un
+dia, en l'estadi \enquote{els dies}.
+
+\begin{proposicio}[Canvi d'estadi]\label{prop:exp-estadi}
+Siguin $h\colon X\times A\to B$ i $s\colon Y\to X$. La transposada de
+$h\circ(s\times\id_A)$ és $\hat h\circ s$.
+\end{proposicio}
+
+\begin{prova}
+$\mathrm{ev}\circ((\hat h\circ s)\times\id_A)
+=\mathrm{ev}\circ(\hat h\times\id_A)\circ(s\times\id_A)=h\circ(s\times\id_A)$,
+i la transposada és única.
+\end{prova}
+
+Si de l'horari de tota la setmana en mirem només els dies de pati llarg,
+l'horari que en resulta és el de la setmana, restringit a aquells dies.
+
+\subsection*{Els elements globals: el nom d'una aplicació}
+
+Quan l'estadi és $\Un$, no hi ha paràmetre. Una aplicació
+$\Un\times A\to B$ és el mateix que una aplicació $A\to B$, perquè
+$p_2\colon\Un\times A\to A$ és un isomorfisme, amb inversa
+$\parell{\bang_A}{\id_A}$ (com a l'exercici \ref{exr:producte-un}).
+
+\begin{definicio}[Nom d'una aplicació]\label{def:nom}
+El \textbf{nom} d'una aplicació $f\colon A\to B$ és l'element global de $B^A$
+\[
+\ulcorner f\urcorner\colon\Un\longrightarrow B^A ,
+\]
+la transposada de $f\circ p_2\colon\Un\times A\to B$.
+\end{definicio}
+
+\begin{teorema}[Les aplicacions són els elements globals de $B^A$]\label{teo:noms}
+\begin{enumerate}
+\item Per a tota $f\colon A\to B$ i tot element $a\in_Y A$,
+\[
+\mathrm{ev}\circ\parell{\ulcorner f\urcorner\circ\bang_Y}{a}=f\circ a .
+\]
+\item Tot element global de $B^A$ és el nom d'una única aplicació
+$A\to B$.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) Com que $\parell{\ulcorner f\urcorner\circ\bang_Y}{a}
+=(\ulcorner f\urcorner\times\id_A)\circ\parell{\bang_Y}{a}$, tenim
+\[
+\mathrm{ev}\circ\parell{\ulcorner f\urcorner\circ\bang_Y}{a}
+=(f\circ p_2)\circ\parell{\bang_Y}{a}=f\circ a .
+\]
+
+(2) \emph{Única.} Si $\ulcorner f\urcorner=\ulcorner g\urcorner$, les
+aplicacions $f\circ p_2$ i $g\circ p_2$ tenen la mateixa transposada, i per
+tant són iguals; com que $p_2$ és un isomorfisme, $f=g$. \emph{Existeix.}
+Sigui $u$ un element global de $B^A$, i sigui
+\[
+f=\mathrm{ev}\circ(u\times\id_A)\circ\parell{\bang_A}{\id_A}\colon A\to B .
+\]
+Aleshores
+$f\circ p_2=\mathrm{ev}\circ(u\times\id_A)$, perquè
+$\parell{\bang_A}{\id_A}\circ p_2$ és la identitat de $\Un\times A$. La
+transposada de $f\circ p_2$ és, doncs, $u$: és a dir,
+$u=\ulcorner f\urcorner$.
+\end{prova}
+
+L'apartat (1) diu que \emph{avaluar el nom de $f$ en $a$ dona $f(a)$}. I el
+teorema sencer, que el conjunt $B^A$ fa el que volíem: els seus elements
+globals són, exactament, les aplicacions de $A$ a $B$.
+
+\begin{ideaclau}
+Les aplicacions de $A$ a $B$, que eren fletxes, ara són també els elements
+globals d'un conjunt. La correspondència no s'ha fet \enquote{punt per punt}:
+no hem dit quin valor té cada aplicació en cada element. Ha sortit de la
+propietat universal, i és una correspondència entre fletxes. I $B^A$ té
+elements en tots els estadis: a més de les aplicacions, hi ha les famílies
+d'aplicacions.
+\end{ideaclau}
+
+\begin{exemple}
+A l'exemple \ref{ex:transposades}, la transposada de la conjunció és
+l'aplicació $\Dos\to\Dos^\Dos$ que envia $\Vv$ a $\ulcorner\id_\Dos\urcorner$
+i $\Ff$ a $\ulcorner\Ff\circ\bang_\Dos\urcorner$. I la transposada de l'horari
+envia \enquote{dilluns} al nom de l'horari de dilluns.
+\end{exemple}
+
+\section{Per què es diu exponencial}
+
+El conjunt d'aplicacions s'escriu $B^A$, com una potència. El motiu és que es
+comporta com les potències dels nombres.
+
+\begin{teorema}[Casos senzills]\label{teo:exp-senzills}
+Per a tot conjunt $B$ i tot conjunt $A$:
+\begin{enumerate}
+\item $B^\Un\cong B$;
+\item $B^\Zero\cong\Un$;
+\item $\Un^A\cong\Un$.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+Per la proposició \ref{prop:exp-unic}, n'hi ha prou de veure, en cada cas, que
+el conjunt de la dreta, amb una avaluació adequada, compleix la definició.
+
+(1) Prenem $B$, amb l'avaluació $p_1\colon B\times\Un\to B$. Sigui
+$h\colon X\times\Un\to B$. Per a una $k\colon X\to B$, tenim
+$p_1\circ(k\times\id_\Un)=k\circ p_1$, on el segon $p_1$ és la projecció
+$X\times\Un\to X$, que és un isomorfisme. Per tant, la igualtat
+$p_1\circ(k\times\id_\Un)=h$ es compleix per a una única $k$:
+$k=h\circ\parell{\id_X}{\bang_X}$.
+
+(2) El conjunt $X\times\Zero$ té una aplicació cap a $\Zero$, la segona
+projecció, i per tant és inicial (proposició \ref{prop:inicial-estricte}).
+D'ell a $B$ només hi ha una aplicació. Prenem $\Un$, amb l'única aplicació
+$\Un\times\Zero\to B$ com a avaluació. Per a tota $h\colon X\times\Zero\to B$,
+l'única aplicació $\bang_X\colon X\to\Un$ compleix la igualtat demanada,
+perquè totes dues bandes són aplicacions de $X\times\Zero$ a $B$.
+
+(3) Prenem $\Un$, amb l'avaluació $\bang\colon\Un\times A\to\Un$. Per a tota
+$h\colon X\times A\to\Un$, l'única $\bang_X\colon X\to\Un$ compleix la
+igualtat, perquè totes dues bandes són aplicacions cap a $\Un$.
+\end{prova}
+
+Amb paraules: una aplicació de $\Un$ a $B$ és un element de $B$; de $\Zero$ a
+$B$ només n'hi ha una; i de $A$ a $\Un$ només n'hi ha una. Ho sabíem dels
+elements globals. El teorema diu que val per a les famílies, en tots els
+estadis.
+
+\begin{teorema}[El conjunt d'aplicacions d'una suma]\label{teo:exp-suma}
+Per a tots els conjunts $A$, $C$ i $B$,
+\[
+B^{A+C}\cong B^A\times B^C .
+\]
+\end{teorema}
+
+Definir una aplicació sobre la llista conjunta de 1r A i 1r B és definir-la
+per als uns i per als altres: una aplicació que surt d'una suma és una parella
+d'aplicacions. El que afegeix el teorema és que això és cert també per a les
+famílies.
+
+\begin{prova}
+Escrivim $P=B^A\times B^C$, amb projeccions $\pi_1$ i $\pi_2$, i
+$\mathrm{ev}_A$ i $\mathrm{ev}_C$ per a les dues avaluacions. Veurem que $P$,
+amb una avaluació adequada, és un conjunt d'aplicacions de $A+C$ a $B$.
+
+\emph{L'avaluació.} Pel teorema de distributivitat (teorema
+\ref{teo:distributiva}), $P\times(A+C)$, amb $\id_P\times i_1$ i
+$\id_P\times i_2$, és una suma de $P\times A$ i $P\times C$. Definim per casos
+$\mathrm{ev}\colon P\times(A+C)\to B$:
+\[
+\mathrm{ev}\circ(\id_P\times i_1)=\mathrm{ev}_A\circ(\pi_1\times\id_A),
+\qquad
+\mathrm{ev}\circ(\id_P\times i_2)=\mathrm{ev}_C\circ(\pi_2\times\id_C) .
+\]
+Per avaluar una parella d'aplicacions en un element de $A$, fem servir la
+primera; en un element de $C$, la segona.
+
+\emph{Existència.} Sigui $h\colon X\times(A+C)\to B$. Posem
+$h_1=h\circ(\id_X\times i_1)\colon X\times A\to B$ i
+$h_2=h\circ(\id_X\times i_2)$, i sigui
+$k=\parell{\hat h_1}{\hat h_2}\colon X\to P$. Vegem que
+$\mathrm{ev}\circ(k\times\id_{A+C})=h$. Com que $X\times(A+C)$ és una suma de
+$X\times A$ i $X\times C$, n'hi ha prou de comprovar-ho després de compondre
+amb $\id_X\times i_1$ i amb $\id_X\times i_2$. Per a la primera,
+\[
+\begin{aligned}
+\mathrm{ev}\circ(k\times\id_{A+C})\circ(\id_X\times i_1)
+&=\mathrm{ev}\circ(\id_P\times i_1)\circ(k\times\id_A)\\
+&=\mathrm{ev}_A\circ(\pi_1\times\id_A)\circ(k\times\id_A)\\
+&=\mathrm{ev}_A\circ(\hat h_1\times\id_A)=h_1 .
+\end{aligned}
+\]
+La segona es fa igual.
+
+\emph{Unicitat.} Si $k'\colon X\to P$ també compleix la igualtat, el mateix
+càlcul, llegit a l'inrevés, dona
+$\mathrm{ev}_A\circ((\pi_1\circ k')\times\id_A)=h_1$, i per tant
+$\pi_1\circ k'=\hat h_1$; igualment, $\pi_2\circ k'=\hat h_2$. Així $k'=k$.
+\end{prova}
+
+\subsection*{Comptar aplicacions}
+
+Les dues lleis juntes donen $B^\Dos=B^{\Un+\Un}\cong B\times B$: una
+aplicació de $\Dos$ a $B$ és una parella d'elements de $B$. Ja ho sabíem per
+als elements globals (proposició \ref{prop:des-de-dos}); ara és un isomorfisme
+de conjunts.
+
+I si $A$ és una suma de $m$ còpies de $\Un$, repetint l'argument, $B^A$ és el
+producte de $m$ còpies de $B$. Pel teorema dels parells, si $B$ té $n$
+elements globals, $B^A$ en té $n\cdot n\cdots n=n^m$. Com que els elements
+globals de $B^A$ són les aplicacions de $A$ a $B$:
+
+\begin{center}
+\emph{si $A$ és una suma de $m$ còpies de $\Un$ i $B$ té $n$ elements
+globals, hi ha exactament $n^m$ aplicacions de $A$ a $B$.}
+\end{center}
+
+Al capítol \ref{cap:punts} només vam poder dir \enquote{com a màxim $n^m$}.
+Ara, quan $A$ és una suma de còpies de $\Un$, sabem que hi són totes: les
+definides per casos. D'aquí ve el nom d'\emph{exponencial}. Les altres lleis
+de les potències també valen: $(B\times C)^A\cong B^A\times C^A$ i
+$(B^A)^C\cong B^{A\times C}$ (exercicis \ref{exr:exp-producte} i
+\ref{exr:exp-exp}).
+
+\section{La composició és una fletxa}
+
+Al capítol \ref{cap:fletxes}, compondre era una de les regles del joc: una
+operació del llenguatge, no una fletxa. Ara que les aplicacions són elements
+d'un conjunt, la composició es pot representar amb una aplicació entre
+conjunts.
+
+Siguin $A$, $B$ i $C$ tres conjunts, i $T=C^B\times B^A$. Un element de $T$
+és una parella $(v,u)$, on $v$ fa d'aplicació de $B$ a $C$ i $u$ d'aplicació
+de $A$ a $B$. Definim una aplicació $h\colon T\times A\to C$ amb dues
+avaluacions seguides: primer avaluem $u$, i després $v$ en el resultat. Amb
+elements,
+\[
+h(v,u,a)=v(u(a)) .
+\]
+Amb fletxes, si $q_1$ i $q_2$ són les projeccions de $T\times A$, i $\pi_1$ i
+$\pi_2$ les de $T$,
+\[
+h=\mathrm{ev}\circ\parell{\,\pi_1\circ q_1\,}{\,\mathrm{ev}\circ(\pi_2\times\id_A)\,} ,
+\]
+on la primera avaluació és la de $C^B$ i la segona la de $B^A$.
+
+\begin{definicio}[Composició]\label{def:comp-interna}
+L'aplicació de \textbf{composició} és la transposada de $h$:
+\[
+\mathrm{comp}\colon C^B\times B^A\longrightarrow C^A .
+\]
+\end{definicio}
+
+Queda determinada per la igualtat
+$\mathrm{ev}\circ(\mathrm{comp}\times\id_A)=h$, és a dir,
+\[
+\mathrm{comp}(v,u)(a)=v(u(a))
+\]
+per a tots els elements $v$, $u$ i $a$, en qualsevol estadi. La seva unicitat
+és la de la transposada: és una igualtat de fletxes, i no ha calgut comparar
+valors en els elements globals.
+
+\begin{proposicio}\label{prop:comp-noms}
+Per a tota $f\colon A\to B$ i tota $g\colon B\to C$,
+\[
+\mathrm{comp}\circ\parell{\ulcorner g\urcorner}{\ulcorner f\urcorner}
+=\ulcorner g\circ f\urcorner .
+\]
+\end{proposicio}
+
+\begin{prova}
+Totes dues bandes són elements globals de $C^A$. Pel teorema \ref{teo:noms},
+la de l'esquerra és el nom d'una única aplicació $A\to C$, i el seu valor en
+un element $a\in_Y A$ s'obté avaluant. Per la definició de $\mathrm{comp}$ i
+l'apartat (1) del teorema \ref{teo:noms}, aplicat dues vegades,
+\[
+\mathrm{comp}(\ulcorner g\urcorner,\ulcorner f\urcorner)(a)
+=\ulcorner g\urcorner\bigl(\ulcorner f\urcorner(a)\bigr)
+=\ulcorner g\urcorner(f\circ a)=g\circ f\circ a ,
+\]
+on hem escrit $\ulcorner g\urcorner$ per $\ulcorner g\urcorner\circ\bang_Y$.
+És el mateix valor que dona $\ulcorner g\circ f\urcorner$. Prenent
+$a=\id_A$, les dues aplicacions $A\to C$ són iguals, i per tant tenen el
+mateix nom.
+\end{prova}
+
+La identitat també té el seu element: el nom
+$\ulcorner\id_A\urcorner\colon\Un\to A^A$. Les regles del joc del capítol
+\ref{cap:fletxes}, l'associativitat i la neutralitat, es poden escriure ara
+com a igualtats entre aplicacions construïdes amb $\mathrm{comp}$ (exercici
+\ref{exr:comp-neutre}).
+
+\begin{ideaclau}
+Una operació que formava part del llenguatge, compondre, ha passat a ser una
+aplicació entre conjunts. El món de les aplicacions és prou ric per parlar
+d'ell mateix: les seves fletxes són elements, i la seva composició és una
+fletxa.
+\end{ideaclau}
+
+\section{Lectura clàssica}
+
+En la teoria clàssica, $B^A$ és el conjunt de totes les funcions de $A$ a
+$B$, i l'avaluació és $\mathrm{ev}(f,a)=f(a)$. La transposada d'una funció de
+dues variables $h(x,a)$ és la funció que a cada $x$ li fa correspondre la
+funció $a\mapsto h(x,a)$: llegir la taula per files. El teorema
+\ref{teo:noms} diu que els elements globals del nostre $B^A$ són aquestes
+funcions.
+
+El recompte $n^m$ és el de sempre: per a cada un dels $m$ elements de $A$ cal
+triar un dels $n$ elements de $B$. Aquí no l'hem obtingut \enquote{triant
+valors}, sinó de la llei $B^{A+C}\cong B^A\times B^C$.
+
+Hi ha un cas que tindrà un paper especial. Els elements globals de $\Dos^A$
+són les aplicacions $A\to\Dos$: els predicats sobre $A$. I per l'axioma de
+representació, els predicats corresponen a les parts de $A$. El conjunt
+$\Dos^A$ és, doncs, un conjunt els elements globals del qual corresponen a les
+parts de $A$: el que la teoria clàssica anomena el \emph{conjunt de les
+parts}. Serà el tema del capítol següent.
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+Quina és la transposada de la segona projecció $p_2\colon X\times A\to A$?
+\end{exercici}
+
+\begin{solucio}
+És una aplicació $X\to A^A$. Com que $p_2=(\id_A\circ p_2')\circ(\bang_X\times\id_A)$,
+on $p_2'\colon\Un\times A\to A$, la proposició \ref{prop:exp-estadi} diu que
+és $\ulcorner\id_A\urcorner\circ\bang_X$: l'aplicació constant que a cada
+element de $X$ li fa correspondre el nom de la identitat. Amb elements:
+$p_2(t,a)=a$ no depèn de $t$, i com a aplicació de $a$ és la identitat.
+\end{solucio}
+
+\begin{exercici}\label{exr:avaluar-en}
+Sigui $a$ un element global de $A$. Construïu l'aplicació \enquote{avaluar en
+$a$}, de $B^A$ a $B$, i comproveu que envia el nom de $f$ a $f(a)$.
+\end{exercici}
+
+\begin{solucio}
+És $\mathrm{ev}\circ\parell{\id_{B^A}}{a\circ\bang_{B^A}}\colon B^A\to B$.
+Composta amb $\ulcorner f\urcorner$ dona
+$\mathrm{ev}\circ\parell{\ulcorner f\urcorner}{a}=f\circ a$, pel teorema
+\ref{teo:noms}. Per a $A=\Dos$, avaluar en $\Vv$ i avaluar en $\Ff$ són les
+dues projeccions de $B^\Dos\cong B\times B$.
+\end{solucio}
+
+\begin{exercici}
+Quants elements globals té $\Dos^\Dos$? Quins són?
+\end{exercici}
+
+\begin{solucio}
+$\Dos^\Dos\cong\Dos\times\Dos$, que té quatre elements globals. Són els noms
+de les quatre aplicacions $\Dos\to\Dos$: la identitat, la negació i les dues
+constants (corol·lari \ref{cor:setze}). L'isomorfisme envia cada aplicació a
+la parella dels seus valors en $\Vv$ i en $\Ff$.
+\end{solucio}
+
+\begin{exercici}\label{exr:comp-neutre}
+Demostreu que compondre amb la identitat no fa res: per a tot element
+$u\in_X B^A$,
+$\mathrm{comp}\circ\parell{\ulcorner\id_B\urcorner\circ\bang_X}{u}=u$.
+\end{exercici}
+
+\begin{solucio}
+Dos elements $u,u'\in_X B^A$ són iguals si
+$\mathrm{ev}\circ(u\times\id_A)=\mathrm{ev}\circ(u'\times\id_A)$, per la
+unicitat de la transposada. I $\mathrm{ev}\circ(u\times\id_A)$ és el valor
+$(u\circ p_1)(p_2)$, en l'estadi $X\times A$: n'hi ha prou, doncs, de comparar
+els valors després de canviar d'estadi per $s=p_1$ i avaluar en $a=p_2$. Fem
+el càlcul per a un estadi i un element qualssevol. Per la definició de
+$\mathrm{comp}$ i el teorema \ref{teo:noms},
+\[
+\mathrm{comp}(\ulcorner\id_B\urcorner,u)(a)=\ulcorner\id_B\urcorner(u(a))=u(a) .
+\]
+És la regla de neutralitat del capítol \ref{cap:fletxes}, ara com una igualtat
+entre elements de $B^A$.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}[Transferència]
+El preu d'una entrada depèn del dia de la setmana i de l'edat. Escriviu-ho com
+una aplicació de dues variables, i digueu què és la seva transposada si la
+llegim \enquote{per dies}. I si la llegim \enquote{per edats}? Què hem de fer
+abans de transposar, en aquest segon cas?
+\end{exercici}
+
+\begin{exercici}[Transferència]
+Una taula de multiplicar és una aplicació $\N\times\N\to\N$. Què és
+\enquote{la taula del $7$}, en el llenguatge d'aquest capítol?
+\end{exercici}
+
+\begin{exercici}
+Calculeu la transposada de la disjunció,
+${\lor}\colon\Dos\times\Dos\to\Dos$, i la del condicional. A quins noms envien
+$\Vv$ i $\Ff$?
+\end{exercici}
+
+\begin{exercici}
+Demostreu que la transposada de l'avaluació
+$\mathrm{ev}\colon B^A\times A\to B$ és la identitat de $B^A$.
+\end{exercici}
+
+\begin{exercici}
+Sigui $g\colon B\to B'$. Construïu una aplicació $g^A\colon B^A\to B'^A$ que
+\enquote{compon amb $g$}, i comproveu que
+$g^A\circ\ulcorner f\urcorner=\ulcorner g\circ f\urcorner$.
+\emph{Indicació:} és la transposada de $g\circ\mathrm{ev}$.
+\end{exercici}
+
+\begin{exercici}\label{exr:exp-producte}
+Demostreu que $(B\times C)^A\cong B^A\times C^A$. \emph{Indicació:} una
+aplicació $h\colon X\times A\to B\times C$ és una parella $\parell{h_1}{h_2}$;
+proveu que $B^A\times C^A$, amb l'avaluació
+$\parell{\mathrm{ev}\circ(\pi_1\times\id_A)}{\mathrm{ev}\circ(\pi_2\times\id_A)}$,
+compleix la definició.
+\end{exercici}
+
+\begin{exercici}\label{exr:exp-exp}
+Demostreu que $(B^A)^C\cong B^{A\times C}$. \emph{Indicació:} una aplicació
+$X\times C\to B^A$ correspon a una aplicació $(X\times C)\times A\to B$, i
+$(X\times C)\times A\cong X\times(A\times C)$. Què diu, amb taules de tres
+entrades?
+\end{exercici}
+
+\begin{exercici}
+Sigui $A$ un conjunt amb algun element global. Demostreu que
+$\Zero^A\cong\Zero$. Què passa si $A=\Zero$?
+\end{exercici}
+
+\begin{exercici}
+Feu servir les lleis d'aquest capítol per comptar: (a) els elements globals
+de $\Dos^{\Dos\times\Dos}$; (b) les aplicacions d'un conjunt de tres elements
+a $\Dos$; (c) les aplicacions de $\Dos$ a un conjunt de tres elements.
+Compareu (a) amb el corol·lari \ref{cor:setze}.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que si $f\colon A\to B$ és un monomorfisme, aleshores
+$\ulcorner f\urcorner\neq\ulcorner g\urcorner$ per a tota $g\neq f$. És una
+propietat dels monomorfismes, o de totes les aplicacions?
+\end{exercici}
+
+\begin{exercici}
+Escriviu l'associativitat de la composició com una igualtat entre dues
+aplicacions $D^C\times C^B\times B^A\to D^A$ construïdes amb
+$\mathrm{comp}$, i comproveu-la avaluant en elements.
+\end{exercici}
+
+\begin{exercici}
+Expliqueu amb les vostres paraules la diferència entre aquestes tres coses:
+una aplicació $f\colon A\to B$; el seu nom $\ulcorner f\urcorner$; i un
+element de $B^A$ en un estadi $X$. Poseu-ne un exemple de cada amb l'horari.
+\end{exercici}

@@ -1,0 +1,13 @@
+# Fitxers auxiliars de LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.xdv
+*.synctex.gz
+*.synctex(busy)
+monografia/main.pdf

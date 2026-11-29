@@ -1,0 +1,696 @@
+\chapter{Parts}
+\label{cap:monos}
+
+Tenim les fletxes i tenim els elements. Ens falta una de les idees més
+quotidianes de totes: la de \emph{part}. Els alumnes que fan bàsquet són una
+part de la classe; el llapis i la goma són una part del que hi ha a la bossa
+de l'Anna.
+
+La teoria clàssica ho diu amb la pertinença: una part d'un conjunt és un
+conjunt format per \emph{alguns} dels seus elements. Nosaltres no podem
+dir-ho així. Un conjunt no té res \enquote{a dins}, i per tant tampoc no
+podem triar-ne \enquote{alguns}. Com sempre, haurem de respondre amb
+fletxes, i en tindrem prou amb dues eines que ja hem fet servir sense
+posar-los nom: \emph{cancel·lar} una fletxa i \emph{fer passar} una fletxa per
+una altra.
+
+\section{Monomorfismes i epimorfismes}
+
+Tot aquest capítol val en qualsevol món de fletxes. Per això hi parlarem de
+\emph{fletxes} i d'\emph{objectes}; en el món de les aplicacions, les fletxes són
+les aplicacions i els objectes són els conjunts, i només l'última secció en
+parla expressament.
+
+Comencem per una pregunta sobre les fletxes. Una fletxa $f\colon A\to B$
+transforma elements de $A$ en elements de $B$. Pot passar que dos elements
+diferents de $A$ donin el mateix element de $B$? Si passa, diem que $f$ els
+\emph{confon}.
+\begin{itemize}
+\item \emph{Entre bosses.} La correspondència que assigna la poma tant al
+llapis com a la goma confon aquestes dues coses. L'aparellament del capítol
+\ref{cap:fletxes}, en canvi, no confon res.
+\item \emph{Al teclat.} Esborrar confon: si abans hem escrit una \emph{a}, o si
+abans hem escrit una \emph{b}, després d'esborrar som al mateix lloc. Escriure
+una \emph{a} no confon: si dues accions, seguides d'escriure una \emph{a},
+fan el mateix, és que ja feien el mateix.
+\end{itemize}
+Les fletxes que no confonen tenen un nom.
+
+\begin{definicio}
+Una fletxa $m\colon A\to B$ és un \textbf{monomorfisme} si, per a tot estadi
+$X$ i tots dos elements $u,v\in_X A$,
+\[
+m\circ u=m\circ v\quad\Longrightarrow\quad u=v .
+\]
+Diem també que $m$ \emph{es pot cancel·lar per l'esquerra}, i ho indiquem amb
+una fletxa amb cua: $m\colon A\monoto B$.
+\end{definicio}
+\[
+\begin{tikzcd}
+X \arrow[r,shift left,"u"] \arrow[r,shift right,"v"'] & A \arrow[r,tail,"m"] & B
+\end{tikzcd}
+\]
+En el dibuix: si els dos camins de $X$ a $B$ són iguals, les dues fletxes de
+$X$ a $A$ ja ho eren. Dit a l'inrevés, que és com s'entén millor: si $u$ i $v$
+són diferents, $m\circ u$ i $m\circ v$ també. Un monomorfisme no confon mai dos
+elements, sigui quin sigui l'estadi.
+
+\begin{exemple}[Monomorfismes en els quatre mons]\label{ex:monos-mons}
+\begin{itemize}
+\item \emph{Primer metro.} Tots els trajectes són monomorfismes: dos trajectes
+amb la mateixa sortida i la mateixa arribada ja són el mateix.
+\item \emph{Metro amb recorreguts.} També tots: si dos recorreguts, allargats
+amb un mateix tram, són el mateix recorregut, és que ja ho eren.
+\item \emph{Teclat.} Escriure una \emph{a} és un monomorfisme. Esborrar no ho
+és: $e\circ a=e\circ b$, i en canvi $a\neq b$.
+\item \emph{Bosses.} Són les correspondències que no envien dues coses
+diferents de la bossa de sortida a una mateixa cosa de la bossa d'arribada.
+\end{itemize}
+\end{exemple}
+
+\subsection*{El dual: els epimorfismes}
+
+La definició de monomorfisme només parla de fletxes i de composició. Té, per
+tant, una definició dual, que s'obté girant totes les fletxes.
+
+\begin{definicio}
+Una fletxa $e\colon A\to B$ és un \textbf{epimorfisme} si, per a tot objecte
+$Y$ i totes dues fletxes $u,v\colon B\to Y$,
+\[
+u\circ e=v\circ e\quad\Longrightarrow\quad u=v .
+\]
+Diem també que $e$ \emph{es pot cancel·lar per la dreta}, i ho indiquem amb una
+fletxa de dues puntes: $e\colon A\epito B$.
+\end{definicio}
+\[
+\begin{tikzcd}
+A \arrow[r,two heads,"e"] & B \arrow[r,shift left,"u"] \arrow[r,shift right,"v"'] & Y
+\end{tikzcd}
+\]
+
+Què vol dir? Recordeu el capítol \ref{cap:punts}. Per saber si dues fletxes
+$u$ i $v$ que surten de $B$ són iguals, els posàvem un testimoni al davant: una
+fletxa que arriba a $B$. Un testimoni podia no distingir-les. Doncs bé: un
+epimorfisme és un \emph{testimoni que ho distingeix tot}. Si $u$ i $v$ són
+diferents, $u\circ e$ i $v\circ e$ també. La identitat era el testimoni que ho
+veia tot; els epimorfismes són tots els que fan la mateixa feina.
+
+\begin{exemple}[Epimorfismes en els quatre mons]\label{ex:epis-mons}
+\begin{itemize}
+\item \emph{Teclat.} Escriure una \emph{a} \emph{no} és un epimorfisme, i ja ho
+sabíem: era el testimoni que no distingia \enquote{esborrar i escriure una
+\emph{a}} de \enquote{no fer res}. Amb símbols, $(a\circ e)\circ a=\id\circ a$,
+però $a\circ e\neq\id$. Esborrar, en canvi, sí que és un epimorfisme (ho
+demostrarem de seguida).
+\item \emph{Els dos metros.} Tots els trajectes són epimorfismes, pel mateix
+motiu que són monomorfismes.
+\item \emph{Bosses.} Són les correspondències en què cap cosa de la bossa
+d'arribada no es queda sense rebre'n cap. Si la moneda no rep res, dues
+correspondències que només es diferencien en el que fan amb la moneda no es
+poden distingir.
+\end{itemize}
+\end{exemple}
+
+Al teclat, doncs, escriure una \emph{a} és un monomorfisme i no un epimorfisme,
+i esborrar és un epimorfisme i no un monomorfisme. Són dues propietats
+diferents.
+
+I una fletxa que sigui les dues coses alhora? Podríem pensar que és un
+isomorfisme. El metro amb recorreguts ens diu que no: allà tots els trajectes
+són monomorfismes i epimorfismes, i cap no es pot desfer, tret dels de no
+moure's.
+
+\begin{definicio}
+Una fletxa és un \textbf{bimorfisme} si és alhora un monomorfisme i un
+epimorfisme.
+\end{definicio}
+
+Tot isomorfisme és un bimorfisme, com veurem ara mateix. Que en el món de les
+aplicacions el recíproc també sigui cert no ho podem demostrar encara, i fins que
+no ho fem no confondrem les dues nocions.
+
+\subsection*{Propietats bàsiques}
+
+Totes les propietats d'aquesta secció es demostren només amb les regles del
+joc. Per tant, valen en qualsevol món de fletxes, i cada enunciat sobre
+monomorfismes en dona un altre sobre epimorfismes, girant les fletxes.
+Demostrarem amb detall la meitat dels monomorfismes; la dels epimorfismes és
+la mateixa demostració amb les fletxes girades, i en fem una de mostra.
+
+\begin{proposicio}\label{prop:id-mono}
+Tota identitat és un monomorfisme i un epimorfisme.
+\end{proposicio}
+
+\begin{prova}
+Si $\id_A\circ u=\id_A\circ v$, la neutralitat dona $u=v$. Si
+$u\circ\id_A=v\circ\id_A$, també.
+\end{prova}
+
+\begin{proposicio}[Composició]\label{prop:comp-mono}
+La composició de dos monomorfismes és un monomorfisme, i la de dos
+epimorfismes, un epimorfisme.
+\end{proposicio}
+
+\begin{prova}
+Siguin $m\colon A\monoto B$ i $n\colon B\monoto C$, i suposem que
+$(n\circ m)\circ u=(n\circ m)\circ v$. Per l'associativitat,
+$n\circ(m\circ u)=n\circ(m\circ v)$. Com que $n$ és un monomorfisme,
+$m\circ u=m\circ v$; i com que $m$ també ho és, $u=v$.
+
+Vegem ara la demostració dual. Siguin $e\colon A\epito B$ i $d\colon B\epito C$,
+i suposem que $u\circ(d\circ e)=v\circ(d\circ e)$. Per l'associativitat,
+$(u\circ d)\circ e=(v\circ d)\circ e$. Com que $e$ és un epimorfisme,
+$u\circ d=v\circ d$; i com que $d$ també ho és, $u=v$.
+\end{prova}
+
+\begin{proposicio}[Cancel·lació]\label{prop:cancel-mono}
+Siguin $f\colon A\to B$ i $g\colon B\to C$. Si $g\circ f$ és un monomorfisme,
+$f$ també ho és. Si $g\circ f$ és un epimorfisme, $g$ també ho és.
+\end{proposicio}
+
+\begin{prova}
+Si $f\circ u=f\circ v$, component amb $g$ tenim
+$(g\circ f)\circ u=(g\circ f)\circ v$, i com que $g\circ f$ és un monomorfisme,
+$u=v$. La segona afirmació és la dual.
+\end{prova}
+
+\begin{proposicio}\label{prop:seccio-mono}
+Tota fletxa que té retracció és un monomorfisme, i tota fletxa que té
+secció és un epimorfisme. En particular, tot isomorfisme és un bimorfisme.
+\end{proposicio}
+
+\begin{prova}
+Suposem que $r\circ s=\id_A$. La identitat és un monomorfisme i un epimorfisme
+(proposició \ref{prop:id-mono}). Per la proposició \ref{prop:cancel-mono},
+aplicada a la composició $r\circ s$, la primera, $s$, és un monomorfisme, i la
+segona, $r$, és un epimorfisme. Un isomorfisme té secció i retracció alhora: la
+seva inversa.
+\end{prova}
+
+Ara queda demostrat el que dèiem del teclat. Com que $e\circ a=\id$, escriure
+una \emph{a} té retracció, i és un monomorfisme; esborrar té secció, i és un
+epimorfisme.
+
+\begin{observacio}[Tenir secció és més que ser epimorfisme]
+Al capítol \ref{cap:punts} vam veure que una fletxa $f\colon A\to B$ té
+secció exactament quan tot element de $B$, en qualsevol estadi, és el valor
+d'algun element de $A$ (exercici resolt \ref{exr:seccio-elements}). Acabem de
+veure que, llavors, $f$ és un epimorfisme. I a l'inrevés? Tot epimorfisme té
+secció? Al metro amb recorreguts no: tots els trajectes són epimorfismes, i
+només en tenen els de no moure's. En
+el món de les aplicacions, la resposta no es pot deduir dels axiomes que tenim. En
+els conjunts de sempre, afirmar que tota aplicació exhaustiva té una secció és
+una de les formes d'un axioma famós, l'axioma d'elecció, del qual parlarem al
+capítol \ref{cap:axiomes}.
+\end{observacio}
+
+\section{Què és una part}
+
+Tornem a la pregunta del principi. Volem dir, amb fletxes, que el llapis i la
+goma són una part del que hi ha a la bossa de l'Anna.
+
+Agafem un estoig amb dues coses. Per si sol, l'estoig no és una part de res: és
+un altre conjunt, i un conjunt no és \enquote{a dins} d'un altre. Per
+relacionar-lo amb la bossa de l'Anna ens cal una fletxa, de l'estoig a la
+bossa, que digui quina cosa de la bossa és cada cosa de l'estoig. I no val
+qualsevol fletxa: si les dues coses de l'estoig anessin a parar al llapis,
+l'estoig no ens mostraria dues coses de la bossa. La fletxa no ha de confondre:
+ha de ser un monomorfisme.
+
+\begin{definicio}
+En un món de fletxes, una \textbf{part} d'un objecte $A$ és un monomorfisme
+amb codomini $A$. Si el seu domini és $S$, ho escrivim amb una fletxa amb
+ganxo:
+\[
+m\colon S\hookrightarrow A .
+\]
+\end{definicio}
+
+L'objecte $S$ és el domini de la part, i $m$ diu com $S$ està situat en $A$.
+
+\begin{ideaclau}
+\textbf{Una part no és un objecte: és una fletxa.} El mateix estoig, amb les
+mateixes dues coses, pot ser \enquote{el llapis i la goma} de la bossa de
+l'Anna, o bé \enquote{la goma i la clau}. L'estoig és el mateix; el que canvia
+és la fletxa. La part és la manera d'entrar-hi.
+\end{ideaclau}
+
+\begin{exemple}[Parts de la classe]\label{ex:parts-classe}
+Sigui $C$ la classe. La llista de l'equip de bàsquet és un conjunt $B$, amb un
+nom a cada línia. Per si sola no és una part de la classe. Ho és l'aplicació
+$b\colon B\hookrightarrow C$ que diu a quin alumne correspon cada nom, i que
+no confon dos noms de la llista. De la mateixa manera, la llista dels alumnes
+que fan algun esport dona una altra part, $s\colon S\hookrightarrow C$.
+\end{exemple}
+
+\begin{exemple}[La part total i els elements globals]\label{ex:parts-extremes}
+La identitat $\id_A\colon A\hookrightarrow A$ és un monomorfisme, i per tant
+una part de $A$: la \emph{part total}. En el món de les aplicacions, cada element global $x\colon\Un\to A$
+és també una part de $A$. En efecte, si $x\circ u=x\circ v$ amb
+$u,v\colon X\to\Un$, aleshores $u=v$, perquè de $X$ a $\Un$ només hi ha una
+aplicació.
+\end{exemple}
+
+\section{Inclusió}
+
+Els alumnes que fan bàsquet fan algun esport. La part del bàsquet està
+\emph{inclosa} en la de l'esport. Com es diu amb fletxes? Cada nom de la llista
+de bàsquet ha de ser també a la llista d'esport: hi ha d'haver una aplicació
+de l'una a l'altra, compatible amb les dues parts.
+
+\begin{definicio}
+Siguin $m\colon S\hookrightarrow A$ i $n\colon T\hookrightarrow A$ dues parts
+del mateix objecte $A$. Diem que $m$ està \textbf{inclosa} en $n$, i ho
+escrivim $m\subseteq_A n$, si $m$ \emph{passa per} $n$: si hi ha una fletxa
+$k\colon S\to T$ tal que
+\[
+m=n\circ k .
+\]
+\end{definicio}
+\[
+\begin{tikzcd}
+S \arrow[rr,dashed,"k"] \arrow[rd,hook,"m"'] & & T \arrow[ld,hook',"n"]\\
+& A
+\end{tikzcd}
+\]
+D'una fletxa $k$ així en direm un \textbf{testimoni} de la inclusió. Quan
+una fletxa és igual a una composició, com aquí $m=n\circ k$, diem que s'ha
+\textbf{factoritzat}.
+
+\begin{proposicio}[Unicitat del testimoni]\label{prop:testimoni-incl}
+Si $m\subseteq_A n$, el testimoni $k$ és únic, i és un monomorfisme.
+\end{proposicio}
+
+\begin{prova}
+Si $m=n\circ k=n\circ k'$, com que $n$ és un monomorfisme, $k=k'$. I $k$ és un
+monomorfisme per la proposició \ref{prop:cancel-mono}, perquè la composició
+$n\circ k=m$ ho és.
+\end{prova}
+
+\begin{proposicio}\label{prop:incl-ordre}
+Per a parts $m$, $n$ i $p$ d'un mateix objecte $A$:
+\begin{enumerate}
+\item $m\subseteq_A m$;
+\item si $m\subseteq_A n$ i $n\subseteq_A p$, aleshores $m\subseteq_A p$;
+\item $m\subseteq_A\id_A$: tota part està inclosa en la part total.
+\end{enumerate}
+\end{proposicio}
+
+\begin{prova}
+(1) El testimoni és la identitat del domini de $m$. (2) Si $m=n\circ k$ i
+$n=p\circ l$, aleshores $m=p\circ(l\circ k)$. (3) $m=\id_A\circ m$: el
+testimoni és $m$ mateixa.
+\end{prova}
+
+\section{Pertinença}
+
+La inclusió compara dues parts. Ara volem comparar un element amb una part: dir
+que el delegat fa bàsquet, o que tots els alumnes han triat una cosa per
+escriure. L'eina és la mateixa, fer passar una fletxa per una altra.
+
+\begin{definicio}
+Sigui $m\colon S\hookrightarrow A$ una part de $A$ i sigui $x\in_X A$ un
+element de $A$. Diem que $x$ \textbf{pertany} a $m$, i ho escrivim
+$x\in_X m$, si $x$ passa per $m$: si hi ha una fletxa $\bar x\colon X\to S$
+tal que
+\[
+x=m\circ\bar x .
+\]
+\end{definicio}
+\[
+\begin{tikzcd}
+X \arrow[rr,dashed,"\bar x"] \arrow[rd,"x"'] & & S \arrow[ld,hook',"m"]\\
+& A
+\end{tikzcd}
+\]
+De $\bar x$ en diem també el testimoni de la pertinença, i és únic: si
+$x=m\circ\bar x=m\circ\bar x'$, com que $m$ és un monomorfisme,
+$\bar x=\bar x'$.
+
+\begin{exemple}\label{ex:pertinenca}
+\begin{itemize}
+\item \emph{Un element global.} El delegat és un element global de la classe,
+$d\colon\Un\to C$. Que $d$ pertanyi a la part del bàsquet,
+$b\colon B\hookrightarrow C$, vol dir que hi ha una línia de la llista,
+$\bar d\colon\Un\to B$, que és la seva: $d=b\circ\bar d$.
+\item \emph{Un element en un altre estadi.} La classe tria coses de la bossa
+de l'Anna: és un element $x$ de la bossa en l'estadi \enquote{la classe}. Sigui
+$m$ la part \enquote{el llapis i la goma}. Que $x$ pertanyi a $m$ vol dir que
+\emph{tots} els alumnes han triat el llapis o la goma. Si un de sol tria la
+clau, $x$ no pertany a $m$.
+\end{itemize}
+\end{exemple}
+
+\begin{observacio}[Dues notacions que lliguen]
+Al capítol \ref{cap:punts} vam escriure $x\in_X A$ per dir que $x$ és un
+element del conjunt $A$. Ara escrivim $x\in_X m$ per dir que pertany a una
+part. Les dues notacions no es contradiuen: ser un element de $A$ és el mateix
+que pertànyer a la part total, perquè $x=\id_A\circ x$.
+\end{observacio}
+
+\begin{ideaclau}
+La pertinença no és una noció de partida, com en la teoria clàssica. És una
+propietat definida amb la composició: \emph{pertànyer a una part és passar
+per ella}.
+\end{ideaclau}
+
+\subsection*{La inclusió es llegeix per pertinença}
+
+Tenim dues nocions, la inclusió i la pertinença, definides de la mateixa
+manera. El teorema següent diu com estan lligades, i és el que dona unitat a
+tot el capítol.
+
+\begin{teorema}[Inclusió i pertinença]\label{teo:incl-pert}
+Siguin $m\colon S\hookrightarrow A$ i $n\colon T\hookrightarrow A$ dues parts
+de $A$. Aleshores $m\subseteq_A n$ si i només si, per a tot estadi $X$ i tot
+element $x\in_X A$,
+\[
+x\in_X m\quad\Longrightarrow\quad x\in_X n .
+\]
+\end{teorema}
+
+\begin{prova}
+Suposem que $m\subseteq_A n$, amb testimoni $k$: $m=n\circ k$. Si $x\in_X m$,
+amb testimoni $\bar x$, tenim
+\[
+x=m\circ\bar x=(n\circ k)\circ\bar x=n\circ(k\circ\bar x),
+\]
+i per tant $x\in_X n$, amb testimoni $k\circ\bar x$:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+X \arrow[r,dashed,"\bar x"] \arrow[rd,"x"'] & S \arrow[r,dashed,"k"] \arrow[d,hook,"m"] & T \arrow[ld,hook',"n"]\\
+& A
+\end{tikzcd}
+\]
+
+Recíprocament, suposem que tot element que pertany a $m$ pertany a $n$. Triem
+bé l'element: prenem l'estadi $S$ i l'element $m\in_S A$, que és la part
+mateixa. Aquest element pertany a $m$, amb testimoni $\id_S$, perquè
+$m=m\circ\id_S$. Per hipòtesi, pertany també a $n$: hi ha
+$k\colon S\to T$ amb $m=n\circ k$. Això és, exactament, $m\subseteq_A n$.
+\end{prova}
+
+En la teoria clàssica, \enquote{tot element de la primera és element de la
+segona} és la \emph{definició} d'inclusió. Aquí la inclusió es defineix amb
+una sola fletxa, i la frase clàssica és un teorema, sempre que mirem els
+elements de tots els estadis.
+
+\section{Parts equivalents}
+
+La llista de l'equip de bàsquet es pot escriure per ordre alfabètic o per
+número de dorsal. Són dos conjunts de línies diferents, i dues aplicacions
+diferents cap a la classe. I tanmateix tothom diria que és \emph{la mateixa
+part} de la classe. Ho hem de poder dir.
+
+\begin{definicio}
+Dues parts $m$ i $n$ de $A$ són \textbf{equivalents}, i ho escrivim
+$m\equiv_A n$, si cadascuna està inclosa en l'altra:
+$m\subseteq_A n$ i $n\subseteq_A m$.
+\end{definicio}
+
+\begin{teorema}\label{teo:parts-equiv}
+Siguin $m\colon S\hookrightarrow A$ i $n\colon T\hookrightarrow A$ dues parts de
+$A$. Aleshores $m\equiv_A n$ si i només si hi ha un isomorfisme
+$k\colon S\to T$ tal que $m=n\circ k$. Aquest isomorfisme és únic.
+\end{teorema}
+\[
+\begin{tikzcd}
+S \arrow[rr,shift left,"k"] \arrow[rd,hook,"m"'] & & T \arrow[ll,shift left,"t"] \arrow[ld,hook',"n"]\\
+& A
+\end{tikzcd}
+\]
+
+\begin{prova}
+Suposem que $m\equiv_A n$, amb testimonis $k\colon S\to T$ i $t\colon T\to S$:
+$m=n\circ k$ i $n=m\circ t$. Aleshores
+\[
+n\circ(k\circ t)=(n\circ k)\circ t=m\circ t=n=n\circ\id_T ,
+\]
+i com que $n$ és un monomorfisme, $k\circ t=\id_T$. De la mateixa manera,
+$m\circ(t\circ k)=n\circ k=m=m\circ\id_S$, i com que $m$ és un monomorfisme,
+$t\circ k=\id_S$. Per tant, $k$ és un isomorfisme, amb inversa $t$. És únic
+per la proposició \ref{prop:testimoni-incl}.
+
+Recíprocament, si $k$ és un isomorfisme i $m=n\circ k$, tenim $m\subseteq_A n$;
+i com que $n=m\circ k^{-1}$, també $n\subseteq_A m$.
+\end{prova}
+
+Amb les dues llistes de l'equip, l'isomorfisme $k$ és el que diu a quina línia
+de la llista per dorsals correspon cada línia de la llista alfabètica.
+
+\begin{corollari}\label{cor:equiv-relacio}
+Per a parts $m$, $n$ i $p$ d'un mateix objecte $A$: $m\equiv_A m$; si
+$m\equiv_A n$, aleshores $n\equiv_A m$; i si $m\equiv_A n$ i $n\equiv_A p$,
+aleshores $m\equiv_A p$.
+\end{corollari}
+
+\begin{prova}
+Les dues primeres surten de la definició i de $m\subseteq_A m$. La tercera, de
+la transitivitat de la inclusió (proposició \ref{prop:incl-ordre}), aplicada
+en els dos sentits.
+\end{prova}
+
+\begin{corollari}[Dues parts amb els mateixos elements]\label{cor:equiv-elements}
+Dues parts $m$ i $n$ de $A$ són equivalents si i només si tenen els mateixos
+elements: per a tot estadi $X$ i tot $x\in_X A$, $x\in_X m$ si i només si
+$x\in_X n$.
+\end{corollari}
+
+\begin{prova}
+És el teorema \ref{teo:incl-pert}, aplicat a $m\subseteq_A n$ i a
+$n\subseteq_A m$.
+\end{prova}
+
+Fixeu-vos que les propietats d'una part que hem estudiat no canvien quan la
+substituïm per una d'equivalent: si $m\equiv_A m'$, aleshores $m\subseteq_A n$
+si i només si $m'\subseteq_A n$, i $x\in_X m$ si i només si $x\in_X m'$. Per
+això, a la pràctica, treballarem amb una part concreta sense preocupar-nos de
+quina de les equivalents hem triat.
+
+Podem recollir ara tot el que sabem de la inclusió.
+
+\begin{proposicio}[Les parts, ordenades per inclusió]\label{prop:parts-ordre}
+Entre les parts d'un objecte $A$, la inclusió compleix:
+\begin{enumerate}
+\item $m\subseteq_A m$;
+\item si $m\subseteq_A n$ i $n\subseteq_A p$, aleshores $m\subseteq_A p$;
+\item si $m\subseteq_A n$ i $n\subseteq_A m$, aleshores $m\equiv_A n$.
+\end{enumerate}
+\end{proposicio}
+
+\begin{prova}
+Les dues primeres són la proposició \ref{prop:incl-ordre}, i la tercera és la
+definició de parts equivalents.
+\end{prova}
+
+Convé distingir dos nivells. Entre els monomorfismes que arriben a $A$, la
+inclusió és reflexiva i transitiva: d'una relació així se'n diu un
+\emph{preordre}. No és més que això, perquè dues parts que s'inclouen
+mútuament són equivalents, $m\equiv_A n$, però no necessàriament iguals com a
+fletxes. Quan considerem equivalents dues representacions que s'inclouen
+mútuament, la inclusió determina un \emph{ordre parcial} entre les parts
+llevat d'equivalència. Hem obtingut aquesta estructura sense necessitat de
+construir un conjunt de parts.
+
+\section{Lectura clàssica: els subconjunts}
+
+Com es retroba, aquí, el subconjunt de la teoria clàssica?
+
+En la teoria clàssica, un subconjunt de $A$ és un conjunt format per alguns
+dels elements de $A$, i dos subconjunts són iguals quan tenen els mateixos
+elements. Aquí, el paper del subconjunt el fa una part \emph{llevat
+d'equivalència}: allò que tenen en comú totes les parts equivalents entre
+elles. Pel corol·lari \ref{cor:equiv-elements}, dues parts són equivalents
+exactament quan tenen els mateixos elements, que és el que la teoria clàssica
+demana, amb la diferència que aquí mirem els elements de tots els estadis.
+
+En els conjunts de sempre, la correspondència es veu en els dos sentits. Si
+$U$ és un subconjunt de $A$, l'aplicació $i_U\colon U\hookrightarrow A$ que
+envia cada element de $U$ a ell mateix és un monomorfisme: és la part que
+representa $U$. I si $m\colon S\hookrightarrow A$ és una part qualsevol, els
+valors de $m$ formen un subconjunt de $A$, i $m$ aparella $S$ amb aquest
+subconjunt; per tant, $m$ és equivalent a la part que el representa. Cada part
+és, doncs, equivalent a la d'un subconjunt, i dues parts són equivalents
+exactament quan donen el mateix subconjunt. Aquest argument fa servir el que
+sabem dels conjunts de sempre, no els axiomes que portem fins ara.
+
+S'assembla al que passava amb la cardinalitat al capítol \ref{cap:fletxes}.
+Allà, molts conjunts abstractes diferents tenien la mateixa cardinalitat, i
+n'escollíem un com a model. Aquí, moltes parts diferents determinen el mateix subconjunt,
+i treballem amb una d'elles. Però hi ha una diferència important. Dos conjunts
+abstractes amb la mateixa cardinalitat es poden aparellar de moltes maneres, i cap no és
+millor que les altres. Dues parts equivalents, en canvi, s'identifiquen per un
+\emph{únic} isomorfisme compatible amb les seves fletxes cap a $A$ (teorema
+\ref{teo:parts-equiv}): no hi ha res a triar.
+
+També es retroba la noció clàssica d'aplicació \emph{injectiva}: la que no
+envia dos elements diferents al mateix element. Amb la separació global, és el
+mateix que ser un monomorfisme.
+
+\begin{proposicio}\label{prop:mono-injectiva}
+En el món de les aplicacions, una aplicació $m\colon A\to B$ és un monomorfisme si i
+només si no confon elements globals: per a tots dos elements globals $x$ i
+$x'$ de $A$, si $m(x)=m(x')$, aleshores $x=x'$.
+\end{proposicio}
+
+\begin{prova}
+Si $m$ és un monomorfisme, no confon elements de cap estadi, i en particular
+de l'estadi $\Un$. Recíprocament, suposem que $m$ no confon elements globals, i
+siguin $u,v\in_X A$ amb $m\circ u=m\circ v$. Per a tot element global $x$ de
+$X$, tenim $m\circ(u\circ x)=m\circ(v\circ x)$, i $u\circ x$ i $v\circ x$ són
+elements globals de $A$; per tant, $u\circ x=v\circ x$. Per la separació
+global, $u=v$.
+\end{prova}
+
+Per als epimorfismes, la noció clàssica corresponent és la d'aplicació
+\emph{exhaustiva}: aquella en què tot element global de $B$ és el valor
+d'algun element global de $A$. Que en el món de les aplicacions sigui el mateix que
+ser un epimorfisme no es pot demostrar encara amb els axiomes que tenim, i ho
+deixem per al capítol \ref{cap:veritat} (proposició
+\ref{prop:epi-exhaustiva}).
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+Siguin $f\colon A\to B$ i $g\colon B\to C$. La proposició
+\ref{prop:cancel-mono} diu que si $g\circ f$ és un monomorfisme, $f$ també ho
+és. Ho ha de ser $g$?
+\end{exercici}
+
+\begin{solucio}
+No. Al teclat, $e\circ a=\id$ és un monomorfisme, i la segona, $e$, no ho és,
+perquè $e\circ a=e\circ b$ amb $a\neq b$. Dualment, $e\circ a$ és un
+epimorfisme i la primera, $a$, no ho és.
+\end{solucio}
+
+\begin{exercici}\label{exr:mono-seccio-iso}
+Demostreu que un monomorfisme que té secció és un isomorfisme.
+\end{exercici}
+
+\begin{solucio}
+Sigui $m\colon A\monoto B$ amb $m\circ s=\id_B$. Volem veure que també
+$s\circ m=\id_A$. Tenim
+\[
+m\circ(s\circ m)=(m\circ s)\circ m=\id_B\circ m=m=m\circ\id_A ,
+\]
+i com que $m$ és un monomorfisme, $s\circ m=\id_A$. És el mateix argument que
+al teorema \ref{teo:iso-elements}: allà la unicitat feia la feina que aquí fa
+la cancel·lació.
+\end{solucio}
+
+\begin{exercici}
+Sigui $m\colon S\hookrightarrow A$ una part de $A$. Demostreu que
+$m\equiv_A\id_A$ si i només si $m$ és un isomorfisme.
+\end{exercici}
+
+\begin{solucio}
+Sempre tenim $m\subseteq_A\id_A$ (proposició \ref{prop:incl-ordre}). Per tant,
+$m\equiv_A\id_A$ vol dir $\id_A\subseteq_A m$: que hi ha $k\colon A\to S$ amb
+$\id_A=m\circ k$, és a dir, que $m$ té secció. Per l'exercici
+\ref{exr:mono-seccio-iso}, un monomorfisme amb secció és un isomorfisme. I si
+$m$ és un isomorfisme, té secció. Una part és, doncs, equivalent a la part
+total exactament quan és un isomorfisme.
+\end{solucio}
+
+\begin{exercici}
+Siguin $x$ i $y$ dos elements globals de $A$, mirats com a parts (exemple
+\ref{ex:parts-extremes}). Demostreu que $x\subseteq_A y$ si i només si $x=y$.
+\end{exercici}
+
+\begin{solucio}
+$x\subseteq_A y$ vol dir que hi ha $k\colon\Un\to\Un$ amb $x=y\circ k$. L'única
+aplicació $\Un\to\Un$ és la identitat, i per tant $x=y$. Recíprocament, si
+$x=y$, el testimoni és $\id_\Un$.
+\end{solucio}
+
+\begin{exercici}[Canvi d'estadi]
+Sigui $m$ una part de $A$ i $x\in_X m$. Demostreu que, per a tota aplicació
+$u\colon Y\to X$, l'element $x\circ u$ pertany a $m$ en l'estadi $Y$.
+\end{exercici}
+
+\begin{solucio}
+Si $x=m\circ\bar x$, aleshores $x\circ u=m\circ(\bar x\circ u)$: el testimoni
+és $\bar x\circ u$. Amb la classe i la bossa de l'Anna: si tots els alumnes han
+triat una cosa per escriure, els d'un grup qualsevol de la classe també.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}
+Escriviu amb detall la demostració dual de la proposició
+\ref{prop:cancel-mono}: si $g\circ f$ és un epimorfisme, $g$ també ho és.
+\end{exercici}
+
+\begin{exercici}
+Al teclat, és un monomorfisme l'acció $a\circ a$? I l'acció $a\circ e$? És un
+epimorfisme l'acció $e\circ e$?
+\end{exercici}
+
+\begin{exercici}
+Demostreu que un epimorfisme que té retracció és un isomorfisme. Quina relació
+té aquest enunciat amb l'exercici resolt \ref{exr:mono-seccio-iso}?
+\end{exercici}
+
+\begin{exercici}
+Sigui $f\colon A\to B$ un monomorfisme i $m\colon S\hookrightarrow A$ una part
+de $A$. Demostreu que $f\circ m$ és una part de $B$, i que si
+$m\subseteq_A n$, aleshores $f\circ m\subseteq_B f\circ n$.
+\end{exercici}
+
+\begin{exercici}
+La bossa de l'Anna té tres coses i l'estoig en té dues. Quants monomorfismes
+hi ha de l'estoig a la bossa? Quantes parts donen, llevat d'equivalència?
+\end{exercici}
+
+\begin{exercici}
+Sigui $m\colon S\hookrightarrow A$ una part. Quins elements de $A$ en l'estadi
+$S$ pertanyen a $m$? Comproveu que la part $m$ mateixa n'és un, i digueu quin
+és el seu testimoni.
+\end{exercici}
+
+\begin{exercici}
+Siguin $m$ i $n$ parts de $A$, i suposem que tot element \emph{global} de $A$
+que pertany a $m$ pertany a $n$. Expliqueu per què, amb els axiomes que tenim, comprovar
+la pertinença només dels elements globals no permet aplicar directament el
+teorema \ref{teo:incl-pert}.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que si $m\equiv_A m'$, aleshores, per a tota part $n$ de $A$,
+$m\subseteq_A n$ si i només si $m'\subseteq_A n$.
+\end{exercici}
+
+\begin{exercici}
+Al primer metro, quines parts té la parada de Sants? Quines són equivalents
+entre elles?
+\end{exercici}
+
+\begin{exercici}
+Sigui $m\colon S\hookrightarrow A$ una part i $t\colon T\to S$ un isomorfisme.
+Demostreu que $m\circ t$ és una part de $A$ equivalent a $m$.
+\end{exercici}
+
+\subsection*{Problemes de la lectura clàssica}
+
+\noindent\emph{Aquests problemes venen dels materials clàssics de batxillerat. Es
+resolen en la lectura clàssica, amb elements globals, i fan servir els nombres
+enters, racionals i reals de sempre.}
+
+\begin{exercici}
+Estudieu si són injectives, exhaustives o bijectives:
+(a) $f,g,h\colon\Z\to\Z$, $f(x)=x+2$, $g(x)=4x$, $h(x)=x^2-x$;
+(b) $f,g,h\colon\R\to\R$, $f(x)=e^x$, $g(x)=\dfrac1{1+x^2}$, $h(x)=\cos x$.
+\end{exercici}
+
+\begin{exercici}
+Siguin $f\colon\R\to\R$, $f(x)=e^x$, i $g\colon[0,+\infty)\to\R$,
+$g(x)=\sqrt x$. (a) Són injectives? Són exhaustives? (b) Canvieu el codomini
+de cada una perquè sigui bijectiva, i expliqueu-ho com una factorització
+$f=i\circ\bar f$ amb $i$ un monomorfisme. (c) Calculeu les inverses de les
+noves aplicacions.
+\resposta{(a) Totes dues són injectives i no exhaustives. (b)
+$\bar f\colon\R\to(0,+\infty)$ i $\bar g\colon[0,+\infty)\to[0,+\infty)$. (c)
+$\ln$ i $y\mapsto y^2$.}
+\end{exercici}

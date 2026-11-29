@@ -1,0 +1,140 @@
+\chapter*{Com llegir una demostració}
+\addcontentsline{toc}{chapter}{Com llegir una demostració}
+\markboth{COM LLEGIR UNA DEMOSTRACIÓ}{COM LLEGIR UNA DEMOSTRACIÓ}
+\label{cap:llegir}
+
+Als dos primers capítols ja hem fet unes quantes demostracions. Abans de
+continuar, val la pena aturar-se a mirar-ne quatre amb calma, perquè contenen
+les quatre maneres de raonar que farem servir més sovint. Al capítol
+\ref{cap:demostracions} les recollirem totes amb més detall.
+
+Una demostració no es llegeix com una novel·la. Es llegeix amb llapis i paper,
+fent-se a cada línia tres preguntes:
+\begin{enumerate}
+\item \textbf{Què se suposa i què es vol obtenir?} Cal tenir clares les
+hipòtesis i la tesi abans de començar.
+\item \textbf{Per què és cert aquest pas?} Cada igualtat o afirmació s'ha de
+poder justificar amb un axioma, una definició o un resultat anterior.
+\item \textbf{On s'ha fet servir cada hipòtesi?} Si una hipòtesi no apareix
+enlloc, o bé sobra, o bé la demostració té un forat.
+\end{enumerate}
+
+\section*{1. Calcular amb fletxes: una prova directa}
+
+\emph{Enunciat (teorema \ref{teo:unicitat-inversa}).} Si $g$ i $g'$ són inverses
+de $f\colon A\to B$, aleshores $g=g'$.
+
+\emph{Hipòtesis:} $g\circ f=\id_A$ i $f\circ g'=\id_B$ (de les quatre igualtats
+que diuen que $g$ i $g'$ són inverses, només en farem servir dues).
+\emph{Tesi:} $g=g'$.
+
+\emph{Estratègia:} partim de $g$ i, amb igualtats justificades, arribem a $g'$.
+\[
+g\ \overset{\text{(a)}}{=}\ g\circ\id_B\ \overset{\text{(b)}}{=}\ g\circ(f\circ g')
+\ \overset{\text{(c)}}{=}\ (g\circ f)\circ g'\ \overset{\text{(d)}}{=}\ \id_A\circ g'
+\ \overset{\text{(e)}}{=}\ g'
+\]
+\begin{itemize}
+\item (a) i (e): axioma de neutralitat.
+\item (b): hipòtesi $f\circ g'=\id_B$, llegida de dreta a esquerra. És el pas
+creatiu: \emph{introduïm} $f$ per poder-la combinar després amb $g$.
+\item (c): associativitat.
+\item (d): hipòtesi $g\circ f=\id_A$.
+\end{itemize}
+\emph{Comprovació:} cada hipòtesi s'ha fet servir una vegada. Fixeu-vos que
+no hem necessitat les altres dues igualtats ($f\circ g=\id_B$ i
+$g'\circ f=\id_A$): el resultat és més fort del que dèiem.
+
+\section*{2. Arribar a una contradicció: una prova per l'absurd}
+
+\emph{Enunciat (teorema \ref{teo:zero-sense-punts}).} No hi ha cap aplicació
+$\Un\to\Zero$.
+
+\emph{Estratègia:} suposem el contrari, que hi ha una aplicació
+$x\colon\Un\to\Zero$, i deduïm una cosa que sabem que és falsa.
+
+\emph{Esquema dels passos:}
+\begin{enumerate}
+\item Hi ha una única aplicació $y\colon\Zero\to\Un$. \emph{(Definició de
+$\Zero$.)}
+\item $x\circ y$ és una aplicació $\Zero\to\Zero$, i de $\Zero$ a $\Zero$ només
+n'hi ha una; per tant, $x\circ y=\id_\Zero$. \emph{(Definició de $\Zero$; aquí
+és on fem servir $x$.)}
+\item $y\circ x$ és una aplicació $\Un\to\Un$, i només n'hi ha una; per tant,
+$y\circ x=\id_\Un$. \emph{(Definició de $\Un$.)}
+\item Per tant, $x$ és un isomorfisme i $\Zero\cong\Un$, cosa que contradiu
+l'axioma de no-degeneració.
+\end{enumerate}
+\emph{Comprovació:} la suposició \enquote{$x$ existeix} es fa servir als passos
+2 i 3, i sense ella no es poden escriure. La contradicció ve d'un axioma, no
+d'un càlcul erroni.
+
+\section*{3. Només n'hi ha una: una prova per unicitat}
+
+\emph{Enunciat (teorema \ref{teo:unicitat-terminal}).} Si $T$ i $T'$ són
+terminals, existeix un únic isomorfisme $T\to T'$.
+
+\emph{Estratègia:} per veure que dues fletxes són iguals, n'hi ha prou de
+saber que van entre els mateixos objectes \emph{i que entre aquests objectes
+només n'hi ha una}. És l'argument que vam descobrir al primer metro.
+\begin{enumerate}
+\item Hi ha una única $u\colon T\to T'$ i una única $v\colon T'\to T$.
+\emph{(Definició de terminal, aplicada a $T'$ i a $T$.)}
+\item $v\circ u$ i $\id_T$ són totes dues fletxes $T\to T$, i com que $T$
+és terminal, només n'hi ha una. Per tant, $v\circ u=\id_T$.
+\item Igualment, $u\circ v=\id_{T'}$, i $u$ és un isomorfisme.
+\end{enumerate}
+\emph{Comprovació:} no hem calculat res. Tota la força ve de la paraula
+\enquote{única} de la definició. Com que la demostració només fa servir les
+regles del joc, girant-hi les fletxes dona el teorema dual, la unicitat de
+l'inicial (teorema \ref{teo:unicitat-inicial}). Aquest argument es repetirà
+amb el producte, la suma, els naturals i totes les propietats universals.
+
+\section*{4. Triar bé l'element: una prova amb elements}
+
+\emph{Enunciat (teorema \ref{teo:iso-elements}, segona part).} Sigui
+$f\colon A\to B$. Si, per a tot estadi $X$ i tot element $y\in_X B$, hi ha un
+únic element $x\in_X A$ amb $f(x)=y$, aleshores $f$ és un isomorfisme.
+
+\emph{Hipòtesi:} una afirmació sobre \emph{tots} els estadis i \emph{tots} els
+elements. \emph{Tesi:} existeix una aplicació $s\colon B\to A$ amb
+$f\circ s=\id_B$ i $s\circ f=\id_A$.
+
+\emph{Estratègia:} una hipòtesi que val per a tots els elements es pot fer
+servir amb l'element que ens convingui. L'art és triar-lo. I l'element que més
+informació dona sol ser una identitat.
+\begin{enumerate}
+\item Triem l'estadi $B$ i l'element $\id_B\in_B B$. La hipòtesi dona un
+element $s\in_B A$ amb $f(s)=\id_B$. \emph{(Existència, en l'estadi $B$.)}
+\item Un element de $A$ en l'estadi $B$ és una aplicació $s\colon B\to A$, i
+$f(s)=\id_B$ vol dir $f\circ s=\id_B$. \emph{(Definicions d'element i de
+valor.)} Ja tenim la meitat de la tesi.
+\item Triem ara l'estadi $A$. Tant $s\circ f$ com $\id_A$ són elements de $A$
+en l'estadi $A$, i $f$ pren el mateix valor en tots dos:
+$f\circ(s\circ f)=(f\circ s)\circ f=\id_B\circ f=f=f\circ\id_A$.
+\emph{(Associativitat, pas 2 i neutralitat.)}
+\item Com que només hi pot haver un element de $A$ en l'estadi $A$ en què $f$
+valgui $f$, tenim $s\circ f=\id_A$. \emph{(Unicitat, en l'estadi $A$.)}
+\end{enumerate}
+\emph{Comprovació:} la hipòtesi tenia dues parts, i s'han fet servir totes
+dues: l'existència al pas 1 i la unicitat al pas 4. I de tots els estadis
+possibles només n'hem necessitat dos, $B$ i $A$, amb un element cadascun. La
+demostració del teorema \ref{teo:igualtat} fa el mateix amb un sol element,
+$\id_A$.
+
+\section*{Per practicar}
+
+Per a cadascuna d'aquestes demostracions, digueu quina de les quatre
+estratègies fa servir i on s'usa cada hipòtesi. Les tres primeres ja les heu
+vistes; les altres dues són al capítol \ref{cap:construccions}.
+\begin{enumerate}
+\item la de la proposició \ref{prop:identitats} (el domini i el codomini
+d'una fletxa són identitats);
+\item la de l'exercici resolt \ref{exr:seccio-elements} (les aplicacions amb
+secció);
+\item la de la proposició \ref{prop:constant} (les aplicacions constants);
+\item la de la proposició \ref{prop:proj-determinen} (les projeccions
+determinen);
+\item la de l'exercici resolt \ref{exr:parell-comp}
+($\parell{f}{g}\circ u=\parell{f\circ u}{g\circ u}$).
+\end{enumerate}

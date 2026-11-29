@@ -1,0 +1,277 @@
+\documentclass[12pt,a4paper,oneside]{book}
+
+% Edició imprimible per defecte.
+\newif\ifimprimible
+\imprimibletrue    % versió en paper; canvieu-ho per \imprimiblefalse per a la versió en pantalla
+
+\input{metadata.tex}
+\usepackage{../common/aprendes}        % [modern] per a l'aspecte de blocs pastel
+\input{../common/preamble.tex}
+\input{../common/macros.tex}
+\input{estil/monografia.tex}
+\hypermetadata
+
+% Índex: més espai per als números de secció de dues xifres (14.10)
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.9em}}
+\makeatother
+\begin{document}
+\ifimprimible\else\pagecolor{fons!20}\fi   % fons blanc en la versió en paper
+
+\frontmatter
+\title{\titolllibre\\[0.4em]
+  \large Bases del raonament i la demostració\\ des del punt de vista estructural}
+\author{\autorllibre}
+\date{Versió 1.2 · Novembre de 2026}
+\maketitle
+
+\thispagestyle{empty}
+\vspace*{\fill}
+{\small\setlength{\parindent}{0pt}\setlength{\parskip}{0.8em}
+\textbf{Raonar amb fletxes.} Bases del raonament i la demostració des del punt
+de vista estructural.\\
+Miquel Àngel Perelló\\
+Versió 1.2 · Novembre de 2026\\
+\url{https://aprendes.com}
+
+\textbf{Llicència.} © 2026 Miquel Àngel Perelló. Aquesta obra està subjecta a
+la llicència Creative Commons Reconeixement-CompartirIgual 4.0 Internacional
+(CC BY-SA 4.0): \url{https://creativecommons.org/licenses/by-sa/4.0/deed.ca}.
+Podeu copiar-la, redistribuir-la i adaptar-la, també amb finalitat comercial,
+sempre que en reconegueu l'autoria i distribuïu les obres derivades amb la
+mateixa llicència.
+
+\textbf{Com citar-la.} Miquel Àngel Perelló, \emph{Raonar amb fletxes},
+versió 1.2, 2026. Projecte aprendes, \url{https://aprendes.com}.
+
+\textbf{Errates i suggeriments.} Es poden comunicar obrint una incidència
+(\emph{issue}) al repositori del projecte,
+\url{https://github.com/maperello/aprendes/issues}, indicant la versió de la
+monografia i la pàgina.\par}
+\clearpage
+\tableofcontents
+
+\let\cleardoublepage\clearpage
+
+\chapter*{Prefaci}
+\addcontentsline{toc}{chapter}{Prefaci}
+\markboth{PREFACI}{PREFACI}
+
+Aquesta monografia aplega en un sol recorregut els continguts de dos projectes
+de batxillerat d'\emph{aprendes}, \emph{Lògica, raonament i demostració} i
+\emph{Conjunts, relacions i aplicacions}, i n'és una alternativa: els mira des
+d'un altre lloc. Aquells materials comencen, com és tradicional, pels
+elements: un conjunt és una col·lecció d'objectes, i la relació fonamental és
+la pertinença $x\in A$. Les funcions hi arriben al final, definides a partir
+de parells ordenats.
+
+Aquí ho farem a l'inrevés. Les protagonistes seran les \textbf{aplicacions},
+que dibuixarem com a fletxes, i els conjunts els coneixerem per la manera com
+es relacionen entre ells per mitjà d'aquestes fletxes. Els elements, els
+parells ordenats, els valors de veritat, les parts, els connectius lògics, els
+quantificadors i els nombres naturals no seran punts de partida, sinó coses
+que \emph{construirem} amb fletxes. És el punt de vista \emph{estructural},
+que F.~William Lawvere va proposar als anys seixanta i que avui és el
+llenguatge habitual de bona part de la matemàtica.
+
+\subsection*{A qui s'adreça}
+
+Als estudiants i als professors de batxillerat atrets pels fonaments de la
+matemàtica: als qui, a més de saber fer servir els conjunts i la lògica, volen
+saber sobre què es recolzen. No cal saber res de teoria de categories per
+llegir aquestes pàgines. Cal, això sí, paciència per llegir demostracions, i
+ganes d'escriure'n.
+
+\emph{Què cal saber abans.} L'àlgebra i les funcions de primer de batxillerat,
+i haver vist alguna demostració. Res més. Però no és una introducció
+ordinària: el recorregut arriba a nocions que normalment s'estudien a la
+universitat, i demana un lector motivat i temps. Per això el text distingeix,
+a l'itinerari, un \emph{recorregut essencial} i uns capítols
+\emph{d'aprofundiment}.
+
+Per què val la pena? Per tres motius. El primer és que la lògica i la teoria
+de conjunts deixen de ser dos temes separats: les operacions amb les parts
+\emph{són} els connectius lògics, la implicació \emph{és} la inclusió, i les
+lleis de De~Morgan de conjunts i de proposicions són la mateixa igualtat de
+fletxes. El segon és que moltes demostracions es converteixen en càlculs:
+s'escriuen com una cadena d'igualtats entre composicions, igual que quan
+simplifiquem una expressió algebraica. El tercer és que les tècniques de
+demostració (per casos, per inducció, d'existència i unicitat) apareixen com a
+conseqüències de com estan fets els conjunts, i no com a receptes.
+
+\subsection*{La monografia i la col·lecció \emph{logcat}}
+
+Aquesta monografia no és un llibre de la col·lecció, sinó la porta d'entrada
+al primer. El desenvolupament complet de la teoria, amb tots els axiomes i
+totes les demostracions, és al llibre \emph{Teoria de conjunts. Una visió
+categòrica sense categories}, de la col·lecció \emph{logcat} del projecte
+aprendes (\url{https://aprendes.com/logcat/}). El citarem sempre amb el nom
+abreujat que fa servir la col·lecció: \textbf{\emph{Conjunts}}. De la mateixa
+manera, \emph{Categories} és \emph{Una introducció a la teoria de categories},
+i \emph{Lògica~I} és \emph{Lògica categòrica~I. Proves, tipus i categories}.
+Les referències bibliogràfiques són en aquests llibres.
+
+La monografia segueix l'ordre, el vocabulari i la notació de \emph{Conjunts},
+amb dues excepcions, pensades per al lector de batxillerat: els dos valors de
+veritat, que allà s'escriuen $1$ i $0$, aquí són $\Vv$ (vertader) i $\Ff$
+(fals); i el condicional, que allà s'escriu $\Rightarrow$, aquí és $\to$.
+
+\subsection*{Com llegir-la}
+
+Cada capítol alterna tres nivells, que convé no barrejar:
+\begin{itemize}
+\item el nivell \textbf{geomètric}: diagrames de fletxes i, un cop arribats als
+conjunts, dibuixos de conjunts petits amb punts i fletxes;
+\item el nivell \textbf{formal}: definicions, axiomes, teoremes i
+demostracions, escrits amb igualtats entre composicions;
+\item les \textbf{lectures clàssiques}, en caixes com aquesta, que expliquen
+com es llegeix cada noció en el llenguatge habitual dels conjunts i els
+elements:
+\end{itemize}
+
+\begin{lectura}
+Les caixes de lectura clàssica fan de pont amb el que ja coneixeu. Cap
+demostració no s'hi recolza: es poden saltar sense perdre el fil.
+\end{lectura}
+
+Gairebé cada idea arriba dues vegades: primer amb un exemple de cada dia (una
+classe, els seus alumnes, les taquilles, l'horari, el mes de naixement), i
+després amb símbols. Un advertiment sobre els exemples: \emph{il·lustren, però
+no demostren}. El metro, les bosses o el qüestionari ajuden a veure què diu
+una definició o un teorema; el que queda demostrat és només el que s'ha deduït
+dels axiomes. Després de cada exemple val la pena preguntar-se: què s'ha
+demostrat exactament, i què només s'ha il·lustrat?
+
+Cada capítol acaba amb tres menes d'exercicis, que no tenen el mateix paper:
+\begin{itemize}
+\item els \textbf{exercicis resolts} formen part del text. Convé intentar-los
+abans de llegir-ne la solució, però no saltar-los: alguns teoremes dels
+capítols següents els citen com un resultat més;
+\item els \textbf{exercicis proposats} serveixen per comprovar que s'ha entès
+el capítol. Algun fet secundari s'hi deixa com a exercici, i es diu; cap
+teorema no en depèn;
+\item els \textbf{problemes de la lectura clàssica}, que tanquen dotze dels
+capítols, són opcionals. Tornen als conjunts i als elements de sempre, i es
+poden deixar per a una segona lectura.
+\end{itemize}
+
+\subsection*{Fletxes abans que punts}
+
+El criteri d'aquesta monografia és de prioritats.
+\begin{enumerate}
+\item Primer, la teoria s'exposa amb definicions i demostracions
+\emph{estructurals}: amb fletxes i amb elements $x\colon X\to A$ en un estadi
+$X$ qualsevol.
+\item Després s'introdueixen els punts, que anomenarem \emph{elements
+globals}, per fer la \emph{lectura clàssica}: per reconèixer, en el que hem
+construït, els conjunts i els elements de sempre.
+\item Finalment, i només de manera excepcional, alguna demostració fa servir
+l'axioma de \emph{separació global}, que permet comparar dues aplicacions pels
+seus valors en els punts. Cada vegada que passa ho declarem en una nota a peu
+de pàgina, i si hi ha un altre camí que l'evita, la nota també ho diu.
+\end{enumerate}
+Raonar amb punts és la manera clàssica de treballar. No és un error, però no
+és el camí d'aquesta monografia: per això els punts hi arriben al final, i no
+al principi.
+
+\subsection*{Itinerari}
+
+Els disset capítols es poden llegir en cinc etapes.
+
+\emph{Les fletxes i els elements} (capítols \ref{cap:fletxes}--\ref{cap:monos}).
+El capítol \ref{cap:fletxes} comença per les fletxes, i no en surt: amb una
+xarxa de metro vista de dues maneres, les bosses d'una classe i el teclat d'un
+mòbil, mostra quatre mons que compleixen les mateixes regles. El capítol
+\ref{cap:punts} presenta el món de les aplicacions i la idea central: un
+element d'un conjunt és una fletxa que hi arriba, des d'un estadi qualsevol.
+Una pàgina breu, \emph{Com llegir una demostració}, prepara la lectura de les
+proves que vindran. El capítol \ref{cap:monos} defineix què és una part d'un
+conjunt, i hi llegeix la inclusió i la pertinença.
+
+\emph{Les construccions i la lògica} (capítols
+\ref{cap:construccions}--\ref{cap:demostracions}). El capítol
+\ref{cap:construccions} construeix els parells i les definicions per casos.
+El capítol \ref{cap:caracteristiques} representa les parts amb aplicacions cap
+a $\Dos$, i el capítol \ref{cap:veritat} hi fa aparèixer la lògica:
+connectius, taules de veritat, lleis lògiques i implicació. El capítol
+\ref{cap:demostracions} tracta el llenguatge dels quantificadors, les seves
+regles i les tècniques de demostració.
+
+\emph{Relacions, quocients i imatges} (capítols
+\ref{cap:relacions}--\ref{cap:imatges}). Les relacions d'equivalència com a
+nuclis, els quocients i les particions, la imatge d'una aplicació, i l'axioma
+d'elecció.
+
+\emph{Els conjunts d'aplicacions} (capítols
+\ref{cap:conj-aplicacions}--\ref{cap:quantificadors}). Els exponencials, el
+conjunt de parts i, amb ells, els quantificadors convertits en fletxes: les
+regles del capítol \ref{cap:demostracions} tornen com a teoremes.
+
+\emph{Els nombres i l'infinit} (capítols
+\ref{cap:naturals}--\ref{cap:axiomes}). Els nombres naturals i la inducció,
+les relacions d'ordre, el cardinal i el teorema de Cantor. El capítol
+\ref{cap:axiomes} tanca el recorregut mirant des de fora la teoria que hem
+construït.
+
+\emph{Recorregut essencial i aprofundiment.} Qui vulgui una primera lectura
+pot seguir els capítols \ref{cap:fletxes} a \ref{cap:relacions} i el capítol
+\ref{cap:naturals}: hi ha les fletxes, els elements, les parts, la lògica, les
+tècniques de demostració, les relacions d'equivalència i la inducció. Els
+altres capítols són d'aprofundiment, i depenen els uns dels altres així:
+\[
+\begin{tikzcd}[column sep=small,row sep=small]
+\text{1--7} \arrow[r] \arrow[d] & \text{8} \arrow[r] & \text{9} \arrow[r] & \text{10}\\
+\text{11} \arrow[r] \arrow[d] & \text{12} \arrow[r] & \text{13} & \\
+\text{14} \arrow[r] & \text{15} \arrow[r] & \text{16} \arrow[r] & \text{17}
+\end{tikzcd}
+\]
+El capítol 12 fa servir, a més, els quocients del 9; el 13, les imatges del
+10; i el 15 i el 16, els quantificadors del 13 en alguns apartats.
+
+\subsection*{Vocabulari: les dues lectures}
+
+La monografia fa servir dos registres, i passa de l'un a l'altre a propòsit.
+Aquesta és la correspondència.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\small\begin{tabular}{@{}p{0.34\textwidth}p{0.56\textwidth}@{}}
+\textbf{Aquí diem\dots} & \textbf{i correspon a\dots}\\\hline
+fletxa & el terme general, en qualsevol món de fletxes (capítol \ref{cap:fletxes})\\
+aplicació & una fletxa del món dels conjunts; clàssicament, una \emph{funció}\\
+objecte / conjunt & \emph{objecte} en qualsevol món de fletxes; \emph{conjunt} en el de les aplicacions\\
+element (en un estadi $X$) & una aplicació $X\to A$; a \emph{Conjunts}, \emph{element generalitzat}\\
+element global & una aplicació $\Un\to A$; clàssicament, un \emph{element}; també \emph{punt}\\
+part & un monomorfisme cap a $A$; clàssicament, un \emph{subconjunt}\\
+suma & clàssicament, la \emph{unió disjunta}\\
+monomorfisme / epimorfisme & clàssicament, aplicació \emph{injectiva} / \emph{exhaustiva}\\
+isomorfisme & clàssicament, aplicació \emph{bijectiva}\\
+exponencial & el \emph{conjunt d'aplicacions} de $A$ a $B$\\
+recursió & a batxillerat, \emph{recurrència}
+\end{tabular}
+\end{center}
+Les paraules de la dreta només es fan servir a les lectures clàssiques i als
+problemes que en porten el nom.
+
+\mainmatter
+
+\input{caps/01-fletxes}
+\input{caps/02-punts}
+\input{caps/02b-llegir-demostracions}
+\input{caps/03-monos}
+\input{caps/03-construccions}
+\input{caps/04-caracteristiques}
+\input{caps/04-veritat}
+\input{caps/06-demostracions}
+\input{caps/07-relacions}
+\input{caps/08-quocients}
+\input{caps/08b-imatges}
+\input{caps/08c-aplicacions}
+\input{caps/08d-parts}
+\input{caps/08e-quantificadors}
+\input{caps/08-naturals}
+\input{caps/08f-ordres}
+\input{caps/09-comptar}
+\input{caps/10-axiomes}
+
+\backmatter
+\end{document}

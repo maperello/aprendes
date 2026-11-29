@@ -1,0 +1,873 @@
+\chapter{La lògica de les fletxes}
+\label{cap:veritat}
+
+Al capítol \ref{cap:caracteristiques} vam veure que una propietat dels
+elements d'un conjunt $A$ és una aplicació $A\to\Dos$, i que $\Dos$ té
+exactament dos elements globals, $\Vv$ i $\Ff$. En aquest capítol construirem
+les operacions de la lògica, \enquote{i}, \enquote{o}, \enquote{si\dots\
+aleshores}, com a fletxes, i en demostrarem les propietats. No ens caldrà cap
+axioma nou: tot sortirà de les construccions del capítol anterior. Les taules
+de veritat, que se solen donar com a regles, aquí seran teoremes.
+
+\section{Dues preguntes alhora: les taules}
+
+\subsection*{El producte es reparteix sobre la suma}
+
+Al menú de l'alberg, de segon hi ha una llista de plats, $A$, i de postres es
+pot triar una fruita, de la llista $B$, o un gelat, de la llista $C$. Un àpat
+és un element de $A\times(B+C)$. Però també podem pensar que hi ha dues menes
+d'àpats, els que acaben amb fruita i els que acaben amb gelat: $A\times B$ i
+$A\times C$. Tot àpat és d'una mena o de l'altra.
+
+\begin{teorema}[Distributivitat]\label{teo:distributiva}
+Per a tres conjunts $A$, $B$ i $C$, el conjunt $A\times(B+C)$, amb les
+aplicacions
+\[
+\id_A\times i_1\colon A\times B\to A\times(B+C)
+\qquad\text{i}\qquad
+\id_A\times i_2\colon A\times C\to A\times(B+C),
+\]
+és una suma de $A\times B$ i $A\times C$. En particular,
+\[
+A\times(B+C)\cong(A\times B)+(A\times C).
+\]
+\end{teorema}
+
+\begin{prova}
+Escrivim $q_1$ i $q_2$ per a les projeccions de $A\times(B+C)$, i
+$k=\id_A\times i_1$. Per la definició, $q_1\circ k=p_1$ i
+$q_2\circ k=i_1\circ p_2$, on $p_1$ i $p_2$ són les projeccions de
+$A\times B$. Veurem que $k$ és una imatge inversa de la part $i_1$ per $q_2$.
+
+\emph{$k$ és un monomorfisme.} Si $k\circ u=k\circ v$, component amb $q_1$
+obtenim $p_1\circ u=p_1\circ v$, i component amb $q_2$,
+$i_1\circ p_2\circ u=i_1\circ p_2\circ v$; com que $i_1$ és un monomorfisme,
+$p_2\circ u=p_2\circ v$. Les projeccions determinen (proposició
+\ref{prop:proj-determinen}): $u=v$.
+
+\emph{$k$ té els elements que toca.} Sigui $w\in_X A\times(B+C)$. Si
+$w=k\circ t$, aleshores $q_2\circ w=i_1\circ(p_2\circ t)$ pertany a $i_1$.
+Recíprocament, si $q_2\circ w=i_1\circ b$ amb $b\colon X\to B$, sigui
+$t=\parell{q_1\circ w}{b}\colon X\to A\times B$. Les projeccions de $k\circ t$
+són $p_1\circ t=q_1\circ w$ i $i_1\circ p_2\circ t=i_1\circ b=q_2\circ w$, les
+mateixes que les de $w$; per tant, $w=k\circ t$. Així, $w\in_X k$ si i només
+si $q_2\circ w\in_X i_1$, és a dir, si i només si
+$\carac{i_1}\circ q_2\circ w=\Vv\circ\bang_X$. Per tant, la característica de
+$k$ és $\carac{i_1}\circ q_2$, i $k$ és una imatge inversa de $i_1$ per
+$q_2$.
+
+Igualment, $\id_A\times i_2$ és una imatge inversa de $i_2$ per $q_2$. Per
+l'estabilitat de la suma $B+C$, les dues formen una suma. L'isomorfisme surt
+de la unicitat de la suma (teorema \ref{teo:unicitat-suma}).
+\end{prova}
+
+No hem afegit la distributivitat com a axioma: l'hem demostrada. És la versió,
+amb conjunts, de la regla $3\cdot(2+4)=3\cdot2+3\cdot4$.
+
+\subsection*{Les quatre caselles}
+
+Passem ara dues preguntes: \enquote{Tens germans?} i \enquote{Fas algun
+esport?}. Un full de respostes és un element de $\Dos\times\Dos$. Pel teorema
+dels parells (teorema \ref{teo:parells}) i el corol·lari
+\ref{cor:dos-elements}, $\Dos\times\Dos$ té exactament quatre elements
+globals, tots diferents:
+\[
+\parell{\Vv}{\Vv},\qquad\parell{\Vv}{\Ff},\qquad\parell{\Ff}{\Vv},\qquad
+\parell{\Ff}{\Ff} .
+\]
+Són els quatre fulls possibles: sí--sí, sí--no, no--sí i no--no. En direm les
+quatre \textbf{caselles}. El resultat que ve ara és el que fa possibles les
+taules de veritat.
+
+\begin{teorema}[Definir amb una taula]\label{teo:taules}
+Sigui $T$ un conjunt. Per a cada tria de quatre elements globals de $T$, un per
+a cada casella, hi ha una única aplicació $h\colon\Dos\times\Dos\to T$ que té
+aquests valors a les quatre caselles. En particular, dues aplicacions
+$\Dos\times\Dos\to T$ que coincideixen a les quatre caselles són iguals.
+\end{teorema}
+
+\begin{prova}
+\emph{$\Dos\times\Dos$ és una suma de $\Dos$ i $\Dos$.} Pel teorema de
+distributivitat, amb $A=\Dos$ i $B=C=\Un$, el conjunt
+$\Dos\times\Dos=\Dos\times(\Un+\Un)$, amb $\id_\Dos\times\Vv$ i
+$\id_\Dos\times\Ff$, és una suma de $\Dos\times\Un$ i $\Dos\times\Un$. I
+$\parell{\id_\Dos}{\bang_\Dos}\colon\Dos\to\Dos\times\Un$ és un isomorfisme
+(exercici \ref{exr:producte-un}). Component, les aplicacions
+\[
+e_\Vv=\parell{\id_\Dos}{\Vv\circ\bang_\Dos}
+\qquad\text{i}\qquad
+e_\Ff=\parell{\id_\Dos}{\Ff\circ\bang_\Dos},
+\]
+de $\Dos$ a $\Dos\times\Dos$, fan de $\Dos\times\Dos$ una suma de $\Dos$ i
+$\Dos$: si en una suma canviem els sumands per uns d'isomorfs, continua sent
+una suma (exercici \ref{exr:suma-iso}). L'aplicació $e_\Vv$ diu
+\enquote{la segona resposta és sí}, i $e_\Ff$, \enquote{la segona resposta és
+no}.
+
+\emph{Les caselles.} Per l'exercici \ref{exr:parell-comp},
+\[
+e_\Vv\circ\Vv=\parell{\Vv}{\Vv},\quad
+e_\Vv\circ\Ff=\parell{\Ff}{\Vv},\quad
+e_\Ff\circ\Vv=\parell{\Vv}{\Ff},\quad
+e_\Ff\circ\Ff=\parell{\Ff}{\Ff} .
+\]
+
+\emph{Existència.} Siguin $t_{\Vv\Vv}$, $t_{\Vv\Ff}$, $t_{\Ff\Vv}$ i
+$t_{\Ff\Ff}$ els quatre elements globals de $T$ triats. Definim per casos
+dues aplicacions $\Dos\to T$,
+\[
+f=\copar{t_{\Vv\Vv}}{t_{\Ff\Vv}},\qquad g=\copar{t_{\Vv\Ff}}{t_{\Ff\Ff}},
+\]
+i després, per casos una altra vegada, l'aplicació
+$h\colon\Dos\times\Dos\to T$ amb $h\circ e_\Vv=f$ i $h\circ e_\Ff=g$.
+Aleshores $h\circ\parell{\Vv}{\Vv}=h\circ e_\Vv\circ\Vv=f\circ\Vv=t_{\Vv\Vv}$,
+i igual amb les altres tres caselles.
+
+\emph{Unicitat.} Si $h$ i $h'$ coincideixen a les quatre caselles, aleshores
+$h\circ e_\Vv$ i $h'\circ e_\Vv$ coincideixen en $\Vv$ i en $\Ff$, i per tant
+són iguals (proposició \ref{prop:des-de-dos}). Igualment,
+$h\circ e_\Ff=h'\circ e_\Ff$. Com que les injeccions determinen (proposició
+\ref{prop:inj-determinen}), $h=h'$.
+\end{prova}
+
+\begin{corollari}\label{cor:setze}
+Hi ha exactament quatre aplicacions $\Dos\to\Dos$ i exactament setze
+aplicacions $\Dos\times\Dos\to\Dos$.
+\end{corollari}
+
+\begin{prova}
+Una aplicació $\Dos\to\Dos$ és $\copar{a}{b}$ amb $a$ i $b$ valors de veritat
+(proposició \ref{prop:des-de-dos}): hi ha $2\cdot2$ tries, i tries diferents
+donen aplicacions diferents. Una aplicació $\Dos\times\Dos\to\Dos$ queda
+determinada pels seus valors a les quatre caselles, cadascun dels quals és
+$\Vv$ o $\Ff$, i totes les tries són possibles: n'hi ha $2^4=16$.
+\end{prova}
+
+Aquest recompte fa servir que $\Dos$ té exactament dos elements
+globals.\footnote{I, per tant, la separació global, a través del corol·lari
+\ref{cor:dos-elements}.}
+
+\begin{ideaclau}
+Al capítol \ref{cap:punts} vam dir que la separació global dona unicitat i no
+existència: saber els valors d'una aplicació no assegura que l'aplicació
+existeixi. Per a $\Dos$ i per a $\Dos\times\Dos$ ara tenim les dues coses,
+i no ha calgut cap axioma que permeti definir aplicacions donant-ne els
+valors: l'existència ve de la propietat de la suma. \emph{Una taula de
+veritat és una definició per casos.}
+\end{ideaclau}
+
+\section{Els connectius}
+
+\subsection*{Conjunció, disjunció, condicional}
+
+La tutora vol saber qui té germans \emph{i} fa esport. Del full de respostes
+només n'hi interessa una casella, la del sí--sí. Aquesta casella és un element
+global de $\Dos\times\Dos$, i per tant una part (exemple
+\ref{ex:parts-extremes}). Una part té una característica.
+
+\begin{definicio}[Conjunció i disjunció]\label{def:connectives}
+La \textbf{conjunció} és la característica de la casella
+$\parell{\Vv}{\Vv}\colon\Un\hookrightarrow\Dos\times\Dos$:
+\[
+\land\coloneqq\carac{\parell{\Vv}{\Vv}}\colon\Dos\times\Dos\longrightarrow\Dos .
+\]
+La \textbf{disjunció} és la característica del complement de la casella
+$\parell{\Ff}{\Ff}$:
+\[
+\lor\coloneqq\lnot\circ\carac{\parell{\Ff}{\Ff}}\colon\Dos\times\Dos\longrightarrow\Dos .
+\]
+\end{definicio}
+
+La conjunció pregunta \enquote{ets a la casella del sí--sí?}; la disjunció,
+\enquote{ets fora de la casella del no--no?}. Per a dos valors de veritat $a$
+i $b$ escrivim, com amb qualsevol aplicació de dues variables,
+$a\land b=\land\circ\parell{a}{b}$ i $a\lor b=\lor\circ\parell{a}{b}$.
+
+\begin{teorema}[Les taules de la conjunció i de la disjunció]\label{teo:taules-connectives}
+Per a dos valors de veritat $a$ i $b$:
+\begin{enumerate}
+\item $a\land b=\Vv$ si $a=\Vv$ i $b=\Vv$, i $a\land b=\Ff$ en els altres tres
+casos;
+\item $a\lor b=\Ff$ si $a=\Ff$ i $b=\Ff$, i $a\lor b=\Vv$ en els altres tres
+casos.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) \emph{La casella sí--sí.} L'element global $\parell{\Vv}{\Vv}$ pertany a
+la part $\parell{\Vv}{\Vv}$: és ella mateixa, composta amb $\id_\Un$. Per la
+definició de característica, $\land\circ\parell{\Vv}{\Vv}=\Vv\circ\bang_\Un=\Vv$.
+
+\emph{Les altres tres caselles.} Sigui $\parell{a}{b}$ una casella amb
+$a=\Ff$ o $b=\Ff$. L'aplicació $\land\circ\parell{a}{b}\colon\Un\to\Dos$ és
+la característica de la imatge inversa de la part $\parell{\Vv}{\Vv}$ per
+$\parell{a}{b}$ (definició \ref{def:imatge-inversa}), que és una part de
+$\Un$; diguem-ne $j\colon D\hookrightarrow\Un$. Veurem que és la part buida.
+
+Sigui $y$ un element de $\Un$, en un estadi $X$, que pertany a $j$. Per la
+proposició \ref{prop:imatge-inversa}, $\parell{a}{b}\circ y$ pertany a la
+part $\parell{\Vv}{\Vv}$, és a dir,
+\[
+\parell{a\circ\bang_X}{b\circ\bang_X}=\parell{\Vv\circ\bang_X}{\Vv\circ\bang_X} .
+\]
+Si $a=\Ff$, la primera component dona $\Ff\circ\bang_X=\Vv\circ\bang_X$; si
+$b=\Ff$, la segona dona el mateix. Pel lema dels sumands separats (lema
+\ref{lem:separats}), $X$ és inicial. Apliquem-ho ara a l'element $j$ mateix,
+en l'estadi $D$, que pertany a $j$: el conjunt $D$ és inicial. Una part de
+$\Un$ amb domini inicial és equivalent a la part buida, i la característica de
+la part buida de $\Un$ és $\Ff\circ\bang_\Un=\Ff$ (proposició
+\ref{prop:part-buida}). Per tant, $a\land b=\Ff$.
+
+(2) Pel mateix raonament, intercanviant els papers de $\Vv$ i $\Ff$,
+l'aplicació $\carac{\parell{\Ff}{\Ff}}$ val $\Vv$ a la casella no--no i $\Ff$
+a les altres tres. La negació intercanvia els dos valors.
+\end{prova}
+
+Fixeu-vos que no hem dit en cap moment que un valor diferent de $\Vv$ hagi de
+ser $\Ff$. Hem calculat cada casella, amb fletxes.
+
+Amb la negació, la conjunció i la disjunció podem construir els altres
+connectius per composició. Per a dos valors de veritat $a$ i $b$, posem
+\[
+a\to b\coloneqq(\lnot a)\lor b,\qquad
+a\leftrightarrow b\coloneqq(a\to b)\land(b\to a).
+\]
+Com a fletxes, el \textbf{condicional} i el \textbf{bicondicional}\footnote{A
+\emph{Conjunts} i a \emph{Lògica~I} el condicional s'escriu $\Rightarrow$. Aquí
+l'escrivim $\to$, i reservem $\Longrightarrow$ per al \enquote{si\dots,
+aleshores} dels enunciats.} són
+\[
+{\to}\coloneqq{\lor}\circ\parell{\lnot\circ p_1}{p_2},\qquad
+{\leftrightarrow}\coloneqq{\land}\circ\parell{\,{\to}\,}{\,{\to}\circ\parell{p_2}{p_1}\,},
+\]
+totes dues de $\Dos\times\Dos$ a $\Dos$. Calculant amb les taules del teorema
+anterior obtenim la taula completa:
+\[
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{cc|c|cccc}
+a&b&\lnot a&a\land b&a\lor b&a\to b&a\leftrightarrow b\\\hline
+\Vv&\Vv&\Ff&\Vv&\Vv&\Vv&\Vv\\
+\Vv&\Ff&\Ff&\Ff&\Vv&\Ff&\Ff\\
+\Ff&\Vv&\Vv&\Ff&\Vv&\Vv&\Ff\\
+\Ff&\Ff&\Vv&\Ff&\Ff&\Vv&\Vv
+\end{array}
+\]
+Aquesta taula no és una convenció: cada casella és un resultat demostrat. I pel
+teorema \ref{teo:taules}, cada columna determina el seu connectiu: no hi ha
+cap altra aplicació $\Dos\times\Dos\to\Dos$ amb aquells quatre valors.
+
+\begin{observacio}[El condicional]
+La fila que sol sorprendre és la tercera: $\Ff\to\Vv=\Vv$. Penseu en la
+promesa \enquote{si aproves, t'ho celebrem}. Només es trenca d'una manera:
+aproves i no hi ha celebració. Si no aproves, la promesa no s'ha trencat, hi
+hagi celebració o no. El condicional és fals en una sola casella, la del
+sí--no.
+\end{observacio}
+
+\subsection*{Connectius entre predicats}
+
+Els connectius operen amb valors de veritat. Per operar amb predicats,
+formem la parella i componem, com vam fer amb la suma de dues funcions al
+capítol \ref{cap:construccions}.
+
+\begin{definicio}\label{def:connectives-predicats}
+Siguin $P,Q\colon A\to\Dos$ dos predicats sobre $A$. Definim els predicats
+\[
+\lnot P\coloneqq\lnot\circ P,\qquad
+P\land Q\coloneqq{\land}\circ\parell{P}{Q},\qquad
+P\lor Q\coloneqq{\lor}\circ\parell{P}{Q},
+\]
+i igualment $P\to Q$ i $P\leftrightarrow Q$.
+\end{definicio}
+
+\begin{exemple}[Un qüestionari]\label{ex:questionari}
+Siguin $G,E\colon C\to\Dos$ els predicats \enquote{té germans} i \enquote{fa
+algun esport} sobre la classe. La parella $\parell{G}{E}\colon
+C\to\Dos\times\Dos$ dona el full de respostes de cada alumne, i
+\[
+C\xrightarrow{\;\parell{G}{E}\;}\Dos\times\Dos\xrightarrow{\;\land\;}\Dos
+\]
+és el predicat \enquote{té germans i fa algun esport}. Per a un alumne $a$,
+element global de $C$, el seu valor és
+$(G\land E)(a)={\land}\circ\parell{G}{E}\circ a=G(a)\land E(a)$, per
+l'exercici \ref{exr:parell-comp}: es calcula amb la taula.
+\end{exemple}
+
+\subsection*{Intersecció i unió}
+
+Tot predicat representa una part. Quina part representen $P\land Q$ i
+$P\lor Q$?
+
+\begin{teorema}[Intersecció]\label{teo:interseccio}
+Siguin $m$ i $n$ dues parts de $A$, i sigui $m\cap n$ una part representada
+per $\carac{m}\land\carac{n}$. Aleshores, per a tot estadi $X$ i tot
+$x\in_X A$,
+\[
+x\in_X m\cap n\quad\Longleftrightarrow\quad x\in_X m\ \text{ i }\ x\in_X n .
+\]
+A més, $m\cap n$ està inclosa en $m$ i en $n$, i tota part inclosa en $m$ i en
+$n$ està inclosa en $m\cap n$.
+\end{teorema}
+
+\begin{prova}
+Posem $u=\carac{m}\circ x$ i $v=\carac{n}\circ x$. Per l'exercici
+\ref{exr:parell-comp},
+$(\carac{m}\land\carac{n})\circ x={\land}\circ\parell{u}{v}$. Com que $\land$
+és la característica de la casella $\parell{\Vv}{\Vv}$, aquesta aplicació és
+$\Vv\circ\bang_X$ si i només si $\parell{u}{v}$ passa per $\parell{\Vv}{\Vv}$,
+és a dir,
+\[
+\parell{u}{v}=\parell{\Vv}{\Vv}\circ\bang_X=\parell{\Vv\circ\bang_X}{\Vv\circ\bang_X}.
+\]
+Pel teorema dels parells, això equival a $u=\Vv\circ\bang_X$ i
+$v=\Vv\circ\bang_X$: a $x\in_X m$ i $x\in_X n$.
+
+La resta surt del teorema \ref{teo:incl-pert}, que llegeix la inclusió per
+pertinença: tot element de $m\cap n$ és de $m$ i de $n$; i si tots els
+elements d'una part $p$ són de $m$ i de $n$, són de $m\cap n$.
+\end{prova}
+
+La intersecció es comporta en tots els estadis com esperem: un grup és a la
+part \enquote{bàsquet i coral} quan tots són a bàsquet i tots són a la coral.
+Amb la unió cal anar més amb compte.
+
+\begin{proposicio}[Unió]\label{prop:unio}
+Siguin $m$ i $n$ dues parts de $A$, i sigui $m\cup n$ una part representada
+per $\carac{m}\lor\carac{n}$. Aleshores $m\subseteq_A m\cup n$ i
+$n\subseteq_A m\cup n$. I per a tot element \emph{global} $a$ de $A$,
+\[
+a\in m\cup n\quad\Longleftrightarrow\quad a\in m\ \text{ o }\ a\in n .
+\]
+\end{proposicio}
+
+\begin{prova}
+L'aplicació ${\lor}\circ\parell{\Vv\circ\bang_\Dos}{\id_\Dos}\colon\Dos\to\Dos$
+val $\Vv\lor\Vv=\Vv$ en $\Vv$ i $\Vv\lor\Ff=\Vv$ en $\Ff$. Com que les
+injeccions determinen, és l'aplicació constant $\Vv\circ\bang_\Dos$. Sigui ara
+$x\in_X m$, i posem $v=\carac{n}\circ x$. Aleshores
+\[
+(\carac{m}\lor\carac{n})\circ x={\lor}\circ\parell{\Vv\circ\bang_X}{v}
+={\lor}\circ\parell{\Vv\circ\bang_\Dos}{\id_\Dos}\circ v
+=\Vv\circ\bang_\Dos\circ v=\Vv\circ\bang_X ,
+\]
+i per tant $x\in_X m\cup n$. Pel teorema \ref{teo:incl-pert},
+$m\subseteq_A m\cup n$. Amb $n$ es fa igual. La darrera afirmació és la taula
+de la disjunció, perquè $\carac{m}\circ a$ i $\carac{n}\circ a$ són valors de
+veritat.
+\end{prova}
+
+\begin{observacio}[La unió i els estadis]
+En un estadi qualsevol, un grup pot pertànyer a $m\cup n$ sense pertànyer ni a
+$m$ ni a $n$: n'hi ha prou que uns siguin de $m$ i els altres de $n$. Tota la
+classe pertany a la part \enquote{fan esport o no en fan}, i en canvi no
+pertany, sencera, a cap de les dues. És el mateix fenomen de l'observació
+\ref{obs:no-pertanyer}: \enquote{i} es llegeix igual en tots els estadis;
+\enquote{o} i \enquote{no}, només en els elements globals.
+\end{observacio}
+
+\section{Lleis lògiques}
+
+\subsection*{Tautologies}
+
+Combinant projeccions i connectius obtenim aplicacions $\Dos\to\Dos$ o
+$\Dos\times\Dos\to\Dos$, que anomenem \textbf{formes proposicionals} d'una o
+de dues variables. Per exemple, \enquote{$a$ o no $a$} és la forma d'una
+variable
+\[
+{\lor}\circ\parell{\id_\Dos}{\lnot}\colon\Dos\longrightarrow\Dos .
+\]
+
+\begin{definicio}
+Una forma proposicional és una \textbf{tautologia} si és l'aplicació constant
+$\Vv$, i una \textbf{contradicció} si és l'aplicació constant $\Ff$. Dues
+formes són \textbf{lògicament equivalents} si són iguals com a aplicacions.
+\end{definicio}
+
+Per comprovar que dues formes són iguals n'hi ha prou de comparar-ne els
+valors: en $\Vv$ i $\Ff$ si són d'una variable (proposició
+\ref{prop:des-de-dos}), i a les quatre caselles si són de dues (teorema
+\ref{teo:taules}). \emph{Una llei lògica és una igualtat de fletxes, i es
+demostra amb una taula.}
+
+\begin{proposicio}[Lleis d'una variable]\label{teo:doble-negacio}
+Per a tot valor de veritat $a$:
+\begin{enumerate}
+\item $\lnot\lnot a=a$ (doble negació);
+\item $a\lor\lnot a=\Vv$ (tercer exclòs);
+\item $a\land\lnot a=\Ff$ (no-contradicció).
+\end{enumerate}
+És a dir: $\lnot\circ\lnot=\id_\Dos$, la forma \enquote{$a$ o no $a$} és una
+tautologia i la forma \enquote{$a$ i no $a$} és una contradicció.
+\end{proposicio}
+
+\begin{prova}
+La primera és l'exemple \ref{ex:negacio}. Per a la segona,
+$\Vv\lor\lnot\Vv=\Vv\lor\Ff=\Vv$ i $\Ff\lor\lnot\Ff=\Ff\lor\Vv=\Vv$: la forma
+té el mateix valor que la constant $\Vv$ en $\Vv$ i en $\Ff$, i per tant són
+la mateixa aplicació. La tercera es fa igual.
+\end{prova}
+
+\begin{proposicio}[Lleis de De Morgan]\label{prop:de-morgan}
+Per a tots dos valors de veritat $a$ i $b$,
+\[
+\lnot(a\land b)=\lnot a\lor\lnot b,\qquad
+\lnot(a\lor b)=\lnot a\land\lnot b .
+\]
+\end{proposicio}
+
+\begin{prova}
+Fem la taula de la primera:
+\[
+\renewcommand{\arraystretch}{1.1}
+\begin{array}{cc|cc|ccc}
+a&b&a\land b&\lnot(a\land b)&\lnot a&\lnot b&\lnot a\lor\lnot b\\\hline
+\Vv&\Vv&\Vv&\Ff&\Ff&\Ff&\Ff\\
+\Vv&\Ff&\Ff&\Vv&\Ff&\Vv&\Vv\\
+\Ff&\Vv&\Ff&\Vv&\Vv&\Ff&\Vv\\
+\Ff&\Ff&\Ff&\Vv&\Vv&\Vv&\Vv
+\end{array}
+\]
+Les dues columnes coincideixen. Les aplicacions ${\lnot}\circ{\land}$ i
+${\lor}\circ\parell{\lnot\circ p_1}{\lnot\circ p_2}$ tenen, doncs, els
+mateixos valors a les quatre caselles, i pel teorema \ref{teo:taules} són
+iguals. La segona llei es demostra igual.
+\end{prova}
+
+\subsection*{De les taules als predicats}
+
+Una llei comprovada amb quatre caselles val per a tots els predicats, sobre
+qualsevol conjunt.
+
+\begin{teorema}[Substitució]\label{teo:substitucio}
+Siguin $L$ i $M$ dues formes proposicionals de dues variables. Si $L=M$,
+aleshores, per a tot conjunt $A$ i tots dos predicats $P,Q\colon A\to\Dos$,
+\[
+L\circ\parell{P}{Q}=M\circ\parell{P}{Q} .
+\]
+Igualment, si $L$ i $M$ són d'una variable i $L=M$, aleshores
+$L\circ P=M\circ P$.
+\end{teorema}
+
+\begin{prova}
+Si dues fletxes són iguals, ho són les seves composicions amb una mateixa
+fletxa.
+\end{prova}
+
+La demostració és una línia, i el que diu és molt. La taula de De Morgan té
+quatre files; el teorema de substitució en treu que, per a tots dos predicats
+sobre qualsevol conjunt,
+\[
+\lnot(P\land Q)=\lnot P\lor\lnot Q ,
+\]
+perquè
+${\lnot}\circ{\land}\circ\parell{P}{Q}
+={\lor}\circ\parell{\lnot\circ p_1}{\lnot\circ p_2}\circ\parell{P}{Q}
+={\lor}\circ\parell{\lnot\circ P}{\lnot\circ Q}$.
+I és una igualtat d'aplicacions: val en tots els elements, de tots els
+estadis. \enquote{No és cert que tingui germans i faci esport} i \enquote{no
+té germans o no fa esport} són la mateixa pregunta.
+
+Traduït a parts amb l'axioma de representació, cada llei lògica és una llei
+de les parts:
+\[
+(m\cap n)^c\equiv_A m^c\cup n^c,\qquad (m^c)^c\equiv_A m,\qquad
+m\cup m^c\equiv_A\id_A ,
+\]
+i $m\cap m^c$ és equivalent a la part buida.
+
+\begin{exemple}[Les lleis, amb les activitats]\label{ex:lleis-activitats}
+A la classe, sigui $m$ la part dels qui fan bàsquet i $n$ la dels qui fan
+teatre.
+\begin{itemize}
+\item $(m\cap n)^c\equiv m^c\cup n^c$: els qui \emph{no} fan totes dues coses
+són els qui no fan bàsquet o no fan teatre. No cal que no en facin cap.
+\item $(m\cup n)^c\equiv m^c\cap n^c$: els qui no fan \emph{cap} de les dues
+són els qui no fan bàsquet i tampoc teatre.
+\item $m\cup m^c\equiv\id_C$: tothom fa bàsquet o no en fa. I
+$m\cap m^c$ és buida: ningú no en fa i no en fa alhora.
+\end{itemize}
+Per saber-ho no hem hagut de mirar cap alumne: són quatre files d'una taula,
+i una composició.
+\end{exemple}
+
+\begin{observacio}[Més de dues variables]\label{obs:tres-variables}
+Amb tres preguntes, els fulls de respostes són elements de
+$(\Dos\times\Dos)\times\Dos$. Aplicant una altra vegada la distributivitat,
+aquest conjunt és una suma de dues còpies de $\Dos\times\Dos$, i les
+aplicacions que en surten queden determinades pels seus valors a vuit
+caselles. Cada pregunta nova dobla el nombre de files de la taula.
+\end{observacio}
+
+\section{Implicar és incloure}
+
+Tots els alumnes que fan bàsquet fan algun esport. Al capítol \ref{cap:monos}
+ho dèiem amb parts: la part del bàsquet està inclosa en la de l'esport. Ara
+ho podem dir també amb predicats: el condicional \enquote{si fas bàsquet,
+fas esport} és cert per a tothom.
+
+\begin{definicio}\label{def:implica}
+Siguin $P,Q\colon A\to\Dos$ dos predicats. Diem que $P$ \textbf{implica} $Q$,
+i ho escrivim $P\models Q$, si el predicat $P\to Q$ és l'aplicació constant
+$\Vv\circ\bang_A$.
+\end{definicio}
+
+Per relacionar les dues maneres de dir-ho, escrivim primer la inclusió amb
+característiques.
+
+\begin{lema}\label{lem:incl-carac}
+Siguin $m$ i $n$ dues parts de $A$, amb característiques $P$ i $Q$. Aleshores
+\[
+m\subseteq_A n\quad\Longleftrightarrow\quad P\land Q=P .
+\]
+\end{lema}
+
+\begin{prova}
+Vegem que $m\subseteq_A n$ si i només si $m\cap n\equiv_A m$. Si
+$m\cap n\equiv_A m$, com que $m\cap n\subseteq_A n$, tenim $m\subseteq_A n$.
+Recíprocament, si $m\subseteq_A n$, la part $m$ està inclosa en $m$ i en $n$,
+i pel teorema \ref{teo:interseccio}, $m\subseteq_A m\cap n$; com que també
+$m\cap n\subseteq_A m$, són equivalents. Finalment, dues parts són equivalents
+si i només si tenen la mateixa característica (teorema
+\ref{teo:equiv-carac}), i la de $m\cap n$ és $P\land Q$.
+\end{prova}
+
+\begin{teorema}[Implicar és incloure]\label{teo:implicacio-tautologia}
+Siguin $m$ i $n$ dues parts de $A$, amb característiques $P=\carac{m}$ i
+$Q=\carac{n}$. Aleshores
+\[
+P\models Q\quad\Longleftrightarrow\quad m\subseteq_A n .
+\]
+\end{teorema}
+
+\begin{prova}
+Farem servir tres lleis, que es comproven amb una taula:
+\[
+a\land\Vv=a,\qquad a\land(a\to b)=a\land b,\qquad (a\land b)\to b=\Vv .
+\]
+Pel teorema de substitució, valen per a predicats:
+$P\land(\Vv\circ\bang_A)=P$, \ $P\land(P\to Q)=P\land Q$ \ i \
+$(P\land Q)\to Q=\Vv\circ\bang_A$.
+
+Suposem que $P\models Q$, és a dir, $P\to Q=\Vv\circ\bang_A$. Aleshores
+\[
+P=P\land(\Vv\circ\bang_A)=P\land(P\to Q)=P\land Q ,
+\]
+i pel lema, $m\subseteq_A n$. Recíprocament, si $m\subseteq_A n$, el lema dona
+$P=P\land Q$, i aleshores $P\to Q=(P\land Q)\to Q=\Vv\circ\bang_A$.
+\end{prova}
+
+La demostració no ha mirat cap element. Cada taula comprova una igualtat
+d'aplicacions $\Dos\times\Dos\to\Dos$, i la substitució la porta a tots els
+predicats. El resultat val, doncs, en tots els estadis, i no ha calgut la
+separació global.
+
+\begin{corollari}[El complement inverteix la inclusió]\label{cor:compl-inclusio}
+Per a dues parts $m$ i $n$ de $A$: \ $m\subseteq_A n$ si i només si
+$n^c\subseteq_A m^c$.
+\end{corollari}
+
+\begin{prova}
+La llei del contrarecíproc, $a\to b=\lnot b\to\lnot a$, es comprova amb una
+taula. Per substitució, $P\to Q=\lnot Q\to\lnot P$, i per tant $P\models Q$ si
+i només si $\lnot Q\models\lnot P$. Com que $\lnot Q$ i $\lnot P$ són les
+característiques de $n^c$ i de $m^c$, el teorema, aplicat dues vegades, dona
+el resultat.
+\end{prova}
+
+Si tots els de bàsquet fan esport, els qui no fan esport no fan bàsquet. I
+ara podem completar el que sabíem de la unió.
+
+\begin{corollari}[La unió és la part més petita que conté les dues]\label{cor:unio-minima}
+Siguin $m$, $n$ i $p$ parts d'un conjunt $A$. Si $m\subseteq_A p$ i
+$n\subseteq_A p$, aleshores $m\cup n\subseteq_A p$.
+\end{corollari}
+
+\begin{prova}
+Pel corol·lari anterior, $p^c\subseteq_A m^c$ i $p^c\subseteq_A n^c$, i pel
+teorema \ref{teo:interseccio}, $p^c\subseteq_A m^c\cap n^c$. Per la segona
+llei de De Morgan, $\lnot(P\lor Q)=\lnot P\land\lnot Q$: les parts
+$(m\cup n)^c$ i $m^c\cap n^c$ tenen la mateixa característica, i són
+equivalents. Així, $p^c\subseteq_A(m\cup n)^c$. Tornant a aplicar el
+corol·lari anterior, $((m\cup n)^c)^c\subseteq_A(p^c)^c$, i com que el
+complement del complement és equivalent a la part de partida (teorema
+\ref{teo:complement}), $m\cup n\subseteq_A p$.
+\end{prova}
+
+Ara tenim les dues operacions descrites només amb la inclusió, sense parlar
+d'elements. La intersecció $m\cap n$ és la part \emph{més gran} de les que
+estan incloses en $m$ i en $n$ (teorema \ref{teo:interseccio}). La unió
+$m\cup n$ és la part \emph{més petita} de les que contenen $m$ i $n$
+(proposició \ref{prop:unio} i corol·lari \ref{cor:unio-minima}). En tots dos
+casos, llevat d'equivalència: qualsevol altra part amb la mateixa propietat és
+equivalent a aquella. Cap de les dues demostracions no ha fet servir la
+separació global.
+
+
+\begin{exemple}[El \emph{modus ponens}]\label{ex:modus-ponens}
+La forma $\bigl(a\land(a\to b)\bigr)\to b$ és una tautologia: a les quatre
+caselles val $\Vv$, com podeu comprovar. Per substitució, per a tots dos
+predicats $P$ i $Q$ sobre un conjunt $A$, el predicat $P\land(P\to Q)$ implica
+$Q$. I pel teorema, la part dels elements que compleixen $P$ i $P\to Q$ està
+inclosa en la part dels que compleixen $Q$. És la regla de raonament més
+antiga: de \enquote{$P$} i \enquote{si $P$, aleshores $Q$} se'n dedueix
+\enquote{$Q$}.
+\end{exemple}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\small\begin{tabular}{@{}p{0.3\textwidth}p{0.3\textwidth}p{0.3\textwidth}@{}}
+\textbf{Lògica} & \textbf{Fletxes} & \textbf{Parts}\\\hline
+valor de veritat & element global de $\Dos$ & \\
+propietat & aplicació $P\colon A\to\Dos$ & part de $A$\\
+$x$ compleix $P$ & $P\circ x=\Vv\circ\bang_X$ & $x$ pertany a la part\\
+no & $\lnot\circ P$ & complement\\
+i & ${\land}\circ\parell{P}{Q}$ & intersecció\\
+o & ${\lor}\circ\parell{P}{Q}$ & unió\\
+$P$ implica $Q$ & $P\to Q$ és constant $\Vv$ & inclusió\\
+$P$ equival a $Q$ & $P=Q$ & parts equivalents\\
+llei lògica & igualtat de fletxes &
+\end{tabular}
+\end{center}
+
+\section{El que deixem per a més endavant}
+
+Ens falten dues paraules de la lògica: \enquote{per a tot} i
+\enquote{existeix}. Les hem fet servir tota l'estona en parlar \emph{de} les
+fletxes: \enquote{per a tot estadi $X$}, \enquote{hi ha una única aplicació}.
+Però això és el llenguatge amb què enunciem la teoria. Una altra cosa és
+tenir els quantificadors \emph{a dins} del món de les aplicacions, com hi
+tenim $\land$ i $\lor$: com a operacions que transformen una part de
+$A\times B$ en una part de $A$. Per construir-les ens calen els conjunts de
+parts del capítol \ref{cap:conj-parts}, i ho farem al capítol
+\ref{cap:quantificadors}.
+
+\begin{ideaclau}
+La lògica de proposicions ja és dins del món de les aplicacions. Un valor de
+veritat és un element global de $\Dos$; una propietat és una fletxa cap a
+$\Dos$; un connectiu és una fletxa $\Dos\times\Dos\to\Dos$; una llei lògica
+és una igualtat de fletxes, i implicar és incloure. No hem postulat cap taula
+de veritat: totes han sortit de dos axiomes sobre parts i sumes.
+\end{ideaclau}
+
+\section{Lectura clàssica: subconjunts i taules}
+
+En la teoria clàssica, una part de $A$ és un \emph{subconjunt}: un conjunt $S$
+tots els elements del qual són elements de $A$. La seva \emph{funció
+característica} val $\Vv$ en els elements de $S$ i $\Ff$ en els altres, i a
+l'inrevés, cada propietat $P$ determina el subconjunt
+$\{x\in A: P(x)\}$. És el nostre axioma de representació, mirat només en els
+elements globals.
+
+El principi clàssic segons el qual un subconjunt queda determinat pels seus
+elements també es recupera, i aquí sí que cal la separació global.
+
+\begin{proposicio}[La inclusió es veu en els elements globals]\label{prop:incl-globals}
+Siguin $m$ i $n$ dues parts de $A$. Si tot element global de $A$ que pertany a
+$m$ pertany a $n$, aleshores $m\subseteq_A n$. En particular, dues parts amb
+els mateixos elements globals són equivalents.
+\end{proposicio}
+
+\begin{prova}
+Sigui $x\in_X m$; volem veure que $x\in_X n$, és a dir, que
+$\carac{n}\circ x=\Vv\circ\bang_X$. Per a cada element global $t$ de $X$,
+l'element global $x\circ t$ de $A$ pertany a $m$, perquè $x$ passa per $m$.
+Per la hipòtesi, pertany a $n$, i per tant
+\[
+\carac{n}\circ x\circ t=\Vv=\Vv\circ\bang_X\circ t .
+\]
+Les aplicacions $\carac{n}\circ x$ i $\Vv\circ\bang_X$ tenen el mateix valor
+en tots els elements globals de $X$. Per la separació global, són iguals.
+Així, tot element de $m$ és de $n$, i pel teorema \ref{teo:incl-pert},
+$m\subseteq_A n$.
+\end{prova}
+
+La imatge inversa d'una part $S$ de $A$ per una aplicació $f\colon B\to A$
+és l'\emph{antiimatge} $f^{-1}(S)=\{y\in B: f(y)\in S\}$; el
+complement, $A\setminus S$; la intersecció i la unió, les de sempre. En els
+elements globals, les proposicions d'aquest capítol i de l'anterior donen
+exactament aquestes descripcions. La diferència és que aquí no les hem pres com a definicions:
+totes aquestes parts s'han definit amb la seva característica, i les
+descripcions amb elements són teoremes.
+
+En la lògica clàssica, les taules de veritat es donen com a definicions dels
+connectius. Aquí la conjunció és la característica d'una casella, i la seva
+taula és un teorema. El guany no és la taula, que és la mateixa, sinó saber
+d'on surt.
+
+Finalment, podem tancar una qüestió del capítol \ref{cap:monos}. Allà vam
+veure que els monomorfismes són les aplicacions \emph{injectives}, i vam
+deixar pendent la noció dual.
+
+\begin{proposicio}[Epimorfismes i aplicacions exhaustives]\label{prop:epi-exhaustiva}
+En el món de les aplicacions, una aplicació $f\colon A\to B$ és un epimorfisme
+si i només si és exhaustiva: tot element global de $B$ és el valor $f(a)$
+d'algun element global $a$ de $A$.
+\end{proposicio}
+
+\begin{prova}
+Suposem que $f$ és exhaustiva, i siguin $u,v\colon B\to T$ amb
+$u\circ f=v\circ f$. Cada element global $b$ de $B$ és $f\circ a$ per a algun
+$a$, i per tant $u\circ b=u\circ f\circ a=v\circ f\circ a=v\circ b$. Per la
+separació global, $u=v$.
+
+Recíprocament, suposem que $f$ és un epimorfisme i que un element global $b$
+de $B$ no és el valor de cap element global de $A$. Com que $b$ és una part de
+$B$, té una característica $\carac{b}$. Per a cada element global $a$ de $A$,
+l'element $f\circ a$ no pertany a la part $b$, perquè pertànyer-hi vol dir
+$f\circ a=b$. Per tant, $\carac{b}\circ f\circ a$ no és $\Vv$, i ha de ser
+$\Ff$. Per la separació global,
+\[
+\carac{b}\circ f=\Ff\circ\bang_A=(\Ff\circ\bang_B)\circ f ,
+\]
+i cancel·lant l'epimorfisme $f$, $\carac{b}=\Ff\circ\bang_B$. Però aleshores
+$\carac{b}\circ b=\Ff$, i en canvi $\carac{b}\circ b=\Vv$, perquè $b$ pertany a
+la part $b$. Com que $\Vv\neq\Ff$, hem arribat a una contradicció.
+\end{prova}
+
+Una aplicació és \emph{bijectiva} si és injectiva i exhaustiva: si cada
+element global del codomini és el valor d'un únic element global del domini.
+
+\begin{corollari}[Bijectiva vol dir isomorfisme]\label{teo:bijectiva-iso}
+En el món de les aplicacions, una aplicació és un isomorfisme si i només si és
+bijectiva.
+\end{corollari}
+
+\begin{prova}
+Per les proposicions \ref{prop:mono-injectiva} i \ref{prop:epi-exhaustiva},
+ser bijectiva és ser alhora un monomorfisme i un epimorfisme: ser un
+bimorfisme. Tot isomorfisme és un bimorfisme (proposició
+\ref{prop:seccio-mono}), i en el món de les aplicacions tot bimorfisme és un
+isomorfisme (teorema \ref{teo:bimorfisme-iso}).
+\end{prova}
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+Escriviu les quatre aplicacions $\Dos\to\Dos$. Quines parts de $\Dos$
+representen?
+\end{exercici}
+
+\begin{solucio}
+Pel corol·lari \ref{cor:setze} són $\copar{\Vv}{\Vv}$, $\copar{\Vv}{\Ff}$,
+$\copar{\Ff}{\Vv}$ i $\copar{\Ff}{\Ff}$. La primera és la constant
+$\Vv\circ\bang_\Dos$, i representa la part total. La segona és $\id_\Dos$, i
+representa la part $\Vv$. La tercera és $\lnot$, i representa la part $\Ff$.
+La quarta és la constant $\Ff\circ\bang_\Dos$, i representa la part buida
+(proposicions \ref{prop:carac-basiques} i \ref{prop:part-buida}). Llevat
+d'equivalència, $\Dos$ té exactament quatre parts.
+\end{solucio}
+
+\begin{exercici}
+Demostreu que, per a dues parts $m$ i $n$ de $A$,
+$m\cap(m\cup n)\equiv_A m$. Quina llei lògica hi ha al darrere?
+\end{exercici}
+
+\begin{solucio}
+La intersecció està inclosa en $m$. I $m$ està inclosa en $m$ i en $m\cup n$
+(proposició \ref{prop:unio}), de manera que està inclosa en la intersecció
+(teorema \ref{teo:interseccio}). Amb característiques, és la llei
+d'\emph{absorció}, $a\land(a\lor b)=a$, que es comprova amb una taula.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}
+Siguin $f\colon B\to A$ una aplicació i $m$ i $n$ dues parts de $A$.
+Demostreu que $f^{-1}(m\cap n)\equiv_B f^{-1}(m)\cap f^{-1}(n)$.
+\end{exercici}
+
+\begin{exercici}
+Feu la taula de la segona llei de De Morgan i enuncieu-la per a dos predicats
+i per a dues parts.
+\end{exercici}
+
+\begin{exercici}
+Comproveu amb una taula que $a\to b$ i $\lnot b\to\lnot a$ són lògicament
+equivalents (és la llei del \emph{contrarecíproc}). Què diu, traduïda a parts
+amb el teorema \ref{teo:implicacio-tautologia}?
+\end{exercici}
+
+\begin{exercici}
+Demostreu que $a\leftrightarrow b=\Vv$ exactament quan $a=b$. Deduïu-ne que,
+per a dos predicats $P$ i $Q$ sobre $A$, el predicat $P\leftrightarrow Q$ és
+constant $\Vv$ si i només si $P=Q$. \emph{Indicació:} separació global.
+\end{exercici}
+
+\begin{exercici}
+Comproveu que la forma de l'exemple \ref{ex:modus-ponens} és una tautologia.
+Feu el mateix amb $\bigl((a\to b)\land\lnot b\bigr)\to\lnot a$ (el
+\emph{modus tollens}) i llegiu-la com una inclusió de parts.
+\end{exercici}
+
+\begin{exercici}
+De les setze aplicacions $\Dos\times\Dos\to\Dos$, quantes valen $\Vv$ en
+exactament una casella? Escriviu-les totes quatre fent servir només $\lnot$,
+$\land$ i les projeccions.
+\end{exercici}
+
+\begin{exercici}
+Sigui $x\in_X A$ i siguin $m$ i $n$ dues parts de $A$. Doneu un exemple, amb
+la classe, en què $x$ pertany a $m\cup n$ i no pertany ni a $m$ ni a $n$.
+Demostreu que, en canvi, si $X=\Un$ això no pot passar.
+\end{exercici}
+
+\begin{exercici}[La unió, per un altre camí]\label{exr:unio-distributiva}
+Siguin $m$, $n$ i $p$ parts de $A$, amb característiques $P$, $Q$ i $R$.
+Demostrareu el corol·lari \ref{cor:unio-minima} sense passar pels complements.
+\begin{enumerate}
+\item Comproveu, amb una taula de vuit files, la llei distributiva
+\[
+(a\lor b)\land c=(a\land c)\lor(b\land c).
+\]
+Per l'observació \ref{obs:tres-variables}, és una igualtat d'aplicacions
+$(\Dos\times\Dos)\times\Dos\to\Dos$. Deduïu-ne, per substitució, que
+$(P\lor Q)\land R=(P\land R)\lor(Q\land R)$.
+\item Suposeu que $m\subseteq_A p$ i $n\subseteq_A p$. Amb el lema
+\ref{lem:incl-carac}, demostreu que $(P\lor Q)\land R=P\lor Q$, i concloeu que
+$m\cup n\subseteq_A p$.
+\end{enumerate}
+\end{exercici}
+
+\begin{exercici}
+Expliqueu per què la separació global, tota sola, no permet demostrar que hi
+ha setze aplicacions $\Dos\times\Dos\to\Dos$. Quins resultats d'aquest
+capítol ho han fet possible?
+\end{exercici}
+
+\subsection*{Problemes de la lectura clàssica}
+
+\noindent\emph{Aquests problemes venen dels materials clàssics de batxillerat. Es
+resolen en la lectura clàssica, amb elements globals, i fan servir els nombres
+enters, racionals i reals de sempre.}
+
+\begin{exercici}
+Siguin $p$: \enquote{estic content}, $q$: \enquote{estic veient una
+pel·lícula} i $r$: \enquote{estic menjant espaguetis}. Expresseu en paraules:
+(a) $(q\lor r)\to p$; (b) $r\to p$; (c) $q\lor(r\to p)$;
+(d) $(q\to\lnot p)\land(r\to\lnot p)$. Demostreu amb una taula que (d) és la
+mateixa forma que $(q\lor r)\to\lnot p$.
+\end{exercici}
+
+\begin{exercici}
+Simplifiqueu: (a) $\lnot(a\to\lnot b)$; (b) $(b\land c)\to b$;
+(c) $\lnot(a\to b)\lor b$; (d) $(a\to b)\lor b$.
+\resposta{(a) $a\land b$; (b) la constant $\Vv$; (c) $a\lor b$; (d) $a\to b$.}
+\end{exercici}
+
+\begin{exercici}
+Simplifiqueu, per a parts $m$, $n$ i $k$ d'un conjunt $U$:
+(a) $(m\cap n)\cup(m\cap n^c)\cup(m^c\cap n)\cup(m^c\cap n^c)$;
+(b) $(m\cap n)\cup(m\cap k)\cup(m^c\cup n^c)^c$.
+Interpreteu (a): les quatre parts són les imatges inverses de les quatre
+caselles per $\parell{\carac{m}}{\carac{n}}\colon U\to\Dos\times\Dos$.
+\resposta{(a) La part total; (b) $m\cap(n\cup k)$.}
+\end{exercici}
+
+\begin{exercici}
+Quantes formes proposicionals diferents hi ha amb tres variables? Quantes són
+tautologies?
+\resposta{$2^{8}=256$, tantes com maneres d'omplir una taula de vuit files;
+només una és una tautologia, la constant $\Vv$.}
+\end{exercici}

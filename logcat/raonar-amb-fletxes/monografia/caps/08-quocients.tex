@@ -1,0 +1,832 @@
+\chapter{Quocients i particions}
+\label{cap:quocients}
+
+Al capítol \ref{cap:relacions} hem vist que tota aplicació determina una
+relació d'equivalència: dos elements estan relacionats quan l'aplicació els
+dona el mateix valor. I hem acabat amb la pregunta inversa: \emph{donada una
+relació d'equivalència, hi ha alguna aplicació que identifiqui exactament els
+elements relacionats?}
+
+Tornem als alumnes de la classe. Si només ens interessa el mes de naixement,
+no cal un registre amb una línia per a cada alumne: n'hi ha prou amb un
+registre de grups, un per a cada mes en què ha nascut algú. Dos alumnes van
+al mateix grup exactament quan han nascut el mateix mes. Construir aquest
+registre és formar un \textbf{quocient}. No el definirem com un conjunt fet de
+subconjunts. Com sempre, direm què ha de complir l'aplicació que envia cada
+alumne al seu grup, i la reconeixerem per una propietat universal.
+
+Ens caldran dos axiomes nous, que convé no confondre. El primer assegura que
+el quocient \emph{existeix}. El segon, que en formar-lo no identifiquem
+\emph{més} elements dels que volíem. No farem servir l'axioma d'elecció, ni
+suposarem que es pot triar un representant de cada grup.
+
+\section{Identificar elements: el problema del quocient}
+
+\subsection*{Un registre amb menys noms}
+
+Sigui $C$ el conjunt dels alumnes de la classe, $M$ el dels mesos, i
+$n\colon C\to M$ l'aplicació \enquote{mes de naixement}. El seu parell nucli
+(definició \ref{def:nucli}) relaciona dos alumnes quan han nascut el mateix
+mes. Per a cada alumne $a$ sabem construir la seva classe $[a]$, que és una
+part de $C$ (definició \ref{def:classe}). Però això no ens dona encara un
+conjunt nou amb \emph{un element per a cada classe}.
+
+Una imatge pot ajudar. Agafeu una tira de paper i enganxeu-ne els dos
+extrems: obteniu una anella. No heu afegit ni tret paper; heu \emph{decidit
+que dos punts passen a ser el mateix}. Un quocient fa això amb un conjunt:
+enganxa els elements relacionats.
+
+\subsection*{El que busquem}
+
+Sigui $r\colon R\hookrightarrow A\times A$ una relació d'equivalència, amb
+projeccions $r_1,r_2\colon R\to A$. Pensant en $R$ com un full de dues
+columnes, $r_1$ i $r_2$ envien cada línia al seu primer i al seu segon nom.
+Busquem un conjunt $Q$ i una aplicació $q\colon A\to Q$ que enganxi els dos
+noms de cada línia:
+\[
+q\circ r_1=q\circ r_2 .
+\]
+
+\begin{definicio}[Compatibilitat]\label{def:compatible-quoc}
+Una aplicació $h\colon A\to B$ és \textbf{compatible} amb una relació
+$r\colon R\hookrightarrow A\times A$ si $h\circ r_1=h\circ r_2$.
+\end{definicio}
+
+És una igualtat entre dues fletxes. Amb elements, diu el que esperem.
+
+\begin{proposicio}\label{prop:compatible-estadis}
+Una aplicació $h\colon A\to B$ és compatible amb $r$ si i només si, per a tot
+estadi $X$ i tots $x,y\in_X A$,
+\[
+x\mathrel{r_X}y\quad\Longrightarrow\quad h\circ x=h\circ y .
+\]
+\end{proposicio}
+
+\begin{prova}
+Si $h\circ r_1=h\circ r_2$ i $t$ és un testimoni de $x\mathrel{r_X}y$,
+aleshores $h\circ x=h\circ r_1\circ t=h\circ r_2\circ t=h\circ y$.
+Recíprocament, les projeccions $r_1$ i $r_2$ són dos elements de $A$ en
+l'estadi $R$, i estan relacionats, amb testimoni $\id_R$. La condició, aplicada
+a aquests dos elements, dona $h\circ r_1=h\circ r_2$.
+\end{prova}
+
+Una aplicació compatible amb \enquote{haver nascut el mateix mes} és una dada
+que tenen igual tots els alumnes d'un mateix mes: el mes mateix, o el trimestre
+de naixement.
+
+Però ser compatible no és suficient per ser el quocient. L'aplicació
+$\bang_A\colon A\to\Un$ és compatible amb qualsevol relació: posa tota la
+classe en un sol grup, i enganxa també els alumnes de mesos diferents. Volem
+l'aplicació compatible que enganxi \emph{tan poc com es pugui}.
+
+\begin{ideaclau}
+Una aplicació que identifica els elements relacionats no és necessàriament un
+quocient. El quocient ha de ser \emph{universal} entre totes les aplicacions
+compatibles: totes han de passar per ell.
+\end{ideaclau}
+
+\section{Coequalitzadors: la propietat universal}
+
+\subsection*{L'agenda amb contactes repetits}
+
+Per enunciar la propietat universal no cal partir d'una relació
+d'equivalència. Val per a dues aplicacions qualssevol amb el mateix domini i
+el mateix codomini, i un exemple ho fa veure.
+
+Una agenda de contactes, $A$, té repeticions: la mateixa persona hi surt com
+a \enquote{Marta}, \enquote{Marta feina} i \enquote{M. Vila}. Algú ha preparat
+una llista de fusions, $S$: cada línia diu \enquote{aquest contacte i aquest
+altre són la mateixa persona}. Són dues aplicacions,
+\[
+u,v\colon S\longrightarrow A ,
+\]
+el primer i el segon contacte de cada línia. Volem l'agenda neta, $Q$, i
+l'aplicació $q\colon A\to Q$ que digui a quina persona correspon cada contacte
+antic.
+
+Fixeu-vos en un detall. Si la llista diu \enquote{Marta és Marta feina} i
+\enquote{Marta feina és M. Vila}, l'agenda neta ajuntarà també \enquote{Marta}
+amb \enquote{M. Vila}, encara que cap línia no ho digui. El resultat pot
+identificar més parelles que les de la llista: totes les que se'n dedueixen.
+
+\subsection*{La definició}
+
+Diem que una aplicació $h\colon A\to B$ \textbf{coiguala} dues aplicacions
+$u,v\colon S\to A$ si $h\circ u=h\circ v$.
+
+\begin{definicio}[Coequalitzador]\label{def:coequalitzador}
+Un \textbf{coequalitzador} de $u,v\colon S\to A$ és una aplicació
+$q\colon A\to Q$ tal que:
+\begin{enumerate}
+\item $q\circ u=q\circ v$;
+\item per a tota aplicació $h\colon A\to B$ amb $h\circ u=h\circ v$, hi ha
+una \emph{única} aplicació $\bar h\colon Q\to B$ amb $\bar h\circ q=h$.
+\end{enumerate}
+\end{definicio}
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+S \arrow[r,shift left=.55ex,"u"] \arrow[r,shift right=.55ex,"v"']
+  & A \arrow[r,"q"] \arrow[dr,"h"'] & Q \arrow[d,dashed,"\bar h"]\\
+  & & B
+\end{tikzcd}
+\]
+La primera condició diu que $q$ fa les identificacions demanades. La segona,
+que no en fa cap de sobrera: tota altra aplicació que les faci passa per $q$,
+i d'una sola manera.
+
+\begin{axioma}[Coequalitzadors]\label{ax:coequalitzadors}
+En el món de les aplicacions, tot parell d'aplicacions amb el mateix domini i
+el mateix codomini té un coequalitzador.
+\end{axioma}
+
+És un axioma d'existència, com els dels productes i de les sumes.\footnote{A \emph{Conjunts}, aquest axioma i el següent
+porten els números 14 i 15.} I, com allà, la propietat universal determina el
+que construeix.
+
+\begin{proposicio}[Unicitat]\label{prop:coeq-unic}
+Si $q\colon A\to Q$ i $q'\colon A\to Q'$ són coequalitzadors del mateix parell
+$u,v$, hi ha un únic isomorfisme $w\colon Q\to Q'$ amb $w\circ q=q'$.
+\end{proposicio}
+
+\begin{prova}
+És el patró dels capítols \ref{cap:punts} i \ref{cap:construccions}. Els
+candidats són les aplicacions que coigualen $u$ i $v$, i un coequalitzador és
+un candidat des del qual hi ha una única fletxa cap a cada altre candidat: un
+objecte inicial del món dels candidats. Diguem-ho, tanmateix, directament. La
+propietat de $q$, aplicada a $q'$, dona una única $w$ amb $w\circ q=q'$. La
+de $q'$, aplicada a $q$, dona $w'$ amb $w'\circ q'=q$. Aleshores
+$(w'\circ w)\circ q=q=\id_Q\circ q$, i per la unicitat de la propietat de
+$q$, aplicada a $q$ mateix, $w'\circ w=\id_Q$. Igualment,
+$w\circ w'=\id_{Q'}$.
+\end{prova}
+
+\begin{proposicio}\label{prop:coeq-epi}
+Tot coequalitzador és un epimorfisme.
+\end{proposicio}
+
+\begin{prova}
+Sigui $q$ un coequalitzador de $u,v$, i siguin $f,g\colon Q\to B$ amb
+$f\circ q=g\circ q$. L'aplicació $h=f\circ q$ coiguala $u$ i $v$, i tant $f$
+com $g$ compleixen $f\circ q=h$ i $g\circ q=h$. Com que només n'hi pot haver
+una, $f=g$.
+\end{prova}
+
+\begin{exemple}\label{ex:coeq-senzills}
+\begin{itemize}
+\item \emph{No enganxar res.} Si $u=v$, la identitat $\id_A$ és un
+coequalitzador: tota $h$ coiguala $u$ i $v$, i passa per $\id_A$ d'una sola
+manera, amb $\bar h=h$. Una llista de fusions on cada línia diu \enquote{Marta
+és Marta} no canvia l'agenda.
+\item \emph{Enganxar els dos elements de $\Dos$.} Un coequalitzador de
+$\Vv,\Ff\colon\Un\to\Dos$ és $\bang_\Dos\colon\Dos\to\Un$. En efecte, si
+$h\colon\Dos\to B$ compleix $h\circ\Vv=h\circ\Ff$, sigui $b$ aquest element
+global de $B$. Les aplicacions $h$ i $b\circ\bang_\Dos$ tenen el mateix valor
+en $\Vv$ i en $\Ff$, i per tant són iguals (proposició
+\ref{prop:des-de-dos}). I $b$ és l'única possibilitat, perquè
+$\bar h\circ\bang_\Dos=h$ obliga $\bar h=h\circ\Vv$.
+\end{itemize}
+\end{exemple}
+
+\section{El quocient d'una relació d'equivalència}
+
+\begin{definicio}[Quocient]\label{def:quocient}
+Sigui $r\colon R\hookrightarrow A\times A$ una relació d'equivalència. Un
+\textbf{quocient} de $A$ per $r$ és un coequalitzador de les seves projeccions
+$r_1$ i $r_2$:
+\[
+q\colon A\epito Q .
+\]
+Quan n'hàgim fixat un, escriurem $Q=A/r$. L'aplicació $q$ és la
+\textbf{projecció al quocient}.
+\end{definicio}
+
+Per l'axioma \ref{ax:coequalitzadors}, tota relació d'equivalència té un
+quocient, i per la proposició \ref{prop:coeq-unic}, dos quocients
+s'identifiquen per un únic isomorfisme compatible. Com amb el producte i la
+suma, tant se val quin triem.
+
+Què en sabem? Que $q$ és compatible amb $r$. Per la proposició
+\ref{prop:compatible-estadis}, elements relacionats tenen el mateix valor.
+
+\begin{proposicio}\label{prop:rel-nuc-quot}
+Si $q\colon A\to Q$ és un quocient de $r$, aleshores
+$r\subseteq\operatorname{Nuc}(q)$.
+\end{proposicio}
+
+\begin{prova}
+Si $x\mathrel{r_X}y$, aleshores $q\circ x=q\circ y$, perquè $q$ és
+compatible; i això és $x\mathrel{\operatorname{Nuc}(q)_X}y$ (proposició
+\ref{prop:nucli-elements}). Pel teorema \ref{teo:incl-pert}, que llegeix la
+inclusió per pertinença, $r\subseteq\operatorname{Nuc}(q)$.
+\end{prova}
+
+\subsection*{La condició que faltava}
+
+I la inclusió contrària? Si $q\circ x=q\circ y$, estaven relacionats $x$ i
+$y$? Amb l'agenda hem vist que un coequalitzador pot identificar més parelles
+que les de la llista: les que se'n dedueixen. En una relació
+d'equivalència ja no hi ha res per deduir, perquè la reflexivitat, la simetria
+i la transitivitat ja hi són. Esperem, doncs, que el quocient no enganxi res
+més. La propietat universal del coequalitzador, per si sola, no dona
+immediatament aquesta inclusió. Amb els axiomes que ja tenim es podria
+obtenir per mitjà de la separació global;\footnote{Per a cada element global
+$a$, la característica de la classe $[a]$ és compatible amb $r$ i passa pel
+quocient; d'aquí resulta que si $q\circ a=q\circ b$, aleshores
+$a\mathrel{r}b$, i la separació global ho estén a tots els estadis. Al
+capítol \ref{cap:conj-parts}, amb els conjunts d'aplicacions, en donarem una
+demostració amb fletxes (corol·lari \ref{cor:efectivitat-teorema}). En canvi, sense la separació global, i abans de disposar dels conjunts
+d'aplicacions, l'axioma és necessari en aquest punt: hi ha un món de fletxes
+que compleix tots els altres axiomes que tenim fins aquí i on una relació
+d'equivalència no és efectiva. No el descrivim aquí, perquè demana eines que
+no són d'aquesta monografia.} per
+conservar una exposició estructural, sense reduir la demostració als elements
+globals, adoptem l'efectivitat com a axioma explícit, igual que \emph{Conjunts}.
+
+\begin{axioma}[Efectivitat de les relacions d'equivalència]\label{ax:efectivitat}
+En el món de les aplicacions, tota relació d'equivalència $r$ en un conjunt
+$A$ té un quocient $q$ tal que $r\equiv\operatorname{Nuc}(q)$.
+\end{axioma}
+
+L'axioma parla d'\emph{algun} quocient. Però tant se val quin.
+
+\begin{lema}\label{lem:efectivitat-qual-q}
+Si $q$ i $q'$ són dos quocients de la mateixa relació $r$, aleshores
+$\operatorname{Nuc}(q)\equiv\operatorname{Nuc}(q')$.
+\end{lema}
+
+\begin{prova}
+Hi ha un isomorfisme $w$ amb $q'=w\circ q$ (proposició \ref{prop:coeq-unic}).
+Per a tots $x,y\in_X A$: si $q\circ x=q\circ y$, component amb $w$ obtenim
+$q'\circ x=q'\circ y$; i a l'inrevés, component amb $w^{-1}$. Les dues
+relacions tenen els mateixos elements en tots els estadis, i són equivalents
+(corol·lari \ref{cor:equiv-elements}).
+\end{prova}
+
+\begin{teorema}[El quocient identifica exactament els relacionats]\label{teo:quoc-exacte}
+Sigui $r$ una relació d'equivalència en $A$, i $q\colon A\to A/r$ un quocient
+qualsevol. Per a tot estadi $X$ i tots $x,y\in_X A$,
+\[
+q\circ x=q\circ y\quad\Longleftrightarrow\quad x\mathrel{r_X}y .
+\]
+\end{teorema}
+
+\begin{prova}
+L'axioma d'efectivitat dona un quocient $q_0$ amb
+$r\equiv\operatorname{Nuc}(q_0)$, i pel lema,
+$\operatorname{Nuc}(q_0)\equiv\operatorname{Nuc}(q)$. Per tant,
+$r\equiv\operatorname{Nuc}(q)$: les dues relacions tenen els mateixos
+elements, i els de $\operatorname{Nuc}(q)$ són els parells amb
+$q\circ x=q\circ y$ (proposició \ref{prop:nucli-elements}).
+\end{prova}
+
+Això respon la pregunta amb què vam tancar el capítol anterior.
+
+\begin{corollari}\label{cor:equiv-es-nucli}
+Una relació en $A$ és d'equivalència si i només si és equivalent al parell
+nucli d'alguna aplicació amb domini $A$.
+\end{corollari}
+
+\begin{prova}
+Un parell nucli és una relació d'equivalència (teorema
+\ref{teo:nucli-equivalencia}), i les tres propietats es conserven en passar a
+una part equivalent, perquè només parlen dels elements relacionats.
+Recíprocament, una relació d'equivalència és equivalent al parell nucli del
+seu quocient.
+\end{prova}
+
+\begin{ideaclau}
+\textbf{Coequalitzador}: tota aplicació compatible passa pel quocient, d'una
+sola manera. \textbf{Efectivitat}: dos elements tenen el mateix valor pel
+quocient si i només si ja estaven relacionats. La primera propietat diu que el
+quocient no enganxa res que no enganxin totes les aplicacions compatibles; la
+segona, que no enganxa res que no fos a la relació.
+\end{ideaclau}
+
+\subsection*{Un quocient fet a mà}
+
+Tres alumnes: l'Anna, en Biel i la Carla. L'Anna i en Biel han nascut al
+març; la Carla, al maig. El conjunt dels tres alumnes és
+$A=(\Un+\Un)+\Un$, i les tres injeccions són tres elements globals, que
+anomenem $a$, $b$ i $c$. Aplicant dues vegades que les injeccions determinen
+(proposició \ref{prop:inj-determinen}), una aplicació que surt de $A$ queda
+determinada pels seus valors en $a$, $b$ i $c$, i qualssevol tres valors són
+possibles. Definim per casos
+\[
+q\colon A\longrightarrow\Dos,\qquad q\circ a=\Vv,\quad q\circ b=\Vv,\quad
+q\circ c=\Ff ,
+\]
+on $\Vv$ fa de \enquote{març} i $\Ff$ de \enquote{maig}. Sigui
+$r=\operatorname{Nuc}(q)$: la relació \enquote{mateix mes}.
+
+\begin{exemple}\label{ex:quoc-tres}
+\emph{L'aplicació $q$ és un quocient de $r$}, i ho podem comprovar sense cap
+dels dos axiomes nous. Per la definició de parell nucli, $q$ és compatible
+amb $r$. Sigui ara $h\colon A\to B$ una aplicació compatible amb $r$. Com que
+$q\circ a=q\circ b$, tenim $a\mathrel{r}b$, i per tant $h\circ a=h\circ b$.
+Definim $\bar h\colon\Dos\to B$ per casos:
+\[
+\bar h\circ\Vv=h\circ a,\qquad\bar h\circ\Ff=h\circ c .
+\]
+Les aplicacions $\bar h\circ q$ i $h$ tenen el mateix valor en $a$, en $b$
+(perquè $h\circ b=h\circ a$) i en $c$, i per tant són iguals. I $\bar h$ és
+l'única possible: si $g\circ q=h$, aleshores $g\circ\Vv=g\circ q\circ a=h\circ
+a$ i $g\circ\Ff=h\circ c$.
+\end{exemple}
+
+El quocient no conserva els tres noms, sinó els dos mesos. I fixeu-vos com
+hem calculat $\bar h$: el valor del grup \enquote{març} és el valor de
+l'Anna. Hauríem pogut triar en Biel, i hauria donat el mateix, perquè $h$ és
+compatible. Això es pot dir en general.
+
+\begin{proposicio}[Quan hi ha representants]\label{prop:quoc-seccio}
+Sigui $q\colon A\to Q$ una aplicació que té una secció $s\colon Q\to A$, és a
+dir, $q\circ s=\id_Q$. Aleshores $q$ és un quocient del seu parell nucli, i
+per a cada $h$ compatible, $\bar h=h\circ s$.
+\end{proposicio}
+
+\begin{prova}
+Sigui $h\colon A\to B$ compatible amb $\operatorname{Nuc}(q)$. Els elements
+$s\circ q$ i $\id_A$, en l'estadi $A$, tenen el mateix valor per $q$, perquè
+$q\circ s\circ q=q$. Estan, doncs, relacionats pel parell nucli, i com que
+$h$ és compatible, $h\circ s\circ q=h$. Així $\bar h=h\circ s$ compleix
+$\bar h\circ q=h$. És l'única, perquè $q$ té una secció i per tant és un
+epimorfisme (proposició \ref{prop:seccio-mono}).
+\end{prova}
+
+Una secció de $q$ tria un \emph{representant} de cada grup: un delegat per a
+cada mes. A l'exemple, $s=\copar{a}{c}$ tria l'Anna i la Carla. Quan hi ha
+delegats, el valor d'un grup és el valor del seu delegat.
+
+\begin{observacio}[No sempre tenim delegats]
+La proposició té una hipòtesi: que hi hagi una secció. En general no en sabem
+res. Si tota aplicació exhaustiva té una secció és el que afirma l'axioma
+d'elecció, del qual vam parlar al capítol \ref{cap:monos}, i que no hem
+adoptat. Per això la propietat universal és tan útil: produeix $\bar h$ sense
+haver de triar ningú.
+\end{observacio}
+
+\section{Definir una aplicació sobre un quocient}
+
+\subsection*{El rellotge}
+
+Un rellotge d'agulles no distingeix les $3$ de les $15$: mostra les hores
+\enquote{mòdul $12$}. Entre els nombres enters, diem que dos nombres són
+congruents mòdul $12$ si la seva diferència és múltiple de $12$. És una
+relació d'equivalència, com la de l'exemple \ref{ex:residus}, i el seu
+quocient és l'esfera del rellotge: dotze posicions.
+
+Volem definir, a l'esfera, l'operació \enquote{avançar cinc hores}. La
+manera natural és dir: agafeu una hora $n$ que el rellotge mostri en aquella
+posició, i aneu a la posició de $n+5$. Però una posició correspon a moltes
+hores: $3$, $15$, $27$, $-9$. Dona el mateix resultat, triem la que triem? Sí:
+si $n$ i $n'$ difereixen en un múltiple de $12$, també $n+5$ i $n'+5$. Diem
+que l'operació està \textbf{ben definida}.
+
+En canvi, \enquote{la meitat de l'hora} no està ben definida a l'esfera: les
+$2$ i les $14$ són a la mateixa posició, però l'$1$ i les $7$, no.
+
+Estar ben definit és ser compatible, i el que hem fet és aplicar la propietat
+universal.
+
+\begin{teorema}[Propietat universal del quocient]\label{teo:prop-universal-quoc}\label{teo:quocient}
+Sigui $r$ una relació d'equivalència en $A$, i $q\colon A\to A/r$ un quocient.
+Per a una aplicació $h\colon A\to B$, són equivalents:
+\begin{enumerate}
+\item $h$ és compatible amb $r$;
+\item hi ha una aplicació $\bar h\colon A/r\to B$ amb $h=\bar h\circ q$.
+\end{enumerate}
+En aquest cas, $\bar h$ és única.
+\end{teorema}
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+A \arrow[r,two heads,"q"] \arrow[dr,"h"'] & A/r \arrow[d,dashed,"\bar h"]\\
+& B
+\end{tikzcd}
+\]
+
+\begin{prova}
+Si $h=\bar h\circ q$, aleshores
+$h\circ r_1=\bar h\circ q\circ r_1=\bar h\circ q\circ r_2=h\circ r_2$.
+Recíprocament, si $h$ és compatible, la definició de coequalitzador dona
+$\bar h$, i diu que és única.
+\end{prova}
+
+\begin{exemple}\label{ex:quoc-mesos}
+Sigui $q\colon C\to C/r$ el quocient de la classe per \enquote{mateix mes}.
+\begin{itemize}
+\item L'aplicació $e\colon C\to E$ que diu en quin trimestre de l'any va
+néixer cada alumne és compatible: dos alumnes del mateix mes van néixer el
+mateix trimestre. Per tant, hi ha una única
+$\bar e\colon C/r\to E$ amb $e=\bar e\circ q$: el trimestre de cada grup.
+\item L'aplicació \enquote{alçada} no és necessàriament compatible: si dos
+alumnes del mateix mes tenen alçades diferents, no passa pel quocient, i no
+hi ha cap \enquote{alçada del grup}.
+\item El mes mateix, $n\colon C\to M$, és compatible. Dona
+$\bar n\colon C/r\to M$, que diu de quin mes és cada grup. Aquí es veu la
+diferència entre $C/r$ i $M$: si ningú no ha nascut a l'agost, l'agost és a
+$M$ però no és el mes de cap grup. Al capítol següent estudiarem aquesta
+aplicació $\bar n$.
+\end{itemize}
+\end{exemple}
+
+\begin{exemple}[Tornem al rellotge]
+Sigui $q$ la projecció dels enters a l'esfera del rellotge, i $h$ l'aplicació
+que a cada enter $n$ li fa correspondre la posició de $n+5$, és a dir,
+$h(n)=q(n+5)$. És compatible, com hem comprovat. La propietat universal dona
+una única aplicació $\bar h$ de l'esfera en ella mateixa amb
+$\bar h\circ q=h$: és \enquote{avançar cinc hores}.
+\end{exemple}
+
+\begin{exemple}[Lectura clàssica: la paritat dels enters]\label{ex:paritat-enters}
+Un exemple escrit del tot, amb els nombres enters de sempre (que en aquesta
+monografia no hem construït). Diem que $a\sim b$ si $a-b$ és parell. El
+quocient $\Z/{\sim}$ té dues classes: la dels parells, $P$, i la dels senars,
+$S$. La projecció $q$ envia cada enter a la seva classe.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Z \arrow[r,two heads,"q"] \arrow[dr,"f"'] & \{P,S\} \arrow[d,dashed,"\bar f"]\\
+& \{0,1\}
+\end{tikzcd}
+\]
+\begin{itemize}
+\item Sigui $f\colon\Z\to\{0,1\}$ el residu de dividir per $2$. És
+compatible: si $a-b$ és parell, $a$ i $b$ tenen el mateix residu. La propietat
+universal dona una única $\bar f$ amb $f=\bar f\circ q$, i no hi ha res a
+triar: $\bar f(P)=0$ i $\bar f(S)=1$. Per calcular $f(7)$ podem anar
+directament, o passar per la classe: $7\mapsto S\mapsto1$.
+\item Sigui $g(n)=(-1)^n$. També és compatible, i $\bar g(P)=1$,
+$\bar g(S)=-1$.
+\item Sigui $h$ el residu de dividir per $4$. No és compatible: $0\sim2$,
+però $h(0)=0$ i $h(2)=2$. No hi ha cap $\bar h$: la classe $P$ hauria d'anar
+a parar alhora a $0$ i a $2$.
+\end{itemize}
+\emph{Què diu, doncs, la propietat universal?} Que les aplicacions que surten
+del quocient són exactament les aplicacions que surten de $\Z$ i no
+distingeixen els nombres relacionats. Definir una cosa \enquote{sobre les
+classes} és definir-la sobre els nombres i comprovar que és compatible.
+\end{exemple}
+
+\begin{observacio}[Per què no definim \enquote{per representants}]
+La frase \enquote{trieu un representant de cada classe i calculeu} amaga dues
+coses. La primera, que cal comprovar que el resultat no depèn del representant:
+és la compatibilitat. La segona, més subtil: una tria de representants de
+totes les classes, si la tenim, és una aplicació, una secció de $q$; el que no
+està garantit és que n'hi hagi cap. La propietat universal resol totes dues
+coses: demana la compatibilitat, i dona $\bar h$ sense necessitat de cap
+secció.
+\end{observacio}
+
+\section{Classes d'equivalència i particions}
+
+\subsection*{Una classe és allò que va a parar a un mateix lloc}
+
+Al capítol \ref{cap:relacions} vam construir, per a cada element global $a$
+de $A$, la seva classe $[a]$. Ara que tenim el quocient, la podem descriure
+d'una altra manera: és la part dels elements que $q$ envia on envia $a$.
+
+\begin{teorema}[Les classes i el quocient]\label{teo:classe-fibra}
+Sigui $q\colon A\to A/r$ un quocient d'una relació d'equivalència $r$, i $a$
+un element global de $A$. Aleshores $q\circ a$ és un element global de $A/r$,
+i per tant una part, i
+\[
+[a]\equiv_A q^{-1}(q\circ a) .
+\]
+És a dir, per a tot $x\in_X A$: \ $x\in_X[a]$ si i només si
+$q\circ x=q\circ a\circ\bang_X$.
+\end{teorema}
+
+\begin{prova}
+Per la proposició \ref{prop:classe-elements}, $x\in_X[a]$ si i només si
+$(a\circ\bang_X)\mathrel{r_X}x$, i pel teorema \ref{teo:quoc-exacte}, això
+equival a $q\circ a\circ\bang_X=q\circ x$. D'altra banda, $x$ pertany a la
+imatge inversa $q^{-1}(q\circ a)$ si i només si $q\circ x$ pertany a la part
+$q\circ a$ (proposició \ref{prop:imatge-inversa}), és a dir, si
+$q\circ x=q\circ a\circ\bang_X$. Les dues parts tenen els mateixos elements.
+\end{prova}
+
+La classe de la Júlia és la part dels alumnes que van al mateix grup que ella.
+D'aquesta part se'n diu també la \emph{fibra} de $q$ sobre el grup.
+
+\begin{corollari}\label{cor:classes-quocient}
+Per a dos elements globals $a$ i $b$ de $A$:
+\[
+a\mathrel{r}b\quad\Longleftrightarrow\quad[a]\equiv_A[b]
+\quad\Longleftrightarrow\quad q\circ a=q\circ b .
+\]
+\end{corollari}
+
+\begin{prova}
+La primera i la tercera condició són equivalents pel teorema
+\ref{teo:quoc-exacte}. Si $a\mathrel{r}b$, les classes són equivalents
+(teorema \ref{teo:classes}). I si les classes són equivalents, com que $b$
+pertany a $[b]$, pertany a $[a]$, i això vol dir $a\mathrel{r}b$.
+\end{prova}
+
+\begin{proposicio}[Tot element del quocient ve d'algú]\label{prop:quoc-punts-repres}
+Si $q\colon A\to Q$ és un quocient, per a cada element global $b$ de $Q$ hi
+ha un element global $a$ de $A$ amb $q\circ a=b$.
+\end{proposicio}
+
+\begin{prova}
+Un quocient és un coequalitzador, i per tant un epimorfisme (proposició
+\ref{prop:coeq-epi}). En el món de les aplicacions, els epimorfismes són les
+aplicacions exhaustives (proposició \ref{prop:epi-exhaustiva}).
+\end{prova}
+
+Cada grup de mes té algun alumne. Els elements globals del quocient
+corresponen, doncs, a les classes: cadascun és $q\circ a$ per a algun $a$, i
+dos elements $a$ i $b$ donen el mateix exactament quan tenen la mateixa
+classe.
+
+\begin{observacio}[Un representant per a cada grup no és una secció]
+La proposició diu que \emph{cada} element global del quocient té algun
+representant. No diu que hi hagi una aplicació $s\colon Q\to A$ que els triï
+tots alhora, ni que un element $b\in_X Q$ en un estadi qualsevol es pugui
+escriure com $q\circ a$ amb $a\in_X A$. Totes dues coses són més fortes, i no
+es dedueixen que $q$ sigui un epimorfisme. Trobar-ne un cada vegada i
+tenir-los tots en una aplicació són coses diferents: és, una altra vegada, la
+distància que hi ha entre una llista de valors i una aplicació.
+\end{observacio}
+
+\subsection*{Particions}
+
+La tutora reparteix la classe en grups de treball. El que fa és donar una
+aplicació $p\colon C\to G$, \enquote{a quin grup va cada alumne}, de manera
+que cap grup no quedi buit. Dos alumnes \enquote{van al mateix grup}: és una
+relació d'equivalència, el parell nucli de $p$. I a l'inrevés, si primer diem
+quins alumnes volem junts, amb una relació d'equivalència, el quocient ens
+dona els grups. Repartir en grups i dir qui va amb qui són la mateixa cosa.
+
+La teoria clàssica en diu una \emph{partició}, i la descriu com una família de
+subconjunts. Nosaltres encara no tenim el conjunt de les parts d'un conjunt
+(arribarà al capítol \ref{cap:conj-parts}), i
+la descriurem amb l'aplicació que diu a quina peça va cada element.
+
+\begin{definicio}\label{def:epi-regular}
+Un \textbf{epimorfisme regular} és una aplicació que és el coequalitzador
+d'algun parell d'aplicacions. Una \textbf{partició} d'un conjunt $A$ és un
+epimorfisme regular amb domini $A$,
+\[
+p\colon A\epito P .
+\]
+Dues particions $p$ i $p'$ es consideren la mateixa si hi ha un isomorfisme
+$w$ amb $p'=w\circ p$.
+\end{definicio}
+
+Tot epimorfisme regular és un epimorfisme (proposició \ref{prop:coeq-epi}).
+Que, en el món de les aplicacions, tot epimorfisme sigui regular també és
+cert, però encara no ho hem demostrat: ho farem al capítol següent (teorema
+\ref{teo:epi-regular}). Fins aleshores mantenim la distinció.
+
+\begin{lema}\label{lem:epi-regular-nuc}
+Un epimorfisme regular és un quocient del seu parell nucli.
+\end{lema}
+
+\begin{prova}
+Sigui $p\colon A\to P$ un coequalitzador de $u,v\colon S\to A$, i siguin
+$k_1,k_2\colon K\to A$ les projeccions de $\operatorname{Nuc}(p)$. Sabem que
+$p\circ k_1=p\circ k_2$. Sigui ara $h\colon A\to B$ amb
+$h\circ k_1=h\circ k_2$. Com que $p\circ u=p\circ v$, els elements $u$ i $v$
+de $A$, en l'estadi $S$, estan relacionats pel parell nucli: hi ha
+$t\colon S\to K$ amb $k_1\circ t=u$ i $k_2\circ t=v$. Aleshores
+\[
+h\circ u=h\circ k_1\circ t=h\circ k_2\circ t=h\circ v ,
+\]
+i com que $p$ és un coequalitzador de $u,v$, hi ha una única $\bar h$ amb
+$\bar h\circ p=h$. Per tant, $p$ és també un coequalitzador de $k_1,k_2$.
+\end{prova}
+
+Amb l'agenda: l'agenda neta és el quocient de la relació \enquote{ser la
+mateixa persona}, que conté la llista de fusions i tot el que se'n dedueix.
+
+\begin{teorema}[Relacions d'equivalència i particions]\label{teo:equiv-particions}
+Sigui $A$ un conjunt.
+\begin{enumerate}
+\item Si $r$ és una relació d'equivalència en $A$ i $q$ n'és un quocient,
+aleshores $q$ és una partició de $A$, i
+$\operatorname{Nuc}(q)\equiv r$.
+\item Si $p$ és una partició de $A$, aleshores $\operatorname{Nuc}(p)$ és una
+relació d'equivalència en $A$, i $p$ n'és un quocient.
+\end{enumerate}
+Així, passar d'una relació d'equivalència al seu quocient i d'una partició al
+seu parell nucli són operacions inverses l'una de l'altra, llevat
+d'equivalència de parts i d'isomorfisme compatible.
+\end{teorema}
+
+\begin{prova}
+(1) Un quocient és un coequalitzador, i per tant un epimorfisme regular. La
+segona afirmació és el teorema \ref{teo:quoc-exacte}. (2) El parell nucli és
+una relació d'equivalència (teorema \ref{teo:nucli-equivalencia}), i $p$ n'és
+un quocient pel lema. Finalment, si sortim de $r$, anem a $q$ i tornem,
+obtenim $\operatorname{Nuc}(q)\equiv r$; i si sortim de $p$, anem a
+$\operatorname{Nuc}(p)$ i en prenem un quocient $q$, aleshores $p$ i $q$ són
+dos quocients de la mateixa relació, i s'identifiquen per un únic isomorfisme
+compatible (proposició \ref{prop:coeq-unic}).
+\end{prova}
+
+\begin{ideaclau}
+Una mateixa manera d'agrupar els elements d'un conjunt té tres lectures: una
+\textbf{relació d'equivalència}, que diu quins elements van junts; una
+\textbf{partició}, que diu a quina peça va cada element; i un
+\textbf{quocient}, que és aquesta partició caracteritzada per la seva
+propietat universal. En cap moment no hem hagut de pensar les classes com a
+elements d'un conjunt de conjunts.
+\end{ideaclau}
+
+\section{Lectura clàssica}
+
+En la teoria clàssica, el quocient $A/r$ és el conjunt de les classes
+d'equivalència, $[a]=\{x\in A: a\mathrel{r}x\}$, i la projecció $q$ envia
+cada element $a$ a la seva classe. Dues classes coincideixen exactament quan
+els seus representants estan relacionats, i les classes formen una partició:
+no són buides, cobreixen $A$ i dues de diferents no tenen cap element en
+comú. Una aplicació del quocient es defineix donant el valor de cada classe a
+partir d'un representant qualsevol, i cal comprovar cada vegada que el valor
+no depèn del representant: que està ben definida. No cal triar un
+representant de cada classe alhora.
+
+En la presentació estructural, $A/r$ no ha de ser un conjunt de subconjunts
+de $A$. Només ha de complir la propietat universal, i l'axioma d'efectivitat
+assegura que identifica exactament els elements relacionats. El corol·lari
+\ref{cor:classes-quocient} i la proposició \ref{prop:quoc-punts-repres}
+recuperen la descripció clàssica en els elements globals: els elements del
+quocient corresponen a les classes. I la comprovació de la \enquote{bona
+definició} és la hipòtesi de compatibilitat del teorema
+\ref{teo:prop-universal-quoc}.
+
+Hem fet servir els dotze axiomes anteriors i dos de nous: l'existència de
+coequalitzadors i l'efectivitat. No hem fet servir l'axioma d'elecció, ni el
+conjunt de les parts, ni el conjunt de les aplicacions entre dos conjunts.
+
+Al capítol següent estudiarem com una aplicació qualsevol es descompon en una
+aplicació exhaustiva seguida d'una d'injectiva, i què és la seva
+\emph{imatge}. El quocient en serà l'eina principal.
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+Demostreu que la identitat $\id_A$ és un quocient de $A$ per la relació
+d'igualtat, la diagonal $\Delta_A$.
+\end{exercici}
+
+\begin{solucio}
+Les dues projeccions de $\Delta_A=\parell{\id_A}{\id_A}$ són $\id_A$. Tota
+aplicació $h\colon A\to B$ és, doncs, compatible, i l'única $\bar h$ amb
+$\bar h\circ\id_A=h$ és $\bar h=h$. Si no hi ha res per enganxar, el
+quocient no canvia res.
+\end{solucio}
+
+\begin{exercici}
+Entre els enters, amb la congruència mòdul $3$: és compatible l'aplicació
+$h(n)=n+1$, dels enters als enters? I l'aplicació que envia $n$ al residu de
+$n+1$?
+\end{exercici}
+
+\begin{solucio}
+La primera no ho és: $0$ i $3$ són congruents, però $h(0)=1$ i $h(3)=4$ són
+diferents. No dona cap aplicació del quocient als enters. La segona sí: si
+$n$ i $n'$ difereixen en un múltiple de $3$, també $n+1$ i $n'+1$, i tenen el
+mateix residu. Passa pel quocient d'una sola manera. La mateixa fórmula,
+$n+1$, és compatible o no segons el codomini on es llegeix el resultat.
+\end{solucio}
+
+\begin{exercici}\label{exr:quoc-inclusio}
+Siguin $r$ i $s$ dues relacions d'equivalència en $A$ amb $r\subseteq s$, i
+$q_r\colon A\to A/r$ i $q_s\colon A\to A/s$ quocients. Demostreu que hi ha una
+única $w\colon A/r\to A/s$ amb $w\circ q_r=q_s$, i que és un epimorfisme.
+\end{exercici}
+
+\begin{solucio}
+Si $x\mathrel{r_X}y$, aleshores $x\mathrel{s_X}y$, i per tant
+$q_s\circ x=q_s\circ y$: l'aplicació $q_s$ és compatible amb $r$ (proposició
+\ref{prop:compatible-estadis}). La propietat universal de $q_r$ dona l'única
+$w$. Si $f\circ w=g\circ w$, aleshores
+$f\circ q_s=f\circ w\circ q_r=g\circ w\circ q_r=g\circ q_s$, i com que $q_s$
+és un epimorfisme, $f=g$. Amb la classe: si $r$ és \enquote{mateix mes} i $s$
+és \enquote{mateix trimestre}, $w$ envia cada mes al seu trimestre. Una
+relació més grossa dona un quocient amb menys elements.
+\end{solucio}
+
+\begin{exercici}\label{exr:quoc-total}
+Sigui $A$ un conjunt amb algun element global. Demostreu que
+$\bang_A\colon A\to\Un$ és un quocient de la relació total en $A$, la que
+relaciona tots els elements amb tots.
+\end{exercici}
+
+\begin{solucio}
+Sigui $a$ un element global de $A$. Aleshores $\bang_A\circ a=\id_\Un$: l'aplicació
+$\bang_A$ té una secció. Per la proposició \ref{prop:quoc-seccio}, és un
+quocient del seu parell nucli, que és la relació total (exemple
+\ref{ex:nuclis}). La hipòtesi fa falta: per a $A=\Zero$, el quocient és
+$\id_\Zero$, i no $\Zero\to\Un$.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}[Transferència]
+En una classe de quatre alumnes, l'Anna i en Biel han nascut al març, i la
+Carla i en Dídac, al maig. Descriviu la relació \enquote{mateix mes}, les
+seves classes, un quocient, i què diu la propietat universal per a
+l'aplicació \enquote{trimestre de naixement}.
+\end{exercici}
+
+\begin{exercici}[Transferència]
+Un calendari perpetu vol saber quin dia de la setmana serà d'aquí a $n$ dies.
+Quina relació d'equivalència entre els enters hi ha al darrere, i quin és el
+quocient? Doneu una aplicació dels enters que sigui compatible amb aquesta
+relació i una que no ho sigui.
+\end{exercici}
+
+\begin{exercici}
+Expliqueu per què $\bang_\Dos\colon\Dos\to\Un$ és compatible amb la diagonal
+de $\Dos$ i, en canvi, no n'és un quocient. Quina de les dues condicions de
+la definició de coequalitzador falla?
+\end{exercici}
+
+\begin{exercici}
+A l'agenda de l'exemple, la llista de fusions diu només \enquote{Marta és
+Marta feina} i \enquote{Marta feina és M. Vila}. Demostreu, amb la definició,
+que tota aplicació que coiguala $u$ i $v$ dona el mateix valor a
+\enquote{Marta} i a \enquote{M. Vila}.
+\end{exercici}
+
+\begin{exercici}
+Refeu la demostració de la proposició \ref{prop:coeq-unic} escrivint tots els
+passos de la segona meitat, $w\circ w'=\id_{Q'}$. S'hi fa servir la separació
+global?
+\end{exercici}
+
+\begin{exercici}
+Sigui $h\colon A\to B$ una aplicació compatible amb una relació $r$, i
+$g\colon B\to D$. Demostreu que $g\circ h$ és compatible amb $r$, i que
+$\overline{g\circ h}=g\circ\bar h$.
+\end{exercici}
+
+\begin{exercici}
+Sigui $f\colon A\to B$ un isomorfisme. Demostreu que
+$\operatorname{Nuc}(f)\equiv\Delta_A$, i que $f$ és un quocient de
+$\operatorname{Nuc}(f)$.
+\end{exercici}
+
+\begin{exercici}
+Sigui $r=\operatorname{Nuc}(f)$, amb $f\colon A\to B$, i $a$ un element global
+de $A$. Demostreu que $[a]\equiv_A f^{-1}(f\circ a)$, i compareu-ho amb el
+teorema \ref{teo:classe-fibra}.
+\end{exercici}
+
+\begin{exercici}
+Siguin $q\colon A\to Q$ un quocient i $f,g\colon Q\to B$. Demostreu que
+$f\circ q=g\circ q$ implica $f=g$ de dues maneres: amb la propietat universal,
+i amb la proposició \ref{prop:quoc-punts-repres} i la separació global. Quina
+de les dues val en qualsevol món de fletxes?
+\end{exercici}
+
+\begin{exercici}
+Entre els enters, amb la congruència mòdul $3$ i la projecció $q$ al
+quocient, considereu l'aplicació de dues variables $(a,b)\mapsto q(a+b)$.
+Comproveu que el resultat no canvia si substituïm $a$ per un $a'$ congruent
+i, alhora, $b$ per un $b'$ congruent. És el que cal per poder parlar de la
+\enquote{suma de dues classes}.
+\end{exercici}
+
+\begin{exercici}
+A l'esfera del rellotge, digueu quines d'aquestes operacions estan ben
+definides, i justifiqueu-ho: (a) avançar set hores; (b) doblar l'hora; (c)
+dir si l'hora és parella; (d) dir si l'hora és múltiple de $5$.
+\end{exercici}
+
+\begin{exercici}
+En la demostració del lema \ref{lem:epi-regular-nuc} apareix una aplicació
+$t\colon S\to K$. D'on surt? Expliqueu per què la seva existència no demana
+triar res.
+\end{exercici}
+
+\begin{exercici}
+Sigui $q\colon A\to Q$ un quocient d'una relació d'equivalència $r$, i
+suposem que $q$ té una secció $s$. Demostreu que per a cada element global
+$a$ de $A$, l'element $s\circ q\circ a$ pertany a la classe $[a]$. Què fa
+l'aplicació $s\circ q\colon A\to A$, dit amb delegats?
+\end{exercici}
+
+\subsection*{Problemes de la lectura clàssica}
+
+\noindent\emph{Aquests problemes venen dels materials clàssics de batxillerat. Es
+resolen en la lectura clàssica, amb elements globals, i fan servir els nombres
+enters, racionals i reals de sempre.}
+
+
+\begin{exercici}
+En $\Z$, $x\equiv y$ si $x-y$ és múltiple de $5$. (a) Demostreu que és el
+nucli de l'aplicació \enquote{residu de dividir per $5$}. (b) Descriviu el
+quocient. (c) Trobeu un representant de la classe de $127$ entre $8$ i $15$,
+i un de la classe de $-34$ entre $5$ i $10$.
+\end{exercici}
+
+\begin{exercici}[La construcció dels enters]
+En $\N\times\N$ definim $(a,b)\sim(c,d)$ si $a+d=b+c$. Demostreu que és una
+relació d'equivalència, amb les lleis de la suma del capítol
+\ref{cap:naturals}. Quin nombre enter representa la classe de $(a,b)$? Quins
+parells representen el $-3$?
+\end{exercici}

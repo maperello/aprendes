@@ -1,0 +1,1006 @@
+\chapter{Relacions d'ordre}
+\label{cap:ordres}
+
+Al capítol \ref{cap:relacions} vam aprendre a \emph{classificar}: una relació
+d'equivalència posa junts els elements que són iguals en alguna cosa, com els
+alumnes nascuts el mateix mes. Ara aprendrem a \emph{ordenar}: a dir qui va
+abans de qui. Les dues idees s'assemblen molt, i es distingeixen per una sola
+propietat. Una equivalència és simètrica. Un ordre és tot el contrari: si dos
+elements van l'un abans de l'altre en tots dos sentits, és que són el mateix.
+
+Ja tenim ordres a les mans, encara que no els hàgim dit així: la inclusió
+entre les parts d'un conjunt, la implicació entre valors de veritat, i el
+\enquote{més petit o igual} dels nombres naturals, que vam definir al final
+del capítol anterior. En aquest capítol els posem nom, n'estudiem el
+vocabulari (màxims, mínims, fites) i demostrem les dues propietats de l'ordre
+de $\N$ que vam deixar pendents: que és total, i que tota part amb algun
+element té un mínim.
+
+\section{Ordenar no és classificar}
+
+\subsection*{Els prerequisits}
+
+Per cursar Matemàtiques II cal haver fet Matemàtiques I. Per cursar Física II
+cal haver fet Física I i també Matemàtiques I. Dibuix no demana res, ni és
+demanat per ningú. Sigui $M$ el conjunt d'aquestes cinc assignatures, i diguem
+que una assignatura $x$ \emph{va abans} d'una altra $y$, i escrivim-ho
+$x\preceq y$, si $x$ és la mateixa $y$ o cal haver fet $x$ per poder fer $y$.
+\[
+\begin{tikzcd}[column sep=small,row sep=large]
+\text{Mat II} & & \text{Fís II} & \\
+\text{Mat I} \arrow[u,dash] \arrow[urr,dash] & & \text{Fís I} \arrow[u,dash] & \text{Dibuix}
+\end{tikzcd}
+\]
+Al dibuix, una assignatura va abans d'una altra si es pot pujar de la primera
+a la segona seguint les línies. Tres observacions:
+\begin{itemize}
+\item tota assignatura va abans d'ella mateixa (ho hem dit així);
+\item si $x$ va abans de $y$ i $y$ abans de $z$, aleshores $x$ va abans de
+$z$;
+\item si $x$ va abans de $y$ i $y$ abans de $x$, són la mateixa: no hi ha
+cercles de prerequisits.
+\end{itemize}
+I una quarta, que és una absència: hi ha assignatures que \emph{no es
+comparen}. Ni Matemàtiques II va abans de Física II, ni a l'inrevés.
+
+\subsection*{La llista de classe i l'alçada}
+
+A la llista de classe per ordre alfabètic, en canvi, dos alumnes sempre es
+comparen: un dels dos surt abans. És un ordre \emph{total}.
+
+I si ordenem els alumnes per alçada? Diguem que $x$ va abans de $y$ si $x$ fa
+la mateixa alçada que $y$ o menys. Les dues primeres propietats es compleixen.
+La tercera, no: la Júlia i en Marc fan tots dos $1{,}68$, cadascun va abans de
+l'altre, i no són la mateixa persona. L'alçada ordena \emph{les alçades}, no
+els alumnes. Hi tornarem (exercici \ref{exr:preordre}).
+
+\section{Relacions d'ordre}
+
+Recordem (definició \ref{def:rst}) que una relació $r$ en $A$ és reflexiva si
+$x\mathrel{r_X}x$, i transitiva si $x\mathrel{r_X}y$ i $y\mathrel{r_X}z$
+impliquen $x\mathrel{r_X}z$, per a tots els elements de $A$ en qualsevol
+estadi $X$.
+
+\begin{definicio}[Antisimetria]\label{def:antisimetrica}
+Una relació $r$ en $A$ és \textbf{antisimètrica} si, per a tot estadi $X$ i
+tots $x,y\in_X A$,
+\[
+x\mathrel{r_X}y\ \text{ i }\ y\mathrel{r_X}x\quad\Longrightarrow\quad x=y .
+\]
+\end{definicio}
+
+Amb fletxes: un parell està relacionat en tots dos sentits quan pertany a $r$
+i a $\operatorname{Inv}(r)$, i dos elements són iguals quan el parell pertany
+a la diagonal (proposició \ref{prop:diagonal}). Per tant, $r$ és
+antisimètrica si i només si
+\[
+r\cap\operatorname{Inv}(r)\subseteq\Delta_A .
+\]
+Comparem-ho amb la simetria, que deia $r\subseteq\operatorname{Inv}(r)$. Una
+relació simètrica és igual a la seva inversa; una d'antisimètrica només hi
+coincideix on no té més remei, sobre la diagonal.
+
+\begin{definicio}[Ordre]\label{def:ordre}
+Una \textbf{relació d'ordre}, o un \textbf{ordre}, en un conjunt $A$ és una
+relació en $A$ reflexiva, antisimètrica i transitiva. També se'n diu un
+\textbf{ordre parcial}. Un \textbf{conjunt ordenat} és un conjunt amb un
+ordre.
+\end{definicio}
+
+Per a un ordre qualsevol farem servir el signe $\preceq$, i llegirem
+$x\preceq y$ com \enquote{$x$ va abans de $y$, o és $y$}. El signe $\le$ el
+reservem per als nombres.
+
+\begin{definicio}[Ordre total]\label{def:ordre-total}
+Un ordre $\preceq$ en $A$ és \textbf{total} si la unió
+${\preceq}\cup\operatorname{Inv}(\preceq)$ és la part total de $A\times A$.
+\end{definicio}
+
+Els ordres totals són, doncs, un cas particular dels ordres parcials: aquells
+en què dos elements qualssevol es poden comparar. Per als elements globals,
+la definició diu això mateix: per a tots $a$ i $b$, $a\preceq b$ o $b\preceq a$
+(proposició \ref{prop:unio}). Per què no ho hem escrit així, amb elements en
+tots els estadis, com les altres propietats? Perquè seria demanar massa.
+Prenem com a estadi la classe, i dos elements dels nombres en aquest estadi:
+$x$, l'edat de cada alumne, i $y$, el nombre de germans de cada alumne més
+deu. Per a uns alumnes $x$ és més petit que $y$, i per a uns altres és a
+l'inrevés: ni $x\le y$ ni $y\le x$ valen \emph{per a tota la classe}. El que
+sí que val és que la classe es parteix en dos trossos, i a cada tros val una
+de les dues coses. Això és el que diu la unió.
+
+\begin{exemple}\label{ex:ordres}
+\begin{itemize}
+\item Els prerequisits són un ordre en $M$ que no és total. L'ordre alfabètic
+de la llista és un ordre total.
+\item \enquote{Fer la mateixa alçada o menys} no és un ordre en la classe: és
+reflexiva i transitiva, però no antisimètrica. D'una relació reflexiva i
+transitiva se'n diu un \textbf{preordre}.
+\item La igualtat, $\Delta_A$, és un ordre en qualsevol conjunt: el més pobre
+de tots, on cada element només es compara amb ell mateix. És l'única relació
+que és alhora un ordre i una equivalència.
+\item Si $\preceq$ és un ordre, la seva inversa també ho és: és l'\textbf{ordre
+invers}, que escrivim $\succeq$. La llista de classe de la Z a la A.
+\end{itemize}
+\end{exemple}
+
+\begin{definicio}[Ordre estricte]
+Sigui $\preceq$ un ordre en $A$. Escrivim $x\prec y$, i llegim \enquote{$x$ va
+abans de $y$}, per a la relació ${\preceq}\cap\Delta_A^{\,c}$: per a dos
+elements globals, $a\prec b$ vol dir $a\preceq b$ i $a\neq b$.
+\end{definicio}
+
+\subsection*{Dibuixar un ordre}
+
+Un ordre en un conjunt petit es dibuixa amb un \textbf{diagrama de Hasse}, com
+el dels prerequisits: cada element és un punt; si $a\prec b$ i no hi ha cap
+element entremig, posem $b$ més amunt que $a$ i els unim amb una línia. No es
+dibuixen ni les línies d'un element a ell mateix ni les que es dedueixen per
+transitivitat: $a\preceq b$ quan es pot anar de $a$ a $b$ \emph{pujant}.
+
+\section{Tres ordres que ja teníem}
+
+\subsection*{Els valors de veritat}
+
+En el conjunt $\Dos$ hi ha un ordre natural: $\Ff$ va abans de $\Vv$. No cal
+inventar-lo: és la implicació. La forma $a\to b$ és la característica d'una
+part de $\Dos\times\Dos$, és a dir, d'una relació en $\Dos$, i per a
+$a,b\in_X\Dos$ escrivim
+\[
+a\le b\quad\Longleftrightarrow\quad(a\to b)=\Vv\circ\bang_X .
+\]
+Per als elements globals: $\Ff\le\Ff$, $\Ff\le\Vv$ i $\Vv\le\Vv$, però no
+$\Vv\le\Ff$.
+
+\begin{proposicio}\label{prop:ordre-dos}
+La relació $\le$ és un ordre total en $\Dos$.
+\end{proposicio}
+
+\begin{prova}
+Tot surt de lleis que es comproven amb una taula, i del teorema de substitució
+(teorema \ref{teo:substitucio}). \emph{Reflexiva:} $a\to a=\Vv$.
+\emph{Antisimètrica:} de les lleis $a\land(a\to b)=a\land b$ i $a\land\Vv=a$
+resulta que, si $a\to b$ és constant $\Vv$, aleshores $a=a\land b$. Si també
+ho és $b\to a$, aleshores $b=b\land a$, i per tant $a=b$. \emph{Transitiva:}
+si $a=a\land b$ i $b=b\land c$, aleshores $a=a\land b\land c=a\land c$, i per
+la llei $(a\land c)\to c=\Vv$, tenim $a\to c=\Vv$. \emph{Total:} la llei
+$(a\to b)\lor(b\to a)=\Vv$ diu que la característica de la unió de $\le$ i la
+seva inversa és constant $\Vv$.
+\end{prova}
+
+Un predicat sobre $A$ és una aplicació $A\to\Dos$, i l'ordre de $\Dos$ ordena
+els predicats: $P\le Q$ quan $P\models Q$. \enquote{Implicar és incloure}
+(teorema \ref{teo:implicacio-tautologia}) deia que aquest ordre és el
+següent.
+
+\subsection*{La inclusió}
+
+Al capítol \ref{cap:conj-parts} vam construir la relació d'inclusió en el
+conjunt de parts, ${\subseteq_A}\hookrightarrow\Parts(A)\times\Parts(A)$.
+
+\begin{proposicio}\label{prop:inclusio-ordre}
+La inclusió és un ordre en $\Parts(A)$. Si $A$ té dos elements globals
+diferents, no és total.
+\end{proposicio}
+
+\begin{prova}
+Siguin $\alpha,\beta,\gamma\in_X\Parts(A)$, i $S_\alpha,S_\beta,S_\gamma$ les
+parts de $X\times A$ que els corresponen. Pel teorema
+\ref{teo:inclusio-interna}, $\alpha\subseteq\beta$ si i només si
+$S_\alpha\subseteq S_\beta$. La inclusió de parts és reflexiva i transitiva
+(capítol \ref{cap:monos}), i si $S_\alpha\subseteq S_\beta$ i
+$S_\beta\subseteq S_\alpha$, les dues parts són equivalents, tenen la mateixa
+característica (teorema \ref{teo:equiv-carac}), i per tant $\alpha=\beta$.
+
+Si $a\neq b$ són dos elements globals de $A$, cap dels dos, com a part de
+$A$, no està inclòs en l'altre: $a\subseteq b$ voldria dir que $a$ passa per
+$b$, és a dir, $a=b$. Els noms $\ulcorner a\urcorner$ i
+$\ulcorner b\urcorner$ no es comparen.
+\end{prova}
+
+Amb les activitats de la classe: els qui fan bàsquet són part dels qui fan
+esport, però ni els de bàsquet són part dels de teatre ni a l'inrevés. Per a
+un conjunt de tres elements $\{a,b,c\}$, el diagrama de Hasse de les seves
+vuit parts és un cub:
+\[
+\begin{tikzcd}[column sep=small,row sep=normal]
+& \{a,b,c\} & \\
+\{a,b\} \arrow[ur,dash] & \{a,c\} \arrow[u,dash] & \{b,c\} \arrow[ul,dash]\\
+\{a\} \arrow[u,dash] \arrow[ur,dash] & \{b\} \arrow[ul,dash] \arrow[ur,dash] & \{c\} \arrow[ul,dash] \arrow[u,dash]\\
+& \emptyset \arrow[ul,dash] \arrow[u,dash] \arrow[ur,dash] &
+\end{tikzcd}
+\]
+
+\subsection*{La divisibilitat}
+
+En els nombres naturals, diem que $m$ \textbf{divideix} $n$, i escrivim
+$m\mid n$, si $n=m\cdot k$ per a algun $k$. La construcció és la mateixa que
+la de $\le$, amb el producte en lloc de la suma: la relació $\mid$ és la
+imatge de l'aplicació $G$ que envia $(m,k)$ a $(m,m\cdot k)$.
+
+Hi ha, però, una diferència. L'aplicació $G$ no és un monomorfisme: envia tots
+els parells $(0,k)$ al mateix lloc, $(0,0)$. Per tant, a diferència del que
+passarà amb $\le$, pertànyer a aquesta imatge no assegura que hi hagi un
+testimoni $k$ en el mateix estadi, i no podem raonar amb testimonis en tots
+els estadis. Ho farem en la lectura clàssica, amb nombres naturals, és a dir,
+elements globals, per als quals $m\mid n$ sí que vol dir que hi ha un nombre
+$k$ amb $n=m\cdot k$ (proposició \ref{prop:imatge-globals}).
+
+Entre nombres, la divisibilitat és reflexiva, perquè $m=m\cdot1$, i
+transitiva: si $n=m\cdot k$ i $r=n\cdot l$, aleshores $r=m\cdot(k\cdot l)$.
+També és antisimètrica, però demostrar-ho demana l'aritmètica dels exercicis
+del capítol anterior, i ho deixem com a exercici guiat (exercici
+\ref{exr:divisibilitat}). No és total: ni $2\mid3$ ni $3\mid2$.\footnote{Com
+que l'enunciat parla de nombres, és a dir, d'elements globals, la separació
+global permet concloure que $\mid$ és un ordre en $\N$ (proposició
+\ref{prop:rst-globals}). També es pot demostrar sense: es raona amb testimonis
+hipotètics, segons la regla d'eliminació de l'existencial del capítol
+\ref{cap:quantificadors}. No ho desenvoluparem.} Aquest és el diagrama dels
+divisors de $12$:
+\[
+\begin{tikzcd}[column sep=small,row sep=normal]
+& 12 & \\
+4 \arrow[ur,dash] & & 6 \arrow[ul,dash]\\
+2 \arrow[u,dash] \arrow[urr,dash] & & 3 \arrow[u,dash]\\
+& 1 \arrow[ul,dash] \arrow[ur,dash] &
+\end{tikzcd}
+\]
+
+\section{L'ordre dels naturals}
+
+Al capítol anterior vam definir $\le$ com la imatge de l'aplicació
+$F=\parell{p_1}{+}$, que envia $(m,k)$ a $(m,m+k)$, i vam veure que si
+$m+k=n$, aleshores $m\le n$. Vam deixar oberta una pregunta: si $m\le n$ en
+un estadi, hi ha un testimoni $k$ \emph{en aquell mateix estadi}? Per a una
+imatge qualsevol, no sempre. Per a aquesta, sí.
+
+\subsection*{El testimoni existeix, i és únic}
+
+Primer, una precisió que farem servir en tot el capítol. Sovint direm d'un
+element, en un estadi, una frase de la forma \enquote{si \dots, aleshores
+\dots}. Què vol dir exactament?
+
+\begin{lema}[Una implicació, en un estadi]\label{lem:implica-estadis}
+Siguin $P,Q\colon A\to\Dos$ dos predicats i $x\in_X A$. L'element $x$ compleix
+$P\to Q$ si i només si, després de qualsevol canvi d'estadi $y\colon Z\to X$:
+si $x\circ y$ compleix $P$, aleshores $x\circ y$ compleix $Q$.
+\end{lema}
+
+\begin{prova}
+$(P\to Q)\circ x=(P\circ x)\to(Q\circ x)$, i aquest predicat sobre $X$ és
+constant $\Vv$ si i només si $P\circ x\models Q\circ x$. Pel teorema
+\ref{teo:implicacio-tautologia}, això vol dir que la part de $X$ que
+representa $P\circ x$ està inclosa en la que representa $Q\circ x$: que tot
+element $y$ de $X$ que és de la primera és de la segona (teorema
+\ref{teo:incl-pert}).
+\end{prova}
+
+Una implicació dita d'un element no parla només d'aquell estadi: parla de tot
+el que se'n pot treure. Si $x$ és \enquote{l'alumne de cada taula}, la frase
+\enquote{si fa bàsquet, fa esport} s'ha de complir també fila per fila, i
+alumne per alumne.
+
+\begin{lema}[Simplificar]\label{lem:simplificar}
+Per a tots els elements $m,k,l$ de $\N$ en un mateix estadi: si $m+k=m+l$,
+aleshores $k=l$.
+\end{lema}
+
+\begin{prova}
+Per inducció sobre $m$, amb $k$ i $l$ com a paràmetres (corol·lari
+\ref{cor:induccio-parametres}). \emph{Cas base:} si $0+k=0+l$, aleshores
+$k=l$, per la llei $0+n=n$. \emph{Pas inductiu:} suposem que $m+k=m+l$ implica
+$k=l$. Si $s(m)+k=s(m)+l$, per la llei $s(m)+n=s(m+n)$ tenim
+$s(m+k)=s(m+l)$; com que el successor no confon, $m+k=m+l$, i per la
+hipòtesi d'inducció, $k=l$.
+\end{prova}
+
+\begin{proposicio}[El testimoni]\label{prop:testimoni-unic}
+L'aplicació $F$ és un monomorfisme, i per tant és, ella mateixa, la relació
+$\le$. Per a tots $m,n\in_X\N$:
+\[
+m\le_X n\quad\Longleftrightarrow\quad\text{hi ha un únic $k\in_X\N$ amb }m+k=n .
+\]
+\end{proposicio}
+
+\begin{prova}
+Si $F\circ\parell{m}{k}=F\circ\parell{m'}{l}$, aleshores $m=m'$ i $m+k=m+l$, i
+pel lema, $k=l$: $F$ és un monomorfisme. Un monomorfisme és la seva pròpia
+imatge, perquè és una part per la qual passa, i tota part per la qual passi
+el conté. Així, $m\le_X n$ vol dir que $\parell{m}{n}=F\circ\parell{m'}{k}$
+per a un únic element $\parell{m'}{k}$, i aleshores $m'=m$ i $m+k=n$.
+\end{prova}
+
+Del testimoni $k$ en podem dir \textbf{la diferència}: és el nombre de passos
+que hi ha de $m$ a $n$.
+
+\subsection*{Raonar per casos en qualsevol estadi}
+
+\enquote{Un nombre és zero o és un successor.} Per als elements globals és el
+que diu el teorema \ref{teo:N-suma}. Per a un element en un altre estadi, la
+frase s'ha de llegir amb una mica de cura, i val la pena fer-ho una vegada,
+perquè la farem servir sovint.
+
+\begin{lema}[Els dos casos]\label{lem:casos-N}
+Sigui $n\in_X\N$. L'estadi $X$ és una suma de dues parts,
+$j_0\colon X_0\hookrightarrow X$ i $j_+\colon X_+\hookrightarrow X$, tals que
+\[
+n\circ j_0=0\circ\bang_{X_0}\qquad\text{i}\qquad n\circ j_+=s\circ n'
+\]
+per a un únic $n'\in_{X_+}\N$. En conseqüència, per demostrar una igualtat
+entre dues aplicacions que surten de $X$, o que un element de l'estadi $X$
+pertany a una part, n'hi ha prou de fer-ho en $X_0$ i en $X_+$.
+\end{lema}
+
+\begin{prova}
+Sigui $p\colon\N\to\Un+\N$ la inversa de $\copar{0}{s}$. El teorema de
+descomposició (teorema \ref{teo:descomposicio}), aplicat a $p\circ n$, dona
+les dues parts, amb $p\circ n\circ j_0=i_1\circ\bang_{X_0}$ i
+$p\circ n\circ j_+=i_2\circ n'$. Component amb $\copar{0}{s}$ obtenim les
+dues igualtats, i $n'$ és únic perquè $s$ és un monomorfisme. Com que $X$ és
+una suma de $X_0$ i $X_+$, dues aplicacions que surten de $X$ i coincideixen
+sobre $j_0$ i $j_+$ són iguals. I que un element $x$ pertanyi a una part
+$m$ és una igualtat d'aquestes: $\carac{m}\circ x=\Vv\circ\bang_X$.
+\end{prova}
+
+A la classe: si $n$ és el nombre de germans de cada alumne, $X_0$ són els
+fills únics i $X_+$ els altres. Per demostrar una cosa de tots, la podem
+demostrar primer dels uns i després dels altres. D'ara endavant direm
+simplement \enquote{distingim dos casos: $n=0$ i $n=s(n')$}. Recordem també
+que, si un estadi és inicial, tot hi val: dues aplicacions que surten d'un
+conjunt inicial són iguals.
+
+\begin{lema}\label{lem:suma-nulla}
+Si $k+l=0$, aleshores $k=0$ i $l=0$.
+\end{lema}
+
+\begin{prova}
+Distingim dos casos per a $l$. Si $l=s(l')$, aleshores $0=k+s(l')=s(k+l')$, i
+l'estadi és inicial (teorema \ref{teo:peano}): aquest cas no compta. Si $l=0$,
+aleshores $k=k+0=0$.
+\end{prova}
+
+\subsection*{És un ordre}
+
+\begin{teorema}\label{teo:ordre-N}
+La relació $\le$ és un ordre en $\N$. A més, per a tots els elements $l,m,n$
+de $\N$ en un mateix estadi:
+\begin{enumerate}
+\item $0\le n$, i $n\le s(n)$;
+\item $m\le n$ si i només si $s(m)\le s(n)$;
+\item si $m\le n$, aleshores $l+m\le l+n$.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+\emph{Reflexiva:} $m+0=m$. \emph{Transitiva:} si $l+j=m$ i $m+k=n$, aleshores
+$l+(j+k)=(l+j)+k=n$, per l'associativa. \emph{Antisimètrica:} si $m+k=n$ i
+$n+l=m$, aleshores $m+(k+l)=m=m+0$; simplificant, $k+l=0$, i pel lema
+\ref{lem:suma-nulla}, $k=0$. Per tant $n=m+0=m$.
+
+(1) Els testimonis són $n$, per la llei $0+n=n$, i $1$. (2) Com que
+$s(m)+k=s(m+k)$ i el successor no confon, $s(m)+k=s(n)$ si i només si
+$m+k=n$. (3) Si $m+k=n$, aleshores $(l+m)+k=l+(m+k)=l+n$.
+\end{prova}
+
+\begin{definicio}\label{def:menor-estricte}
+Per a $m,n\in_X\N$ escrivim $m<n$ si $s(m)\le n$, és a dir, si hi ha
+$k\in_X\N$ amb $m+s(k)=n$: la diferència és un successor.
+\end{definicio}
+
+Així, $n<s(n)$, i $k<s(n)$ si i només si $k\le n$, per la propietat (2).
+
+\subsection*{És total}
+
+\begin{teorema}[L'ordre de $\N$ és total]\label{teo:ordre-total}
+\begin{enumerate}
+\item La unió de $\le$ i la seva inversa $\ge$ és la part total de
+$\N\times\N$: l'ordre és total.
+\item La relació $>$, inversa de $<$, és un complement de $\le$: el conjunt
+$\N\times\N$, amb $\le$ i $>$, és una suma.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) Sigui $T$ la unió ${\le}\cup{\ge}$, una part de $\N\times\N$. Demostrarem
+per inducció sobre $n$, amb $m$ com a paràmetre, que tot parell
+$\parell{m}{n}$ pertany a $T$.
+
+\emph{Cas base.} $0\le m$, i per tant $\parell{m}{0}$ pertany a $\ge$, que
+està inclosa en $T$.
+
+\emph{Pas inductiu.} Hem de veure que, si $\parell{m}{n}$ pertany a $T$,
+també hi pertany $\parell{m}{s(n)}$. Sigui $U$ la part dels parells
+$\parell{m}{n}$ tals que $\parell{m}{s(n)}$ pertany a $T$ (la imatge inversa
+de $T$ per $\id_\N\times s$). Volem $T\subseteq U$, i com que la unió és la
+part més petita que conté les dues (corol·lari \ref{cor:unio-minima}), n'hi
+ha prou de veure que ${\le}\subseteq U$ i ${\ge}\subseteq U$.
+\begin{itemize}
+\item Si $m\le n$, aleshores $m\le n\le s(n)$, i $\parell{m}{s(n)}$ pertany a
+$\le$.
+\item Si $n\le m$, sigui $k$ la diferència: $n+k=m$. Distingim dos casos. Si
+$k=0$, aleshores $m=n\le s(n)$, i $\parell{m}{s(n)}$ pertany a $\le$. Si
+$k=s(k')$, aleshores $m=n+s(k')=s(n+k')=s(n)+k'$, de manera que $s(n)\le m$,
+i $\parell{m}{s(n)}$ pertany a $\ge$.
+\end{itemize}
+En tots els casos, $\parell{m}{s(n)}$ pertany a $T$. Per la inducció amb
+paràmetres, $T$ és la part total.
+
+(2) Siguin $L$ i $G$ les característiques de $\le$ i de $>$.
+
+\emph{$L\lor G$ és constant $\Vv$.} Si $n\le m$, amb diferència $k$, els dos
+casos d'abans diuen: si $k=0$, $m\le n$; si $k=s(k')$, $s(n)\le m$, és a dir,
+$m>n$. Per tant ${\ge}\subseteq{\le}\cup{>}$, i com que també
+${\le}\subseteq{\le}\cup{>}$, la part total $T$ està inclosa en
+${\le}\cup{>}$.
+
+\emph{$L\land G$ és constant $\Ff$.} Si $m+k=n$ i $s(n)+l=m$, aleshores
+$m=s(n+l)=s(m+(k+l))=m+s(k+l)$; simplificant, $0=s(k+l)$, i l'estadi és
+inicial. La intersecció de $\le$ i $>$ és, doncs, la part buida.
+
+Ara, de $a\lor b=\Vv$ i $a\land b=\Ff$ resulta $b=\lnot a$: per les lleis
+distributives, $\lnot a=\lnot a\land(a\lor b)=\lnot a\land b$ i
+$b=b\land(a\lor\lnot a)=b\land\lnot a$. Així $G=\lnot\circ L$, i $>$ és un
+complement de $\le$. Pel teorema \ref{teo:complement}, $\N\times\N$ és la suma
+de les dues parts.
+\end{prova}
+
+\begin{corollari}[Comparar per casos]\label{cor:tricotomia}
+Siguin $a,b\in_X\N$. L'estadi $X$ és una suma de dues parts, i sobre la
+primera $a\le b$, i sobre la segona $b<a$. En particular, per a dos nombres
+naturals (elements globals) $a$ i $b$ val exactament una de les dues coses:
+$a\le b$ o $b<a$.
+\end{corollari}
+
+\begin{prova}
+És l'estabilitat de les sumes (axioma \ref{ax:sumes-disj}), aplicada a
+l'element $\parell{a}{b}$ de la suma $\N\times\N$ del teorema. Per als
+elements globals, el corol·lari \ref{cor:globals-suma}.
+\end{prova}
+
+És el que dèiem amb l'edat i els germans: la classe es parteix en els
+alumnes per als quals $a\le b$ i els alumnes per als quals $b<a$.
+
+\section{Màxims, mínims i fites}
+
+En aquest apartat, $(A,\preceq)$ és un conjunt ordenat, i $m\colon
+S\hookrightarrow A$ és una part de $A$. Parlarem d'elements concrets de $A$,
+amb nom: elements globals.
+
+\begin{definicio}\label{def:maxim}
+Sigui $b$ un element global de $A$.
+\begin{itemize}
+\item $b$ és una \textbf{fita superior} de $S$ si tot element de $S$ va abans
+de $b$: $x\preceq b$ per a tot $x\in_X S$. I una \textbf{fita inferior}, si
+$b\preceq x$ per a tot $x\in_X S$.
+\item $b$ és el \textbf{màxim} de $S$ si és una fita superior de $S$ i
+pertany a $S$. I el \textbf{mínim}, si és una fita inferior de $S$ i pertany a
+$S$.
+\item $b$ és un element \textbf{maximal} de $S$ si pertany a $S$ i cap element
+de $S$ no va estrictament després: si $x\in_X S$ i $b\preceq x$, aleshores
+$x=b$. I \textbf{minimal}, si $x\in_X S$ i $x\preceq b$ impliquen $x=b$.
+\item $b$ és el \textbf{suprem} de $S$ si és la més petita de les fites
+superiors: és una fita superior, i $b\preceq b'$ per a tota fita superior
+$b'$. I l'\textbf{ínfim}, si és la més gran de les fites inferiors.
+\end{itemize}
+(En les condicions, $b$ vol dir $b\circ\bang_X$.)
+\end{definicio}
+
+\begin{exemple}\label{ex:hasse-prerequisits}
+Amb els prerequisits, i $S$ el conjunt de totes cinc assignatures:
+\begin{itemize}
+\item hi ha tres elements maximals, Matemàtiques II, Física II i Dibuix: no
+són prerequisit de res;
+\item hi ha tres elements minimals, Matemàtiques I, Física I i Dibuix: no
+demanen res;
+\item no hi ha màxim ni mínim: cap assignatura no va després de totes, ni
+abans de totes.
+\end{itemize}
+Dibuix és maximal i minimal alhora. \emph{Maximal} vol dir \enquote{no n'hi ha
+cap de més gran}; \emph{màxim} vol dir \enquote{és més gran que tots}. No és
+el mateix quan hi ha elements que no es comparen.
+\end{exemple}
+
+\begin{exemple}
+Entre els divisors de $12$, ordenats per la divisibilitat, sigui
+$S=\{2,3,4\}$. Les fites superiors de $S$ són els múltiples comuns: només
+$12$. Per tant $12$ és el suprem de $S$, i no és de $S$: $S$ no té màxim. Els
+maximals de $S$ són $3$ i $4$. L'única fita inferior és $1$, que és l'ínfim.
+Per a $\{4,6\}$, el suprem és $12$ i l'ínfim és $2$: són el mínim comú
+múltiple i el màxim comú divisor.
+\end{exemple}
+
+\begin{proposicio}\label{prop:maxim-unic}
+\begin{enumerate}
+\item Una part té, com a molt, un màxim, un mínim, un suprem i un ínfim.
+\item El màxim, si n'hi ha, és el suprem, i és l'únic element maximal.
+\item Una part té màxim si i només si té un suprem que hi pertany.
+\end{enumerate}
+\end{proposicio}
+
+\begin{prova}
+(1) Si $b$ i $b'$ són màxims de $S$, com que $b$ pertany a $S$ i $b'$ n'és
+fita superior, $b\preceq b'$; igualment $b'\preceq b$, i per l'antisimetria,
+$b=b'$. El suprem és el mínim de les fites superiors, i el mateix argument
+serveix. (2) Sigui $b$ el màxim. És una fita superior, i si $b'$ n'és una
+altra, $b\preceq b'$ perquè $b$ pertany a $S$: és el suprem. És maximal: si
+$x\in_X S$ i $b\preceq x$, com que $x\preceq b$, tenim $x=b$. I si $c$ és
+maximal, com que $c\preceq b$ i $b$ pertany a $S$, $b=c$. (3) Un suprem que
+pertany a $S$ és una fita superior que pertany a $S$.
+\end{prova}
+
+\begin{teorema}[Suprems i ínfims en el conjunt de parts]\label{teo:reticle-parts}
+En el conjunt $\Parts(A)$, ordenat per la inclusió, i per a dues parts $m$ i
+$n$ de $A$:
+\begin{enumerate}
+\item l'ínfim de $\ulcorner m\urcorner$ i $\ulcorner n\urcorner$ és el nom de
+la intersecció $m\cap n$;
+\item el suprem és el nom de la unió $m\cup n$;
+\item el mínim de $\Parts(A)$ és $\bot_A$, el nom de la part buida, i el
+màxim és $\top_A$, el nom de la part total.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+Per a les parts de $A$, que són els elements globals de $\Parts(A)$, la
+relació entre noms és la inclusió de parts (teorema
+\ref{teo:inclusio-interna}). El teorema \ref{teo:interseccio} diu que
+$m\cap n$ està inclosa en les dues, i que tota part inclosa en les dues està
+inclosa en $m\cap n$: és la més gran de les fites inferiors. La proposició
+\ref{prop:unio} i el corol·lari \ref{cor:unio-minima} diuen el mateix de la
+unió, amb les inclusions girades. Cal només observar que un element global
+$b$ és una fita inferior de la part formada pels dos noms exactament quan va
+abans de tots dos: els $x$ amb $b\preceq x$ formen una part de $\Parts(A)$,
+i conté la unió dels dos noms si i només si els conté tots dos (corol·lari
+\ref{cor:unio-minima}); i igualment per a les fites superiors.
+
+(3) Sigui $\alpha\in_X\Parts(A)$, en qualsevol estadi, i $S_\alpha$ la part de
+$X\times A$ que li correspon. La part buida de $X\times A$ està inclosa en
+$S_\alpha$, i $S_\alpha$ en la part total. Pel teorema
+\ref{teo:inclusio-interna}, $\bot_A\circ\bang_X\subseteq\alpha$ i
+$\alpha\subseteq\top_A\circ\bang_X$: $\bot_A$ és una fita inferior de tot
+$\Parts(A)$, i $\top_A$ una fita superior.
+\end{prova}
+
+Quan al capítol \ref{cap:veritat} dèiem que la intersecció és \enquote{la
+part més gran inclosa en les dues} i la unió \enquote{la més petita que les
+conté}, estàvem descrivint un ínfim i un suprem. Són les operacions $\land$
+i $\lor$, vistes des de l'ordre.
+
+\section{Aplicacions creixents}
+
+\begin{definicio}\label{def:creixent}
+Siguin $(A,\preceq)$ i $(B,\preceq)$ dos conjunts ordenats. Una aplicació
+$f\colon A\to B$ és \textbf{creixent} si respecta l'ordre: per a tots
+$x,y\in_X A$,
+\[
+x\preceq y\quad\Longrightarrow\quad f(x)\preceq f(y) .
+\]
+És \textbf{decreixent} si el gira: $x\preceq y$ implica $f(y)\preceq f(x)$.
+\end{definicio}
+
+\begin{exemple}\label{ex:creixents}
+\begin{itemize}
+\item El successor $s\colon\N\to\N$ és creixent, i també \enquote{sumar-li
+$l$}, $n\mapsto l+n$ (teorema \ref{teo:ordre-N}). La paritat
+$\mathrm{par}\colon\N\to\Dos$ no és creixent ni decreixent: $0\le1\le2$, i els
+valors són $\Vv,\Ff,\Vv$.
+\item L'aplicació que envia cada assignatura al curs en què es fa, primer o
+segon, és creixent si cap assignatura de primer no demana una de segon.
+\item \emph{La imatge inversa.} Per a $f\colon A\to B$, si $n\subseteq n'$
+són parts de $B$, aleshores $f^{-1}(n)\subseteq f^{-1}(n')$: l'aplicació
+$f^*\colon\Parts(B)\to\Parts(A)$ és creixent. També ho són $\exists_f$ i
+$\forall_f$.
+\item \emph{El complement} és decreixent: $m\subseteq n$ si i només si
+$n^c\subseteq m^c$ (corol·lari \ref{cor:compl-inclusio}). I la negació
+$\lnot\colon\Dos\to\Dos$, que és el mateix cas amb $A=\Un$.
+\end{itemize}
+\end{exemple}
+
+La composició de dues aplicacions creixents és creixent, i la identitat ho és:
+els conjunts ordenats i les aplicacions creixents formen un món de fletxes,
+com els del capítol \ref{cap:fletxes}.
+
+\begin{observacio}[Les adjuncions, vistes des de l'ordre]
+Al capítol \ref{cap:quantificadors} vam demostrar que
+\[
+\exists_f(s)\subseteq n\quad\Longleftrightarrow\quad s\subseteq f^*(n) .
+\]
+Ara ho podem llegir així: $\exists_f$ i $f^*$ són dues aplicacions creixents,
+en sentits contraris, entre els conjunts ordenats $\Parts(A)$ i $\Parts(B)$,
+i comparar a un costat és el mateix que comparar a l'altre. D'una parella
+així se'n diu una \emph{adjunció}. Les regles dels quantificadors eren
+propietats de l'ordre.
+\end{observacio}
+
+\section{El bon ordre i la inducció completa}
+
+\subsection*{La inducció completa}
+
+De vegades, per demostrar $P(n)$ no n'hi ha prou de saber $P$ del nombre
+anterior: cal saber-lo d'algun de més enrere. La \textbf{inducció completa}
+permet suposar $P$ per a \emph{tots} els nombres anteriors a $n$.
+
+Abans de l'enunciat, un conveni. Si $n\in_X\N$ i canviem d'estadi
+per una aplicació $y\colon Z\to X$, continuarem escrivint $n$ per a
+$n\circ y$. I direm que \emph{tots els $k<n$ compleixen $P$} si, per a tot
+canvi d'estadi $y\colon Z\to X$ i tot $k\in_Z\N$ amb $k<n$, l'element $k$
+compleix $P$.
+
+\begin{teorema}[Inducció completa]\label{teo:induccio-completa}
+Sigui $P\colon\N\to\Dos$ un predicat. Suposem que, per a tot element
+$n\in_X\N$, en qualsevol estadi:
+\begin{center}
+si tots els $k<n$ compleixen $P$, aleshores $n$ compleix $P$.
+\end{center}
+Aleshores $P=\Vv\circ\bang_\N$: tot element de $\N$ compleix $P$.
+\end{teorema}
+
+No hi ha cas base. O, més ben dit, hi és amagat: no hi ha cap nombre anterior
+a $0$, i per tant la hipòtesi, amb $n=0$, demana demostrar $P(0)$ sense cap
+ajuda.
+
+\begin{prova}
+Considerem el predicat auxiliar $Q(n)$: \enquote{tots els $k\le n$ compleixen
+$P$}. És un predicat sobre $\N$: és $\forall_\N R$, on
+$R\colon\N\times\N\to\Dos$ és el predicat $R(n,k)$: \enquote{si $k\le n$,
+aleshores $P(k)$}, construït amb la característica de $\le$, la implicació i
+$P$. Pel teorema \ref{teo:forall} i el lema \ref{lem:implica-estadis}, un
+element $n\in_X\N$ compleix $Q$ exactament quan, després de qualsevol canvi
+d'estadi, tot $k\le n$ compleix $P$. Demostrarem $Q$ per inducció ordinària.
+
+\emph{Cas base.} Cap $k$ no compleix $k<0$ fora d'un estadi inicial, perquè
+$s(k)+j=s(k+j)$ no és $0$. Per tant \enquote{tots els $k<0$ compleixen $P$} és
+cert, i la hipòtesi del teorema dona $P(0)$. I si $k\le0$, aleshores $k=0$
+(lema \ref{lem:suma-nulla}). Així, $0$ compleix $Q$.
+
+\emph{Pas inductiu.} Suposem que $n$ compleix $Q$. Com que $k<s(n)$ si i només
+si $k\le n$, tots els $k<s(n)$ compleixen $P$, i la hipòtesi del teorema diu
+que $s(n)$ compleix $P$. Sigui ara $k\le s(n)$, amb diferència $j$. Distingim
+dos casos. Si $j=0$, aleshores $k=s(n)$, que compleix $P$. Si $j=s(j')$,
+aleshores $s(k+j')=s(n)$, d'on $k+j'=n$ i $k\le n$: compleix $P$ perquè $n$
+compleix $Q$. Per tant $s(n)$ compleix $Q$.
+
+Per inducció, tot element $n$ compleix $Q$, i com que $n\le n$, compleix $P$.
+\end{prova}
+
+\begin{exemple}[Segells de $3$ i de $5$]\label{ex:segells}
+Tenim segells de $3$ i de $5$ cèntims, tants com vulguem. \emph{Qualsevol
+import de $8$ cèntims o més es pot franquejar exactament.} Sigui $P(n)$:
+\enquote{l'import $8+n$ es pot escriure $3\cdot a+5\cdot b$}. Per inducció
+completa: prenem un $n$ i suposem $P(k)$ per a tots els $k<n$.
+\begin{itemize}
+\item Si $n$ és $0$, $1$ o $2$: \ $8=3+5$, \ $9=3\cdot3$, \ $10=5\cdot2$.
+\item Si no, $n=n'+3$ amb $n'<n$. Per la hipòtesi, $8+n'=3\cdot a+5\cdot b$,
+i afegint-hi un segell de $3$, \ $8+n=3\cdot(a+1)+5\cdot b$.
+\end{itemize}
+Per a un numeral, saber en quin dels quatre casos som és immediat. Per a un
+element $n$ en un estadi qualsevol cal una justificació: aplicant tres
+vegades el lema \ref{lem:casos-N}, l'estadi es parteix en quatre trossos, i
+en cadascun $n$ és $0$, $1$, $2$ o de la forma $n'+3$. La demostració es fa
+tros per tros.
+Amb la inducció ordinària no és tan natural: per passar de $8+n$ a $8+n+1$
+caldria canviar segells. Aquí el pas va de $n'$ a $n'+3$, i per això
+necessitem la hipòtesi per a un nombre que no és l'anterior.
+\end{exemple}
+
+\subsection*{El bon ordre}
+
+A la cua de la fleca tothom agafa un número. De tots els números que encara
+esperen, n'hi ha un que és el més petit, i és el que criden. Sembla evident,
+però és una propietat especial de $\N$: entre els nombres racionals positius,
+per exemple, no n'hi ha cap que sigui el més petit.
+
+Sigui $m\colon K\hookrightarrow\N$ una part de $\N$, amb característica $P$.
+Escrivim $\operatorname{Min}(K)$ per a la part de $\N$ dels elements de $K$
+que van abans de tots els de $K$: la que representa el predicat
+\[
+M(n)\colon\quad P(n)\ \land\ \text{\enquote{per a tot $k$, si $P(k)$, aleshores $n\le k$}} ,
+\]
+construït, com abans, amb $\forall_\N$. Un element $n$ en un estadi és de
+$\operatorname{Min}(K)$ quan és de $K$ i, després de qualsevol canvi d'estadi,
+$n\le k$ per a tot $k$ de $K$.
+
+\begin{teorema}[Bon ordre]\label{teo:bon-ordre}
+Sigui $K$ una part de $\N$.
+\begin{enumerate}
+\item Dos elements de $\operatorname{Min}(K)$ en un mateix estadi són iguals.
+\item Si $\operatorname{Min}(K)$ és la part buida, $K$ és la part buida.
+\end{enumerate}
+\end{teorema}
+
+Dit d'una altra manera: \emph{un mínim, si n'hi ha, és únic; i una part sense
+mínim no té res.}
+
+\begin{prova}
+(1) Si $n$ i $n'$ són de $\operatorname{Min}(K)$, tots dos són de $K$, i per
+tant $n\le n'$ i $n'\le n$. Per l'antisimetria, $n=n'$.
+
+(2) Suposem que $\operatorname{Min}(K)$ és buida. Demostrarem per inducció
+completa que tot element compleix $\lnot P$. Sigui $n\in_X\N$, i suposem que
+tots els $k<n$ compleixen $\lnot P$: cap nombre anterior a $n$ no és de $K$.
+
+Sigui $j\colon X'\hookrightarrow X$ la part de l'estadi on $n$ és de $K$ (la
+imatge inversa de $K$ per $n$), i vegem que, sobre $X'$, l'element $n$ és de
+$\operatorname{Min}(K)$. És de $K$. I si, després d'un canvi d'estadi, $k$ és
+de $K$, comparem per casos (corol·lari \ref{cor:tricotomia}): l'estadi es
+parteix en un tros on $n\le k$ i un tros on $k<n$. Sobre el segon, $k$ és de
+$K$ i alhora, per la hipòtesi, compleix $\lnot P$: tindríem
+$\Vv\circ\bang=\Ff\circ\bang$, i aquest tros és inicial (lema
+\ref{lem:separats}). Per tant $n\le k$ en tot l'estadi.
+
+Així, l'element $n\circ j$ pertany a $\operatorname{Min}(K)$, que és buida:
+hi ha una aplicació de $X'$ a un conjunt inicial, i $X'$ és inicial
+(proposició \ref{prop:inicial-estricte}). La part de $X$ on $n$ compleix $P$
+és, doncs, la part buida, i la seva característica és
+$P\circ n=\Ff\circ\bang_X$ (proposició \ref{prop:part-buida}): $n$ compleix
+$\lnot P$.
+
+Per inducció completa, $\lnot\circ P=\Vv\circ\bang_\N$, és a dir,
+$P=\Ff\circ\bang_\N$: $K$ és la part buida.
+\end{prova}
+
+\begin{corollari}[El mínim d'una part de $\N$]\label{cor:bon-ordre}
+Tota part de $\N$ que té algun element global té un mínim, i només un.
+\end{corollari}
+
+\begin{prova}
+Si $K$ té un element global, no és la part buida, i pel teorema
+$\operatorname{Min}(K)$ tampoc. Per tant $\operatorname{Min}(K)$ té un element
+global $n_0$.\footnote{Aquesta demostració fa servir la separació global per
+passar d'una part que no és inicial a un element global (teorema
+\ref{teo:sense-globals}). El resultat també es pot demostrar amb fletxes, amb
+una cerca acotada per recursió a partir de l'element de $K$ que ja
+coneixem, però no la desenvoluparem aquí.} És un element de $K$ que va abans de tots els elements de
+$K$: el mínim de $K$ (definició \ref{def:maxim}). És únic per la proposició
+\ref{prop:maxim-unic}.
+\end{prova}
+
+\begin{ideaclau}
+La inducció, la inducció completa i el bon ordre són tres cares del mateix
+fet: els nombres naturals es construeixen des del zero, pas a pas, i no hi ha
+res més. La inducció ho diu de les parts que pugen; el bon ordre, de les
+parts que no poden baixar per sempre.
+\end{ideaclau}
+
+\section{Lectura clàssica}
+
+\begin{lectura}
+\textbf{Les propietats, sobre elements.} En la teoria clàssica, un ordre en
+$A$ és una relació $\preceq$ tal que, per a tots els elements $a,b,c$ de $A$:
+$a\preceq a$; si $a\preceq b$ i $b\preceq a$, aleshores $a=b$; si $a\preceq b$
+i $b\preceq c$, aleshores $a\preceq c$. I és total si sempre $a\preceq b$ o
+$b\preceq a$. Per la separació global, n'hi ha prou de comprovar aquestes
+propietats sobre els elements globals, com a la proposició
+\ref{prop:rst-globals}.
+
+\textbf{L'ordre de $\N$.} $m\le n$ vol dir que $n=m+k$ per a algun nombre
+natural $k$, i $m<n$, que $n=m+k$ amb $k\neq0$. Dos nombres sempre es
+comparen, i entre $n$ i $n+1$ no n'hi ha cap altre.
+
+\textbf{Inducció completa.} \emph{Si, per a cada nombre natural $n$, de
+$P(k)$ per a tots els $k<n$ se'n dedueix $P(n)$, aleshores $P(n)$ és cert per
+a tot $n$.}
+
+\textbf{Bon ordre.} \emph{Tota part no buida de $\N$ té un element mínim.}
+D'un conjunt ordenat on tota part no buida té mínim se'n diu \textbf{ben
+ordenat}. Clàssicament, el principi d'inducció i el del bon ordre són
+equivalents, i es pot prendre qualsevol dels dos com a postulat. Un ús
+freqüent: per demostrar que cap nombre no té una propietat, se suposa que
+algun la té, es pren \emph{el més petit} que la té, i se'n troba un de més
+petit encara. És el \emph{descens infinit}, i és el contrarecíproc de la
+inducció completa.
+\end{lectura}
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+En el conjunt dels divisors de $12$, ordenat per la divisibilitat, sigui
+$S=\{2,3,6\}$. Trobeu-ne les fites superiors i inferiors, el màxim, el mínim,
+els maximals, els minimals, el suprem i l'ínfim.
+\end{exercici}
+
+\begin{solucio}
+Mirem el diagrama. Les fites superiors són els divisors de $12$ que són
+múltiples de $2$, de $3$ i de $6$: $6$ i $12$. La més petita és $6$, que és
+el suprem; com que pertany a $S$, és el màxim, i l'únic maximal. Les fites
+inferiors són els divisors comuns de $2$, $3$ i $6$: només $1$, que és
+l'ínfim. No pertany a $S$: $S$ no té mínim. Els minimals són $2$ i $3$, perquè
+cap altre element de $S$ no els divideix.
+\end{solucio}
+
+\begin{exercici}
+En la classe, diem que $x\preceq y$ si $x$ ha nascut el mateix dia que $y$ o
+abans. És un ordre? I si a la classe no hi ha dos alumnes nascuts el mateix
+dia?
+\end{exercici}
+
+\begin{solucio}
+És reflexiva i transitiva, i dos alumnes sempre es comparen. Però si la Júlia
+i en Marc han nascut el mateix dia, cadascun va abans de l'altre i no són el
+mateix alumne: no és antisimètrica. És un preordre, no un ordre. Si no hi ha
+dos alumnes nascuts el mateix dia, l'aplicació \enquote{data de naixement} és
+un monomorfisme, l'antisimetria es compleix, i és un ordre total: el de la
+llista de classe per edats.
+\end{solucio}
+
+\begin{exercici}
+Demostreu que entre un nombre i el seu successor no n'hi ha cap altre: si
+$n\le k$ i $k\le s(n)$, aleshores $k=n$ o $k=s(n)$ (per a nombres naturals, és
+a dir, elements globals).
+\end{exercici}
+
+\begin{solucio}
+Sigui $j$ la diferència de $k$ a $s(n)$: $k+j=s(n)$. Pel teorema
+\ref{teo:N-suma}, $j=0$ o $j=s(j')$. Si $j=0$, aleshores $k=s(n)$. Si
+$j=s(j')$, aleshores $s(k+j')=s(n)$, i $k+j'=n$: és a dir, $k\le n$. Com que
+també $n\le k$, per l'antisimetria $k=n$.
+\end{solucio}
+
+\begin{exercici}\label{exr:maximal-total}
+Demostreu que, en un conjunt totalment ordenat, un element maximal d'una part
+n'és el màxim (per als elements globals).
+\end{exercici}
+
+\begin{solucio}
+Sigui $b$ un element maximal de $S$, i $a$ un element global de $S$. Com que
+l'ordre és total, $a\preceq b$ o $b\preceq a$. En el segon cas, com que $b$ és
+maximal, $a=b$, i també $a\preceq b$. Per tant $a\preceq b$ per a tot $a$ de
+$S$: $b$ és una fita superior de $S$ que pertany a $S$. Amb els prerequisits
+això fallava, perquè Dibuix no es compara amb les altres.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}[Transferència]
+Per a cadascuna d'aquestes relacions entre els alumnes d'un institut, digueu
+si és un ordre, un preordre que no és un ordre, o cap de les dues coses: (a)
+\enquote{és del mateix curs o d'un curs inferior}; (b) \enquote{té el número
+de matrícula més petit o igual}; (c) \enquote{és amic de}; (d) \enquote{és
+germà gran de (amb el mateix pare i la mateixa mare), o és el mateix}.
+\end{exercici}
+
+\begin{exercici}[Transferència]
+En una recepta, uns passos s'han de fer abans que uns altres, i n'hi ha que
+es poden fer en qualsevol ordre. Inventeu una recepta de sis passos, dibuixeu
+el diagrama de Hasse de \enquote{s'ha de fer abans}, i digueu-ne els elements
+maximals i minimals. Hi ha màxim? Què voldria dir que l'ordre fos total?
+\end{exercici}
+
+\begin{exercici}
+Dibuixeu el diagrama de Hasse dels divisors de $30$, ordenats per la
+divisibilitat, i compareu-lo amb el de les parts de $\{a,b,c\}$. Què observeu?
+Sabríeu explicar-ho?
+\end{exercici}
+
+\begin{exercici}
+En el conjunt dels divisors de $60$, trobeu el suprem i l'ínfim de
+$\{4,6\}$, de $\{4,6,10\}$ i de $\{3,5\}$. Quina operació aritmètica calcula
+el suprem, i quina l'ínfim?
+\end{exercici}
+
+\begin{exercici}
+Demostreu que la inversa d'un ordre és un ordre, i que el màxim d'una part per
+a l'ordre invers és el mínim per a l'ordre de partida. Què passa amb els
+suprems?
+\end{exercici}
+
+\begin{exercici}\label{exr:preordre}
+Sigui $r$ un preordre en $A$. (a) Demostreu que $r\cap\operatorname{Inv}(r)$
+és una relació d'equivalència. Amb l'alçada, quina és? (b) Sigui
+$q\colon A\to A/{\sim}$ el quocient per aquesta equivalència. En el quocient
+definim
+\[
+q(x)\preceq q(y)\quad\Longleftrightarrow\quad x\mathrel{r}y .
+\]
+Demostreu que està ben definit, és a dir, que no depèn dels representants: si
+$x'\sim x$ i $y\sim y'$, aleshores $x\mathrel{r}y$ si i només si
+$x'\mathrel{r}y'$. Demostreu després que és un ordre. Quina propietat de $r$
+feu servir a cada pas? Resoleu aquest apartat en la lectura clàssica, amb
+elements globals: la formulació estructural general demana construir la
+relació induïda en el quocient, i no la farem.
+\end{exercici}
+
+\begin{exercici}
+En $\N\times\N$ definim $(a,b)\preceq(a',b')$ si $a\le a'$ i $b\le b'$.
+Demostreu que és un ordre i que no és total. Dibuixeu la part dels parells
+que van abans de $(2,1)$. Quin és el suprem de $(2,1)$ i $(1,3)$?
+\end{exercici}
+
+\begin{exercici}
+L'\emph{ordre del diccionari} en $\N\times\N$ és: $(a,b)\preceq(a',b')$ si
+$a<a'$, o bé $a=a'$ i $b\le b'$. Demostreu, per a elements globals, que és un
+ordre total. Quins parells hi ha entre $(0,5)$ i $(1,0)$?
+\end{exercici}
+
+\begin{exercici}
+Demostreu que si $m\le n$ i $m'\le n'$, aleshores $m+m'\le n+n'$.
+\emph{Indicació:} caldrà la commutativa de la suma.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que la composició de dues aplicacions creixents és creixent, i que
+la de dues de decreixents també és creixent. Què és la composició d'una de
+creixent i una de decreixent?
+\end{exercici}
+
+\begin{exercici}
+Sigui $f\colon A\to B$ una aplicació creixent entre conjunts ordenats, i $b$
+el màxim d'una part $S$ de $A$. Demostreu que $f(b)$ és el màxim de la imatge
+de $S$ (per a elements globals). És cert el mateix amb \enquote{maximal} en
+lloc de \enquote{màxim}? Busqueu un contraexemple amb pocs elements.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que, en $\Parts(A)$, el suprem de $\ulcorner m\urcorner$ i
+$\ulcorner m^c\urcorner$ és $\top_A$ i l'ínfim és $\bot_A$. Quina llei de la
+lògica hi ha darrere de cadascuna?
+\end{exercici}
+
+\begin{exercici}[Ampliació]\label{exr:divisibilitat}
+La divisibilitat és antisimètrica en $\N$. Treballeu en la lectura clàssica:
+$m$, $n$, $k$ i $l$ són nombres naturals (elements globals), amb
+$n=m\cdot k$ i $m=n\cdot l$.
+\begin{enumerate}
+\item Demostreu que $m=m\cdot(k\cdot l)$.
+\item Demostreu que, si $m=0$, aleshores $n=0$.
+\item Demostreu que, si $a\neq0$ i $a\cdot b=a\cdot c$, aleshores $b=c$.
+\emph{Indicació:} compareu $b$ i $c$; si $b<c$, escriviu $c=b+s(j)$ i feu
+servir la distributiva i el lema \ref{lem:simplificar}.
+\item Deduïu que, si $m\neq0$, aleshores $k\cdot l=1$, i d'aquí $k=1$ i
+$m=n$.
+\end{enumerate}
+Per què la divisibilitat \emph{no} és antisimètrica en els nombres enters?
+\end{exercici}
+
+\begin{exercici}
+Demostreu per inducció completa que qualsevol import de $4$ cèntims o més es
+pot pagar exactament amb monedes de $2$ i de $5$ cèntims. Quants casos heu de
+comprovar a mà?
+\end{exercici}
+
+\begin{exercici}
+Una tauleta de xocolata té $n+1$ preses en fila. La trenquem en dos trossos,
+després trenquem un dels trossos en dos, i així fins que totes les preses
+estan separades. Demostreu per inducció completa que, ho fem com ho fem,
+calen exactament $n$ talls.
+\end{exercici}
+
+\begin{exercici}
+Trobeu el mínim de cadascuna d'aquestes parts de $\N$, o expliqueu per què no
+en té: (a) els nombres parells més grans que $7$; (b) els $n$ tals que
+$3\mid n$ i $5\mid n$, amb $n\neq0$; (c) els $n$ amb $n<n$. Quina d'aquestes
+parts té màxim?
+\end{exercici}
+
+\begin{exercici}
+Expliqueu per què els nombres racionals positius, amb l'ordre de sempre, no
+són ben ordenats. I els nombres enters? Quina propietat de $\N$ falla en cada
+cas?
+\end{exercici}
+
+\subsection*{Problemes de la lectura clàssica}
+
+\noindent\emph{Aquests problemes venen dels materials clàssics de batxillerat. Es
+resolen en la lectura clàssica, amb elements globals, i fan servir els nombres
+enters, racionals i reals de sempre.}
+
+\begin{exercici}
+En el conjunt $A=\{1,2,3,4,5,6,15,60\}$, ordenat per la divisibilitat: (a)
+dibuixeu-ne el diagrama de Hasse; és un ordre total? (b) Trobeu el màxim, el
+mínim, el suprem i l'ínfim de $S=\{2,3,6,15\}$. (c) I de $A$? (d) Quins són
+els elements maximals i minimals de $A$?
+\end{exercici}
+
+\begin{exercici}
+Quines d'aquestes parts dels nombres racionals, amb l'ordre de sempre, són
+ben ordenades? (a) Tots els racionals; (b) els enters més grans que $9$; (c)
+els enters parells negatius; (d) els enters positius múltiples de $5$.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que el principi del bon ordre implica el d'inducció.
+\emph{Indicació:} suposeu $P(0)$, i que $P(n)$ implica $P(n+1)$ per a tot
+$n$, i considereu la part dels $n$ que no compleixen $P$. Si té algun
+element, té un mínim $m$, que no és $0$; què passa amb $m-1$?
+\end{exercici}

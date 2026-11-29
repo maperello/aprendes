@@ -1,0 +1,1069 @@
+\chapter[Comptar, els cardinals i l'infinit]{Comptar, els cardinals\\ i l'infinit}
+\label{cap:comptar}
+
+Un infant que encara no sap comptar pot saber si a taula hi ha tants plats
+com coberts: posa un cobert al costat de cada plat i mira si en sobra algun.
+No ha comptat res. Ha \emph{aparellat}. Aquesta idea, més vella que els
+nombres, és la que ens permetrà respondre la pregunta d'aquest capítol:
+\begin{center}
+\emph{com comparem el nombre d'elements de dos conjunts sense haver-los de
+comptar?}
+\end{center}
+La resposta ja la tenim des del primer capítol, i és estructural. Dos conjunts
+tenen \emph{tants elements l'un com l'altre} quan hi ha un isomorfisme entre
+ells; i l'un en té \emph{com a màxim tants} com l'altre quan hi ha un
+monomorfisme del primer al segon. Amb aquestes dues idees comptarem els
+conjunts finits, i després farem el que comptant no es pot fer: comparar
+conjunts infinits, i descobrir que n'hi ha de mides diferents.
+
+Aquest capítol no afegeix cap axioma.
+
+\section{Comptar és aparellar}
+
+\begin{definicio}[Equipotència]\label{def:equipotents}
+Dos conjunts $A$ i $B$ són \textbf{equipotents} si són isomorfs, $A\cong B$.
+En aquest cas diem que tenen el mateix \textbf{cardinal}, i escrivim
+\[
+\lvert A\rvert=\lvert B\rvert .
+\]
+\end{definicio}
+
+Un isomorfisme $A\to B$ és un aparellament perfecte: a cada element de $A$ li
+toca un element de $B$, i no en sobra cap ni en falta cap.
+
+\begin{exemple}\label{ex:equipotents}
+\begin{itemize}
+\item A la classe, cada alumne té una taquilla diferent, i totes les taquilles
+tenen amo: el conjunt dels alumnes i el de les taquilles són equipotents. No cal
+saber si són $28$ o $30$.
+\item $\Dos$ i $\Un+\Un$ són equipotents (són el mateix conjunt). $\Dos\times
+\Dos$ i $\Dos+\Dos$ ho són: tots dos són una suma de quatre còpies de $\Un$.
+\item $\N$ i $\Un+\N$ són equipotents (teorema \ref{teo:N-suma}). Aquí
+l'aparellament ja no és una cosa que es pugui comprovar comptant.
+\end{itemize}
+\end{exemple}
+
+L'equipotència es comporta com una relació d'equivalència: tot conjunt és
+equipotent a si mateix (per la identitat); si $A\cong B$, aleshores $B\cong A$
+(per la inversa); i si $A\cong B$ i $B\cong C$, aleshores $A\cong C$ (per la
+composició). Això és el que fa que la notació $\lvert A\rvert=\lvert B\rvert$
+es pugui llegir com una igualtat.
+
+\begin{observacio}[Què és, un cardinal?]\label{obs:cardinal}
+No hem dit què és $\lvert A\rvert$, només quan dos conjunts el tenen igual. No
+cal més: \enquote{$\lvert A\rvert$} és una manera de parlar de $A$ oblidant
+tot el que no sigui la seva mida, com \enquote{el mes de naixement} parla
+d'un alumne oblidant tota la resta. Però compte: allà teníem una relació
+d'equivalència \emph{en un conjunt}, la classe, i en podíem fer el quocient.
+Aquí no hi ha cap \enquote{conjunt de tots els conjunts} on fer-ho, i de fet
+veurem que no n'hi pot haver. Els cardinals no formen un conjunt de la
+teoria: són una manera de parlar.
+\end{observacio}
+
+\section{Els conjunts finits}
+
+Per comptar necessitem uns conjunts model, un de cada mida.
+
+\subsection*{Nombres i numerals}
+
+Abans, una precisió que en aquest capítol és important. Fins ara, \enquote{per
+a tot nombre natural $n$} ha volgut dir coses diferents, i convé separar-les.
+\begin{itemize}
+\item \emph{Per a cada numeral.} Els numerals són $0$, $1=s(0)$, $2=s(1)$,
+\dots, escrits un per un (capítol \ref{cap:naturals}). Una afirmació sobre
+\enquote{cada numeral} és una llista d'afirmacions, una per a cadascun, i la
+fem \emph{des de fora}, en el metallenguatge.
+\item \emph{Per a tot element global de $\N$.} Tot numeral és un element
+global de $\N$. Però els axiomes no diuen que tot element global de $\N$
+sigui un numeral, i una teoria com la nostra no ho pot dir.
+\item \emph{Per a tot element de $\N$, en qualsevol estadi.} És el que
+demostra la inducció del capítol \ref{cap:naturals}, i demana que la propietat
+estigui representada per un predicat $\N\to\Dos$.
+\end{itemize}
+Quan la propietat és un predicat, la inducció dona el tercer nivell, que
+conté els altres dos. Però en aquest capítol trobarem propietats que parlen
+de \emph{conjunts} i d'\emph{aplicacions entre conjunts}, com \enquote{no hi
+ha cap aplicació injectiva de $[n+1]$ en $[n]$}, que no hem escrit com a
+predicats sobre $\N$. Per a aquestes, el que demostrarem aquí és sovint el
+primer nivell: una demostració per a cada numeral. Ho direm cada vegada. El
+principi dels calaixos serà una excepció: amb un petit truc, el demostrarem
+per a tots els elements globals.
+
+\begin{definicio}[Segment]\label{def:segment}
+Sigui $n$ un element global de $\N$. El \textbf{segment} $[n]$ és la part de $\N$ dels
+nombres més petits que $n$: la que representa el predicat $k<n$.
+\end{definicio}
+
+Els elements globals de $[3]$ són $0$, $1$ i $2$: n'hi ha tres. El segment
+$[n]$ és el conjunt dels $n$ primers nombres, començant pel zero.
+
+\begin{proposicio}\label{prop:segments}
+\begin{enumerate}
+\item $[0]$ és la part buida.
+\item $[n+1]$ és una suma de $[n]$ i $\Un$: \ $[n+1]\cong[n]+\Un$.
+\end{enumerate}
+\end{proposicio}
+
+\begin{prova}
+(1) No hi ha cap $k<0$ fora d'un estadi inicial (capítol \ref{cap:ordres}).
+
+(2) Recordem que $k<n+1$ si i només si $k\le n$, i sigui $j$ la diferència:
+$k+j=n$. Distingim dos casos (lema \ref{lem:casos-N}). Si $j=0$, aleshores
+$k=n$. Si $j$ és un successor, aleshores $k<n$. Els dos casos no es donen
+alhora, i cobreixen tots els $k\le n$: la part $[n+1]$ és la suma de la part
+$[n]$ i de la part formada pel sol element $n\colon\Un\to\N$.
+\end{prova}
+
+Així, $[1]\cong\Zero+\Un\cong\Un$, \ $[2]\cong\Un+\Un=\Dos$, \
+$[3]\cong\Un+\Un+\Un$: per a cada numeral $n$, el segment $[n]$ és una suma
+de $n$ còpies de $\Un$, com els conjunts amb què comptàvem aplicacions al
+capítol \ref{cap:conj-aplicacions}.
+
+\begin{observacio}[Tots els segments alhora]\label{obs:segments-familia}
+La proposició val per a qualsevol element global $n$, sigui o no un numeral:
+la demostració no ho ha fet servir. I si $n$ no és global, sinó un element
+$n\in_X\N$ en un altre estadi? Aleshores \enquote{el segment $[n]$} ja no és
+un conjunt, sinó una \emph{família} de conjunts, un per a cada lloc de
+l'estadi: la part de $X\times\N$ dels parells $(x,k)$ amb $k<n(x)$. Tots els
+segments surten d'un sol objecte, la relació ${<}\hookrightarrow\N\times\N$,
+i $[n]$ n'és la fibra sobre $n$. Treballar amb aquesta família, i no amb els
+segments d'un en un, és el que permet enunciar i demostrar els resultats
+d'aquest capítol per a tots els elements de $\N$ alhora: és la \emph{finitud
+interna}, que es desenvolupa a \emph{Conjunts}, capítol 9, i que aquí no
+farem.
+\end{observacio}
+
+\begin{definicio}[Conjunt finit]\label{def:finit}
+Un conjunt $A$ és \textbf{finit} si és equipotent a un segment: $A\cong[n]$
+per a algun element global $n$ de $\N$. Diem aleshores que $A$ \textbf{té $n$
+elements}, i escrivim $\lvert A\rvert=n$. Un conjunt que no és finit és
+\textbf{infinit}.
+\end{definicio}
+
+Perquè la notació $\lvert A\rvert=n$ tingui sentit, aquest $n$ ha de ser
+únic: un conjunt no pot ser equipotent a dos segments diferents. Ho
+demostrarem una mica més avall (corol·lari \ref{cor:cardinal-unic}).
+
+Un isomorfisme $[n]\to A$ és, exactament, \emph{comptar} $A$: dir quin element
+és el zero, quin l'u, quin el dos, sense repetir-ne cap ni deixar-ne cap. La
+llista de classe numerada n'és un. Perquè la definició tingui sentit falta una
+cosa: que el resultat de comptar no depengui de l'ordre en què comptem. Que un
+conjunt no pugui tenir alhora $28$ i $30$ elements. És el que demostrarem a
+l'apartat següent.
+
+\subsection*{Un error cèlebre}
+
+Abans, la promesa del capítol \ref{cap:naturals}. Aquesta és una
+\enquote{demostració} que \emph{tots els cavalls són del mateix color}.
+
+\begin{quote}
+Demostrarem per inducció sobre $n$ que en tot conjunt de $n+1$ cavalls, tots
+són del mateix color. \emph{Cas base:} en un conjunt d'un sol cavall, tots
+són del mateix color. \emph{Pas inductiu:} suposem que val per als conjunts
+de $n+1$ cavalls, i prenem-ne un de $n+2$. Traiem-ne el primer cavall: els
+$n+1$ que queden són del mateix color, per la hipòtesi. Tornem-lo a posar i
+traiem-ne l'últim: els $n+1$ que queden també són del mateix color. Per
+tant el primer és del color dels del mig, i l'últim també: tots $n+2$ són del
+mateix color.
+\end{quote}
+
+On és l'error? El cas base és correcte. El pas inductiu és correcte\dots\
+gairebé sempre. L'argument necessita \enquote{els del mig}: cavalls que siguin
+alhora al grup sense el primer i al grup sense l'últim. Quan passem de $1$ a
+$2$ cavalls, de cavalls del mig no n'hi ha cap. El pas falla exactament per a
+$n=0$, i n'hi ha prou: la primera fitxa cau, però no toca la segona. \emph{El
+pas inductiu s'ha de poder fer per a tots els $n$, també per al primer.}
+
+\section{El principi dels calaixos}
+
+Si desem set mitjons en sis calaixos, en algun calaix n'hi haurà més d'un.
+Dit amb fletxes: una aplicació d'un conjunt de set elements en un de sis no
+pot ser injectiva.
+
+En aquest apartat raonem en la lectura clàssica, amb elements globals:
+\enquote{injectiva} vol dir que elements diferents tenen imatges diferents, i
+per la proposició \ref{prop:mono-injectiva} és el mateix que ser un
+monomorfisme.
+
+\begin{lema}[Treure'n un de cada banda]\label{lem:treure-un}
+Si hi ha una aplicació injectiva $A+\Un\to B+\Un$, n'hi ha una d'injectiva
+$A\to B$.
+\end{lema}
+
+\begin{prova}
+Sigui $f$ l'aplicació injectiva, i diguem $\star$ a l'element afegit, tant a
+l'un costat com a l'altre. Fem servir dues coses de les sumes: un element
+global d'una suma és d'un dels dos sumands i només d'un (corol·lari
+\ref{cor:globals-suma}), i una aplicació que surt d'una suma es pot definir
+per casos, un cas per a cada sumand. Aquí el conjunt $A$ es parteix en els
+elements que $f$ envia a $B$ i els que envia a $\star$: és la suma que dona
+l'estabilitat de les sumes (axioma \ref{ax:sumes-disj}).
+
+\emph{Si $f(\star)=\star$.} Com que $f$ és injectiva, cap element $a$ de $A$
+no va a parar a $\star$: tots van a $B$, i $f$, restringida a $A$, és una
+aplicació injectiva $A\to B$.
+
+\emph{Si $f(\star)=b$, un element de $B$.} Com a molt un element de $A$ va a
+parar a $\star$. Definim $g\colon A\to B$ per casos: $g(a)=f(a)$ si $f(a)$ és
+de $B$, i $g(a)=b$ si $f(a)=\star$. És injectiva: els valors $f(a)$ són
+diferents entre ells, i cap no és $b$, perquè $b$ és la imatge de $\star$.
+\end{prova}
+
+Hem canviat de lloc dos elements perquè el que sobra de l'un costat vagi a
+parar al que sobra de l'altre: si la persona que hauria d'anar a l'últim
+calaix és en un altre, les intercanviem.
+
+El principi dels calaixos diu que una aplicació injectiva no pot anar d'un
+segment a un de més petit. El demostrarem per a tots els elements globals de
+$\N$, i no només per als numerals, amb un truc: en lloc de fer la inducció
+sobre \enquote{no hi ha cap aplicació injectiva}, que no és un predicat sobre
+$\N$, la farem sobre una \emph{sola} aplicació fixada. Primer, un lema sobre
+$\N$ mateix. Hi farem servir dues vegades el mínim d'una part de $\N$
+(corol·lari \ref{cor:bon-ordre}), en la forma de sempre: si un predicat
+$\N\to\Dos$ val $\Ff$ en algun element global, hi ha un primer element global
+on val $\Ff$.
+
+\begin{lema}[Una aplicació injectiva de $\N$ en $\N$ no és fitada]\label{lem:injectiva-no-fitada}
+Sigui $h\colon\N\to\N$ una aplicació injectiva. No hi ha cap element global
+$m$ de $\N$ tal que $h(j)<m$ per a tot element global $j$.
+\end{lema}
+
+\begin{prova}
+Per a cada nombre $b$, considerem l'afirmació
+\[
+S(b)\colon\quad\text{hi ha un $i$ tal que, per a tot $j\ge i$, \ $b\le h(j)$:}
+\]
+\enquote{a partir d'un cert lloc, tots els valors de $h$ són almenys $b$}. És
+un predicat $S\colon\N\to\Dos$, construït com el predicat del mínim, amb
+$\forall_\N$ i $\exists_\N$ (capítol \ref{cap:quantificadors}), i per a un
+element global $b$ es llegeix com acabem d'escriure, amb $i$ i $j$ elements
+globals (teorema \ref{teo:quantificadors}). Veurem que $S(b)=\Vv$ per a tot
+element global $b$. Amb $b=m$, això diu que a partir d'un cert lloc tots els
+valors de $h$ són almenys $m$, i per tant no tots són més petits que $m$.
+
+Suposem que no. Pel corol·lari \ref{cor:bon-ordre}, aplicat a la part que
+representa $\neg\circ S$, hi ha un primer element global $b_0$ amb
+$S(b_0)=\Ff$. No és $0$, perquè $S(0)=\Vv$ amb $i=0$. Per tant
+$b_0=b+1$ (lema \ref{lem:casos-N}), amb $b<b_0$, i $S(b)=\Vv$: hi ha un $i$
+tal que $b\le h(j)$ per a tot $j\ge i$. Distingim dos casos.
+\begin{itemize}
+\item \emph{Hi ha un $j_0\ge i$ amb $h(j_0)=b$.} Sigui $j\ge j_0+1$. Aleshores
+$j\ge i$, i per tant $b\le h(j)$; i $h(j)\neq b$, perquè si no
+$h(j)=h(j_0)$, i com que $h$ és injectiva, $j=j_0$, que no pot ser. Com que
+$b\le h(j)$ i $h(j)\neq b$, la diferència entre tots dos no és zero, és un
+successor, i $b+1\le h(j)$. Així, $i'=j_0+1$ fa certa $S(b+1)$.
+\item \emph{No n'hi ha cap.} Aleshores, per a tot $j\ge i$, tenim
+$b\le h(j)$ i $h(j)\neq b$, i com abans $b+1\le h(j)$: el mateix $i$ fa
+certa $S(b+1)$.
+\end{itemize}
+En tots dos casos $S(b_0)=\Vv$, contra el que havíem suposat.
+\end{prova}
+
+\begin{teorema}[Principi dels calaixos]\label{teo:calaixos}
+Siguin $m$ i $n$ dos elements globals de $\N$. Si $m>n$, no hi ha cap
+aplicació injectiva $[m]\to[n]$.
+\end{teorema}
+
+\begin{prova}
+Suposem que $f\colon[m]\to[n]$ és injectiva. Com que $n<m$, tot $k<n$ compleix
+$k<m$: el segment $[n]$ és dins de $[m]$, i $n$ és un element de $[m]$.
+\begin{itemize}
+\item \emph{Una aplicació injectiva de $[m]$ en ell mateix.} Sigui
+$g\colon[m]\to[m]$ l'aplicació $f$ seguida de la inclusió de $[n]$ en $[m]$.
+És injectiva, i $n$ no és el valor de ningú, perquè tots els valors de $g$
+són més petits que $n$.
+\item \emph{Una aplicació de $\N$ en $[m]$.} Per recursió (axioma
+\ref{ax:naturals}), sigui $h\colon\N\to[m]$ la que compleix
+\[
+h(0)=n,\qquad h(k+1)=g\bigl(h(k)\bigr):
+\]
+$h$ recorre $n,\ g(n),\ g(g(n)),\ \dots$
+\item \emph{És injectiva.} Si no ho fos, hi hauria $i<j$ amb $h(i)=h(j)$, i
+pel corol·lari \ref{cor:bon-ordre} podem prendre el primer $i$ per al qual
+passa: \enquote{hi ha un $j>i$ amb $h(i)=h(j)$} és un predicat sobre $i$,
+construït amb $\exists_\N$ i la igualtat. No pot ser $i=0$: aleshores $j=j'+1$ i
+$n=h(0)=h(j)=g(h(j'))$, i $n$ no és el valor de ningú per $g$. Per tant
+$i=i'+1$ i $j=j'+1$, amb $i'<j'$, i $g(h(i'))=g(h(j'))$. Com que $g$ és
+injectiva, $h(i')=h(j')$, i $i'$ seria anterior a $i$, contra l'elecció de
+$i$.
+\end{itemize}
+Seguida de la inclusió de $[m]$ en $\N$, $h$ dona una aplicació injectiva
+$\N\to\N$ amb tots els valors més petits que $m$, i això el lema
+\ref{lem:injectiva-no-fitada} ho prohibeix.
+\end{prova}
+
+Tot aquest raonament és en la lectura clàssica, amb elements globals, que és
+on viu l'enunciat: la separació global hi entra a través del mínim d'una part
+de $\N$ i de la lectura dels quantificadors.
+
+\begin{observacio}[Un camí més curt, per a numerals]\label{obs:calaixos-numerals}
+Per a dos numerals concrets hi ha una demostració que fa veure millor per què
+el principi és cert. Com que $[n+1]\subseteq[m]$ quan $m>n$, n'hi ha prou de
+veure que no hi ha cap aplicació injectiva $[n+1]\to[n]$, i això es fa
+numeral per numeral. Per a $n=0$: no hi ha cap aplicació $[1]\to[0]$, perquè
+$[1]\cong\Un$ té un element i $[0]$ és buit. I si n'hi hagués una
+d'injectiva $[n+2]\to[n+1]$, com que $[n+2]\cong[n+1]+\Un$ i
+$[n+1]\cong[n]+\Un$, el lema \ref{lem:treure-un} en donaria una d'injectiva
+$[n+1]\to[n]$. És una inducció feta des de fora, en el metallenguatge, sobre
+la llista dels numerals: la propietat no és un predicat $\N\to\Dos$, i no s'hi
+pot aplicar el corol·lari \ref{cor:induccio}. Per això dona el principi per a
+cada numeral, però no per a tots els elements globals alhora.
+\end{observacio}
+
+\begin{observacio}[Què hem demostrat, i què citem]\label{obs:abast-calaixos}
+Hem demostrat el principi dels calaixos, i la unicitat del nombre d'elements
+que en surt, per a tots els elements globals de $\N$. Hi ha una versió més
+forta, per a elements de $\N$ en un estadi qualsevol: aleshores els segments
+formen una família (observació \ref{obs:segments-familia}), i el que cal és
+la finitud interna, que es desenvolupa a \emph{Conjunts}, capítol 9, i que
+aquí no farem. Els altres resultats d'aquest capítol que s'enuncien
+\enquote{per a numerals} es demostren numeral per numeral, com a
+l'observació anterior, i les seves versions uniformes són resultats que
+\textbf{citem}, del mateix capítol de \emph{Conjunts}.
+\end{observacio}
+
+\begin{corollari}[El nombre d'elements és únic]\label{cor:cardinal-unic}
+Siguin $m$ i $n$ dos elements globals de $\N$. Si $[m]\cong[n]$, aleshores
+$m=n$: un conjunt no pot tenir alhora $28$ i $30$ elements.
+\end{corollari}
+
+\begin{prova}
+Dos elements globals de $\N$ es poden comparar (corol·lari
+\ref{cor:tricotomia}): si fos $m\neq n$, seria $m>n$ o $n>m$. Un
+isomorfisme $[m]\to[n]$ és injectiu, i la seva inversa també: en tots dos
+casos, el principi dels calaixos ho impedeix.
+\end{prova}
+
+\begin{exemple}\label{ex:calaixos}
+\begin{itemize}
+\item En un grup de $13$ persones n'hi ha dues que han nascut el mateix mes:
+l'aplicació \enquote{mes de naixement} va d'un conjunt de $13$ elements a un
+de $12$, i no pot ser injectiva.
+\item En una classe de $30$ alumnes n'hi ha almenys dos que han nascut el
+mateix dia de la setmana. De fet, n'hi ha almenys cinc: si de cada dia n'hi
+hagués com a molt quatre, serien com a molt $28$.
+\item Si a Barcelona hi viuen més d'un milió i mig de persones i ningú no té
+més de mig milió de cabells (sovint es diu que una persona en té entre cent
+mil i cent cinquanta mil), aleshores hi ha dues persones amb el mateix nombre
+de cabells. Les dades són empíriques; el contingut matemàtic és la
+implicació \enquote{si\dots\ aleshores}.
+\end{itemize}
+El principi dels calaixos diu que \emph{n'hi ha}. La demostració que n'hem
+fet no diu \emph{quins}, perquè és per reducció a l'absurd (capítol
+\ref{cap:demostracions}). Però amb una llista concreta trobar-los és una feina
+que s'acaba: n'hi ha prou de comparar els valors parella per parella, i el
+nombre de parelles és finit.
+\end{exemple}
+
+\section{Suma, producte i potència}
+
+Comptar és, sovint, calcular. Si a 1r A hi ha $28$ alumnes i a 1r B n'hi ha
+$30$, a la llista conjunta n'hi ha $28+30$. Les operacions amb nombres
+corresponen a construccions amb conjunts, i això permet definir-les per a
+qualsevol conjunt, finit o no.
+
+\begin{definicio}[Operacions amb cardinals]\label{def:aritmetica-cardinal}
+\[
+\lvert A\rvert+\lvert B\rvert\coloneqq\lvert A+B\rvert,\qquad
+\lvert A\rvert\cdot\lvert B\rvert\coloneqq\lvert A\times B\rvert,\qquad
+\lvert B\rvert^{\lvert A\rvert}\coloneqq\lvert B^A\rvert .
+\]
+\end{definicio}
+
+Perquè la definició sigui bona cal que el resultat no depengui dels conjunts
+triats: si $A\cong A'$ i $B\cong B'$, aleshores $A+B\cong A'+B'$,
+$A\times B\cong A'\times B'$ i $B^A\cong B'^{A'}$. És cert, perquè les tres
+construccions són úniques llevat d'isomorfisme. Siguin
+$\alpha\colon A\to A'$ i $\beta\colon B\to B'$ dos isomorfismes. Una suma de
+$A'$ i $B'$, amb les injeccions compostes amb $\alpha$ i $\beta$, és una suma
+de $A$ i $B$; i igual amb el producte i les projeccions. Per al conjunt
+d'aplicacions: $B'^{A'}$, amb l'aplicació
+\[
+B'^{A'}\times A\xrightarrow{\ \id\times\alpha\ }B'^{A'}\times A'
+\xrightarrow{\ \mathrm{ev}\ }B'\xrightarrow{\ \beta^{-1}\ }B ,
+\]
+compleix la propietat que defineix $B^A$, i per la unicitat (proposició
+\ref{prop:exp-unic}) li és isomorf. Amb paraules: canviar els noms dels
+elements de $A$ i de $B$ canvia els noms de les aplicacions, però no quantes
+n'hi ha.
+
+Ens falta una operació amb nombres. La \textbf{potència} és l'aplicació
+$\N\times\N\to\N$ definida per recursió amb paràmetres (teorema
+\ref{teo:rec-parametres}), amb el punt de partida $1$ i el pas
+\enquote{multiplicar per $a$}:
+\[
+a^0=1\qquad\text{i}\qquad a^{s(n)}=a^n\cdot a .
+\]
+
+\begin{teorema}[Per als conjunts finits, són les de sempre]\label{teo:aritmetica-finita}
+Per a tots dos numerals $m$ i $n$:
+\[
+[m]+[n]\cong[m+n],\qquad[m]\times[n]\cong[m\cdot n],\qquad[n]^{[m]}\cong[n^m] .
+\]
+\end{teorema}
+
+\begin{prova}
+Totes tres numeral per numeral, com al camí curt del principi dels calaixos
+(observació \ref{obs:calaixos-numerals}), i fent servir que $[k+1]\cong[k]+\Un$. Escrivim
+\enquote{per inducció} en aquest sentit.
+
+\emph{La suma}, per inducció sobre $n$: \ $[m]+[0]\cong[m]$, i
+\[
+[m]+[n+1]\cong([m]+[n])+\Un\cong[m+n]+\Un\cong[m+n+1] .
+\]
+
+\emph{El producte}, per inducció sobre $n$, amb la distributivitat (teorema
+\ref{teo:distributiva}): \ $[m]\times[0]\cong[0]$, i
+\[
+[m]\times[n+1]\cong([m]\times[n])+([m]\times\Un)\cong[m\cdot n]+[m]\cong[m\cdot n+m] .
+\]
+
+\emph{La potència}, per inducció sobre $m$, amb les lleis del capítol
+\ref{cap:conj-aplicacions} (teoremes \ref{teo:exp-senzills} i
+\ref{teo:exp-suma}): \ $[n]^{[0]}\cong\Un\cong[1]$, i
+\[
+[n]^{[m+1]}\cong[n]^{[m]}\times[n]^{\Un}\cong[n^m]\times[n]\cong[n^m\cdot n] .
+\qedhere
+\]
+\end{prova}
+
+Fixem-nos en la forma de la demostració: les definicions per recursió de
+$m+n$, $m\cdot n$ i $m^n$ del capítol \ref{cap:naturals} corresponen, línia
+per línia, a isomorfismes entre conjunts. L'aritmètica dels nombres és
+l'ombra de l'àlgebra dels conjunts.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+\textbf{Isomorfisme entre conjunts} & \textbf{Llei entre nombres}\\\hline
+$A+B\cong B+A$ & $a+b=b+a$\\
+$A\times(B+C)\cong(A\times B)+(A\times C)$ & $a\cdot(b+c)=a\cdot b+a\cdot c$\\
+$C^{A+B}\cong C^A\times C^B$ & $c^{a+b}=c^a\cdot c^b$\\
+$(C^B)^A\cong C^{A\times B}$ & $(c^b)^a=c^{a\cdot b}$\\
+$\Parts(A)=\Dos^A$ & un conjunt de $a$ elements té $2^a$ parts
+\end{tabular}
+\end{center}
+
+\begin{exemple}[La graella]\label{ex:graella}
+Una aula té $3$ files de $4$ taules. Una taula queda determinada per la seva
+fila i la seva columna: el conjunt de les taules és el producte
+$[3]\times[4]$. Per comptar-les, les numerem columna per columna: la taula de
+la fila $i$ i la columna $j$ rep el número $3\cdot j+i$.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l|cccc@{}}
+ & col.~$0$ & col.~$1$ & col.~$2$ & col.~$3$\\\hline
+fila $0$ & $0$ & $3$ & $6$ & $9$\\
+fila $1$ & $1$ & $4$ & $7$ & $10$\\
+fila $2$ & $2$ & $5$ & $8$ & $11$
+\end{tabular}
+\end{center}
+Cada número de $0$ a $11$ surt una vegada i només una: la numeració és un
+isomorfisme $[3]\times[4]\cong[12]$. I és el de la demostració del teorema:
+cada columna nova afegeix $3$ taules, que és el pas $[m]\times[n+1]\cong
+([m]\times[n])+[m]$, i el nombre de taules creix com en la definició del
+producte, $m\cdot(n+1)=m\cdot n+m$. La regla \enquote{files per columnes} no
+és un conveni: és la distributivitat del producte sobre la suma.
+\end{exemple}
+
+\begin{exemple}\label{ex:recomptes}
+\begin{itemize}
+\item \emph{Quantes maneres hi ha de respondre un qüestionari de $10$
+preguntes de sí o no?} Una resposta és una aplicació $[10]\to\Dos$: n'hi ha
+$2^{10}=1024$.
+\item \emph{Quantes relacions hi ha en un conjunt de tres elements?} Una
+relació en $A$ és una part de $A\times A$, que té $9$ elements:
+$\lvert\Parts(A\times A)\rvert=2^9=512$.
+\item \emph{Quantes parts té un conjunt de $n$ elements?} $2^n$: per a cada
+element, hi és o no hi és.
+\end{itemize}
+\end{exemple}
+
+\section{Comparar dues grandàries}
+
+Si a taula sobren coberts, hi ha \emph{més} coberts que plats. Tampoc aquí cal
+comptar: hem pogut posar un cobert diferent al costat de cada plat.
+
+\begin{definicio}[Comparació de cardinals]\label{def:comparar-cardinals}
+Escrivim $\lvert A\rvert\le\lvert B\rvert$ si hi ha un monomorfisme
+$A\hookrightarrow B$. I $\lvert A\rvert<\lvert B\rvert$ si
+$\lvert A\rvert\le\lvert B\rvert$ i $A$ i $B$ no són equipotents.
+\end{definicio}
+
+Dir que $\lvert A\rvert\le\lvert B\rvert$ és dir que $A$ és equipotent a una
+part de $B$. Per als segments és la comparació de sempre: si
+$m\le n$, aleshores $[m]\subseteq[n]$; i si $m>n$, el principi dels calaixos
+diu que
+$\lvert[m]\rvert\le\lvert[n]\rvert$ és fals.
+
+La comparació és reflexiva (per la identitat) i transitiva (la composició de
+dos monomorfismes és un monomorfisme). És antisimètrica? És a dir: si $A$
+cap dins $B$ i $B$ cap dins $A$, són equipotents? Per als conjunts finits és
+clar. En general no ho és gens: cap dels dos monomorfismes no té per què ser
+un isomorfisme, i cal construir-ne un de nou a partir de tots dos. La
+resposta és que sí, i és un dels teoremes clàssics de la teoria de conjunts.
+
+\begin{teorema}[Schröder--Bernstein, citat]\label{teo:schroder-bernstein}
+Si hi ha monomorfismes $A\hookrightarrow B$ i $B\hookrightarrow A$, aleshores
+$A\cong B$. És a dir: si $\lvert A\rvert\le\lvert B\rvert$ i
+$\lvert B\rvert\le\lvert A\rvert$, aleshores $\lvert A\rvert=\lvert B\rvert$.
+\end{teorema}
+
+No en donarem la demostració.\footnote{És a \emph{Conjunts} (§11.2). No necessita l'axioma d'elecció. La demostració que s'hi
+dona construeix l'isomorfisme amb una part fixa d'una aplicació creixent de
+$\Parts(A)$, i en l'última comprovació fa servir la separació global.} La idea
+és a l'exercici \ref{exr:schroder-bernstein}: els dos monomorfismes permeten
+anar d'un conjunt a l'altre i tornar, i seguint aquests camins cada element
+queda en una \emph{cadena}; l'isomorfisme es construeix cadena per cadena.
+
+Amb el teorema, la comparació de cardinals té les tres propietats d'un ordre,
+i $\lvert A\rvert<\lvert B\rvert$ vol dir que $A$ cap dins $B$ però $B$ no cap
+dins $A$. Però no és una relació d'ordre en el sentit del capítol anterior,
+una part d'un producte: els cardinals no formen un conjunt de la teoria
+(observació \ref{obs:cardinal}). És una comparació que fem \emph{des de
+fora}, entre conjunts.
+
+\begin{observacio}[On intervé l'elecció]\label{obs:eleccio-cardinals}
+\begin{itemize}
+\item Si hi ha un epimorfisme $A\to B$, aleshores
+$\lvert B\rvert\le\lvert A\rvert$: per l'axioma d'elecció, l'epimorfisme té
+una secció, i una secció és un monomorfisme (proposició
+\ref{prop:seccio-mono}). \emph{Aquí sí que fem servir l'elecció.} Convé
+no confondre tres coses. Que l'epimorfisme existeixi no demana triar res,
+com tampoc no ho demana fer un quocient. Que cada element global de $B$
+tingui algun element global de $A$ que hi va a parar és la lectura clàssica
+d'\enquote{exhaustiva}, i tampoc no demana l'elecció (proposició
+\ref{prop:epi-exhaustiva}). El que demana l'elecció és triar-ne un per a
+cada element de $B$ alhora, és a dir, una secció.
+\item Dos cardinals qualssevol, es poden comparar? Sempre hi ha un
+monomorfisme $A\hookrightarrow B$ o un $B\hookrightarrow A$? La resposta és
+que sí, però només gràcies a l'axioma d'elecció, i amb eines que queden lluny
+d'aquesta monografia. No ho farem servir.
+\end{itemize}
+\end{observacio}
+
+\section{El primer infinit}
+
+\subsection*{L'hotel de Hilbert}
+
+Un hotel té una habitació per a cada nombre natural: la $0$, la $1$, la
+$2$\dots\ i està ple. Arriba un viatger. En un hotel corrent, ple vol dir que
+no hi cap ningú més. En aquest, el recepcionista demana a cada hoste que passi
+a l'habitació següent: el de la $n$ va a la $n+1$. Tothom té habitació, i la
+$0$ ha quedat lliure.
+
+El recepcionista ha fet servir el successor, i el que ha passat és el teorema
+\ref{teo:N-suma}: $\Un+\N\cong\N$. Un viatger més, i el mateix hotel.
+
+\begin{definicio}[Infinit de Dedekind]\label{def:dedekind}
+Un conjunt $A$ és \textbf{infinit de Dedekind} si hi ha un monomorfisme
+$A\hookrightarrow A$ que no és un isomorfisme: si $A$ és equipotent a una part
+seva que no és tota.
+\end{definicio}
+
+\begin{teorema}\label{teo:N-dedekind}
+\begin{enumerate}
+\item El conjunt $\N$ és infinit de Dedekind.
+\item Per a cada element global $n$ de $\N$, el segment $[n]$ no és infinit
+de Dedekind: tota aplicació injectiva $[n]\to[n]$ és un isomorfisme.
+\item En conseqüència, $\N$ no és equipotent a $[n]$ per a cap element
+global $n$: és infinit.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) El successor $s\colon\N\to\N$ és un monomorfisme (teorema
+\ref{teo:peano}). No és un isomorfisme: si tingués una inversa $t$, tindríem
+$0=s(t(0))$, i el zero no és el successor de ningú.
+
+(2) En la lectura clàssica.\footnote{Aquesta demostració fa servir la
+separació global per reconèixer que una aplicació injectiva que no és un
+isomorfisme deixa fora algun element global. El resultat també es pot
+demostrar amb fletxes, amb la finitud interna de \emph{Conjunts}, que
+aquí no desenvolupem.} Sigui $u\colon[n]\to[n]$ injectiva, i suposem que
+algun element $a$ no és imatge de cap altre. Aleshores $n\neq0$, i podem
+escriure $n=k+1$. Traient $a$ de $[k+1]$ queda un conjunt equipotent a $[k]$
+(si $a$ no és l'últim element, l'intercanviem amb l'últim, com al lema
+\ref{lem:treure-un}). Així $u$ dona una aplicació injectiva $[k+1]\to[k]$,
+contra el principi dels calaixos. Per tant tot element és imatge d'algun: $u$
+és bijectiva, i és un isomorfisme (teorema \ref{teo:bijectiva-iso}).
+
+(3) Si fos $\N\cong[n]$, el successor donaria una aplicació injectiva
+$[n]\to[n]$ que no és un isomorfisme.
+\end{prova}
+
+En un conjunt finit, \enquote{el tot és més gran que la part}: una part que
+no és tota té menys elements. En els conjunts infinits de Dedekind deixa de
+ser veritat, i això, que durant segles va semblar una paradoxa, és la seva
+definició.\footnote{Hem definit \enquote{infinit} com \enquote{no finit}, i
+hem vist que un conjunt infinit de Dedekind és infinit. El recíproc, que tot
+conjunt infinit és infinit de Dedekind, també és cert en la nostra teoria:
+es dedueix de l'axioma d'elecció, i no el demostrarem.}
+
+\subsection*{Dos autocars infinits}
+
+A l'hotel, que torna a estar ple, hi arriba un autocar amb un passatger per a
+cada nombre natural. Ara no n'hi ha prou de córrer un lloc. El recepcionista
+demana a l'hoste de la $n$ que vagi a la $2n$: els hostes ocupen les
+habitacions parelles, i els de l'autocar, les senars.
+
+\begin{teorema}\label{teo:N-doble}
+$\N+\N\cong\N$. L'aplicació
+$c\coloneqq\copar{\mathrm{dob}}{s\circ\mathrm{dob}}\colon\N+\N\to\N$, que
+envia la primera còpia als dobles i la segona als successors dels dobles, és
+un isomorfisme.
+\end{teorema}
+
+\begin{prova}
+Recordem que $\mathrm{dob}(0)=0$ i $\mathrm{dob}\circ s=s\circ s\circ
+\mathrm{dob}$. Construïm la inversa per recursió: ha de recórrer
+alternativament les dues còpies. Sigui
+\[
+\sigma\coloneqq\copar{i_2}{i_1\circ s}\colon\N+\N\to\N+\N ,
+\]
+que envia el $n$ de la primera còpia al $n$ de la segona, i el $n$ de la
+segona al $n+1$ de la primera; i sigui $q=\rec(i_1\circ0,\sigma)\colon\N\to
+\N+\N$.
+
+\emph{$c\circ q=\id_\N$.} Sobre les injeccions, $c\circ\sigma\circ i_1=
+c\circ i_2=s\circ\mathrm{dob}$ i $c\circ\sigma\circ i_2=c\circ i_1\circ s=
+\mathrm{dob}\circ s=s\circ s\circ\mathrm{dob}$: és a dir,
+$c\circ\sigma=s\circ c$. Per tant $c\circ q$ compleix $c\circ q\circ0=
+\mathrm{dob}(0)=0$ i $c\circ q\circ s=c\circ\sigma\circ q=s\circ(c\circ q)$, i
+pel principi d'unicitat és la identitat.
+
+\emph{$q\circ c=\id_{\N+\N}$.} Com que $\sigma\circ\sigma\circ i_1=\sigma\circ
+i_2=i_1\circ s$, l'aplicació $i_1$ comença a $i_1\circ0$ i avança amb el pas
+$\sigma\circ\sigma$. També $q\circ\mathrm{dob}$: \ $q\circ\mathrm{dob}\circ0=
+i_1\circ0$ i $q\circ\mathrm{dob}\circ s=q\circ s\circ s\circ\mathrm{dob}=
+\sigma\circ\sigma\circ(q\circ\mathrm{dob})$. Pel principi d'unicitat,
+$q\circ\mathrm{dob}=i_1$. I aleshores $q\circ s\circ\mathrm{dob}=\sigma\circ
+q\circ\mathrm{dob}=\sigma\circ i_1=i_2$. Les injeccions determinen:
+$q\circ c=\id$.
+\end{prova}
+
+\section{Conjunts numerables}
+
+\begin{definicio}\label{def:numerable}
+Un conjunt $A$ és \textbf{numerable} si és equipotent a $\N$, i \textbf{com a
+màxim numerable} si hi ha un monomorfisme $A\hookrightarrow\N$. El cardinal de
+$\N$ s'escriu $\aleph_0$ (\enquote{àlef zero}).
+\end{definicio}
+
+Un isomorfisme $\N\to A$ és una \emph{llista sense fi} dels elements de $A$:
+el primer, el segon, el tercer\dots, sense repeticions i sense deixar-ne cap.
+Numerar $A$ és posar els seus elements en fila. Els dos teoremes de l'apartat
+anterior es poden escriure així:
+\[
+\aleph_0+1=\aleph_0,\qquad\aleph_0+\aleph_0=\aleph_0 .
+\]
+I d'aquí, repetint-ho, $\aleph_0+n=\aleph_0$ per a cada numeral $n$. L'aritmètica dels
+cardinals infinits no s'assembla a la dels nombres: no es pot simplificar.
+
+I si a l'hotel hi arriben infinits autocars, cadascun amb infinits passatgers?
+Els passatgers formen el conjunt $\N\times\N$: el parell $(m,n)$ és el
+passatger $n$ de l'autocar $m$. També hi caben.
+
+\begin{teorema}[Citat]\label{teo:NxN}
+$\N\times\N\cong\N$. És a dir, $\aleph_0\cdot\aleph_0=\aleph_0$.
+\end{teorema}
+
+No el demostrarem: l'isomorfisme demana més aritmètica de la que hem fet (és
+a \emph{Conjunts}, proposició 10.4 i exercici 10.5). Però
+la idea es veu en un dibuix. Posem els parells en una graella i recorrem-la
+per diagonals: cada parell rep un torn, i cap no se'l salta.
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=stealth]
+\foreach \d in {1,2,3} \draw[->,gray,line width=5pt,opacity=0.25,line cap=round] (\d,0) -- (0,\d);
+\foreach \x/\y/\t in {0/0/0,1/0/1,0/1/2,2/0/3,1/1/4,0/2/5,3/0/6,2/1/7,1/2/8,0/3/9}
+  \node[circle,draw,fill=white,inner sep=1.5pt,minimum size=15pt] at (\x,\y) {\footnotesize\t};
+\foreach \x in {0,1,2,3} \node[below] at (\x,-0.45) {\scriptsize$m=\x$};
+\foreach \y in {0,1,2,3} \node[left] at (-0.45,\y) {\scriptsize$n=\y$};
+\node at (4,1.5) {$\cdots$};
+\end{tikzpicture}
+\end{center}
+Dins de cada cercle hi ha el torn del parell $(m,n)$. L'ordre és $(0,0)$;
+$(1,0),(0,1)$; $(2,0),(1,1),(0,2)$; $(3,0)$\dots: primer
+els parells que sumen $0$, després els que sumen $1$, després els que sumen
+$2$, i de cada mena n'hi ha un nombre finit.
+
+Fins aquí, tots els conjunts infinits que hem trobat són de la mateixa mida.
+Sembla que \enquote{infinit} sigui una sola cosa. No ho és.
+
+\section{El teorema de Cantor}
+
+\subsection*{La diagonal}
+
+A la classe, cada alumne proposa un grup de treball: una part de la classe,
+on pot ser-hi ell o no. Tenim, doncs, una aplicació $r$ de la classe al
+conjunt de les parts de la classe. Hi ha algun grup que no hagi proposat
+ningú? Sí, sempre, i se'n pot dir un: el grup $D$ dels alumnes que \emph{no}
+s'han posat al seu propi grup.
+
+Qui l'hauria pogut proposar? Suposem que l'ha proposat la Júlia. Si la Júlia
+és a $D$, és que no és al grup que ha proposat; però el grup que ha proposat
+és $D$. I si no hi és, és que sí que és al grup que ha proposat, que és $D$.
+Totes dues coses són impossibles: ningú no ha proposat $D$.
+
+\begin{teorema}[La diagonal]\label{teo:diagonal}
+Sigui $r\colon A\to\Parts(A)$ una aplicació qualsevol, i sigui
+$D\colon A\to\Dos$ el predicat
+\[
+D\coloneqq\lnot\circ\mathrm{ev}\circ\parell{r}{\id_A} ,
+\qquad D(a)=\lnot\,r(a)(a) .
+\]
+Aleshores el nom $\ulcorner D\urcorner$ no és $r(a)$ per a cap element global
+$a$ de $A$.
+\end{teorema}
+
+\begin{prova}
+Per reducció a l'absurd. Si $r(a)=\ulcorner D\urcorner$ per a un element
+global $a$, aleshores, com que el nom d'una aplicació en dona els valors
+(teorema \ref{teo:noms}),
+\[
+D(a)=\lnot\,r(a)(a)=\lnot\,\ulcorner D\urcorner(a)=\lnot D(a) .
+\]
+El valor de veritat $v=D(a)$ compliria $v=\lnot v$. Però aleshores, per les
+lleis $v\land\lnot v=\Ff$ i $v\lor\lnot v=\Vv$, tindríem $v=v\land v=\Ff$ i
+$v=v\lor v=\Vv$, és a dir, $\Vv=\Ff$, contra el teorema
+\ref{teo:v-diferent-f}.
+\end{prova}
+
+La demostració no tria res, ni recorre els elements de $A$: construeix el
+predicat $D$ amb una fórmula, a partir de $r$. I no fa servir ni l'elecció ni
+la separació global. Per què se'n diu \emph{la diagonal}? Si posem en una
+taula, per a cada parell d'alumnes $(a,b)$, si $b$ és al grup de $a$, el
+predicat $D$ es llegeix a la diagonal de la taula, canviant cada valor pel
+contrari. La fila de $D$ no pot ser cap de les files: de la fila de $a$ en
+difereix, almenys, a la casella $(a,a)$.
+
+Fixem-nos en què diu exactament el teorema: que cap element global de $A$ no
+va a parar al nom de $D$. No diu, tal com està, que $r$ no sigui un
+epimorfisme. Per passar d'una cosa a l'altra cal saber que els epimorfismes
+són les aplicacions exhaustives (proposició \ref{prop:epi-exhaustiva}), i
+això és un fet del món de les aplicacions, no de qualsevol món de fletxes.
+
+\subsection*{No hi ha un infinit, n'hi ha molts}
+
+\begin{teorema}[Cantor]\label{teo:cantor}
+Per a tot conjunt $A$:
+\begin{enumerate}
+\item hi ha un monomorfisme $A\hookrightarrow\Parts(A)$;
+\item no hi ha cap monomorfisme $\Parts(A)\hookrightarrow A$.
+\end{enumerate}
+Per tant, $\lvert A\rvert<\lvert\Parts(A)\rvert=2^{\lvert A\rvert}$.
+\end{teorema}
+
+\begin{prova}
+(1) L'aplicació singular $\sigma_A$, que envia cada element a la part que
+només el conté a ell, és un monomorfisme (proposició
+\ref{prop:singular-mono}).
+
+(2) Per reducció a l'absurd. Sigui $j\colon\Parts(A)\hookrightarrow A$ un
+monomorfisme. És una part de $A$, i amb el seu complement
+$j^c\colon S\hookrightarrow A$, el conjunt $A$ és una suma de $\Parts(A)$ i
+$S$ (teorema \ref{teo:complement}). Podem definir, doncs, una aplicació per
+casos:
+\[
+r\coloneqq\copar{\id_{\Parts(A)}}{\bot_A\circ\bang_S}\colon A\longrightarrow\Parts(A) ,
+\]
+que desfà $j$ on pot, i envia la resta a la part buida. Compleix
+$r\circ j=\id_{\Parts(A)}$. Sigui $D$ el predicat diagonal de $r$, i
+$a\coloneqq j\circ\ulcorner D\urcorner$, un element global de $A$. Aleshores
+$r(a)=r\circ j\circ\ulcorner D\urcorner=\ulcorner D\urcorner$, contra el
+teorema de la diagonal.
+\end{prova}
+
+El conjunt de parts sempre és estrictament més gran. Per als conjunts finits
+ja ho sabíem: $n<2^n$. El teorema diu que val per a \emph{tots} els conjunts.
+
+\begin{corollari}\label{cor:no-numerable}
+El conjunt $\Parts(\N)$ no és numerable: és un infinit més gran que el de
+$\N$.
+\end{corollari}
+
+Una part de $\N$ és una successió de valors de veritat: per a cada nombre,
+$\Vv$ o $\Ff$. O una llista sense fi de respostes de sí o no. El corol·lari
+diu que aquestes llistes no es poden posar en fila: qualsevol llista de
+llistes se'n deixa alguna.
+
+\begin{corollari}\label{cor:no-maxim}
+\begin{enumerate}
+\item No hi ha un cardinal màxim: per a tot conjunt n'hi ha un de més gran.
+\item No hi ha un conjunt de tots els conjunts: un conjunt $U$ tal que tot
+conjunt sigui equipotent a una part de $U$.
+\end{enumerate}
+\end{corollari}
+
+\begin{prova}
+(1) és el teorema. (2) Si hi fos, $\Parts(U)$ seria equipotent a una part de
+$U$: hi hauria un monomorfisme $\Parts(U)\hookrightarrow U$.
+\end{prova}
+
+Podem repetir-ho:
+\[
+\lvert\N\rvert\;<\;\lvert\Parts(\N)\rvert\;<\;\lvert\Parts(\Parts(\N))\rvert\;<\;
+\lvert\Parts(\Parts(\Parts(\N)))\rvert\;<\;\cdots
+\]
+Cada pas és una aplicació del teorema, i en podem fer tants com vulguem: dos,
+tres, cent. El que els nostres axiomes \emph{no} permeten demostrar és que hi
+hagi una família que reculli tots aquests conjunts alhora, un per a cada
+nombre natural, ni, per tant, un conjunt més gran que tots. No és que
+\enquote{s'acabin els passos}: és que per reunir en un sol conjunt una
+família de construccions donada per una regla cal un principi nou, el
+reemplaçament, que \emph{Conjunts} estudia (capítol 19) i que aquí no
+adoptem. Hi tornarem al capítol \ref{cap:axiomes}.
+
+\section{Lectura clàssica}
+
+\begin{lectura}
+\textbf{Nombres i numerals.} En la lectura clàssica no hi ha cap diferència:
+tot nombre natural és un dels de la llista $0,1,2,\dots$, i una inducció
+\enquote{sobre $n$} es pot fer sobre qualsevol propietat. La distinció que
+hem fet en aquest capítol és el preu de treballar amb axiomes: de $\N$ només
+en sabem el que diu la seva propietat universal.
+
+\textbf{Comptar.} Un conjunt té $n$ elements si es poden numerar
+$a_0,a_1,\dots,a_{n-1}$ sense repeticions. Dos conjunts tenen el mateix
+cardinal si hi ha una \emph{bijecció} entre ells, i $\lvert A\rvert\le
+\lvert B\rvert$ si hi ha una aplicació \emph{injectiva} de $A$ a $B$.
+
+\textbf{Els enters i els racionals.} Els nombres enters es poden posar en
+fila: $0,1,-1,2,-2,3,\dots$ I les fraccions també, recorrent per diagonals la
+graella dels parells \enquote{numerador, denominador} i saltant les
+repetides. Clàssicament, doncs, $\mathbb{Z}$ i $\mathbb{Q}$ són numerables. En
+aquesta monografia no hem construït aquests conjunts, i ho deixem com a
+informació.
+
+\textbf{La diagonal, amb llistes.} Suposem que les successions de zeros i uns
+es poguessin posar en fila:
+\begin{center}
+\small
+\begin{tabular}{@{}l|ccccc@{}}
+ & $0$ & $1$ & $2$ & $3$ & $\cdots$\\\hline
+$x_0$ & \textbf{0} & 1 & 1 & 0 & $\cdots$\\
+$x_1$ & 1 & \textbf{1} & 0 & 0 & $\cdots$\\
+$x_2$ & 0 & 0 & \textbf{0} & 1 & $\cdots$\\
+$x_3$ & 1 & 0 & 1 & \textbf{1} & $\cdots$
+\end{tabular}
+\end{center}
+La successió que s'obté canviant cada terme de la diagonal, $1,0,1,0,\dots$,
+no és cap de les de la llista: de la $x_n$ en difereix al lloc $n$. És el
+teorema de la diagonal amb $A=\N$.
+
+\textbf{El continu.} Els nombres reals es poden descriure amb successions de
+xifres. És un resultat clàssic, que aquí només citem, que n'hi ha tants com
+parts de $\N$, i per tant més que nombres naturals; demostrar-ho demana
+comparar els dos conjunts en tots dos sentits. Hi ha algun cardinal entre el
+de $\N$ i el de $\Parts(\N)$? Cantor va conjecturar que no: és la
+\emph{hipòtesi del continu}. Avui se sap que és independent de la teoria ZFC,
+si aquesta és consistent: no s'hi pot ni demostrar ni refutar (capítol
+\ref{cap:axiomes}).
+\end{lectura}
+
+\begin{ideaclau}
+Comptar és aparellar. Amb aquesta sola idea, els conjunts finits es compten
+amb els nombres de sempre, l'aritmètica surt de les construccions amb
+conjunts, i l'infinit deixa de ser una paraula per ser una cosa que es mesura:
+n'hi ha de mides diferents, i no n'hi ha cap que sigui la més gran.
+\end{ideaclau}
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}
+A la biblioteca hi ha $45$ llibres en $6$ prestatges. Demostreu que en algun
+prestatge n'hi ha almenys $8$.
+\end{exercici}
+
+\begin{solucio}
+Pel contrarecíproc. Si a cada prestatge n'hi hagués com a molt $7$, en total
+n'hi hauria com a molt $6\cdot7=42$, i n'hi ha $45$. És el principi dels
+calaixos en la seva forma general: si $n\cdot k+1$ objectes es reparteixen en
+$n$ calaixos, en algun n'hi ha almenys $k+1$.
+\end{solucio}
+
+\begin{exercici}
+Quantes aplicacions hi ha d'un conjunt de $3$ elements a un de $4$? Quantes
+són injectives?
+\end{exercici}
+
+\begin{solucio}
+$\lvert[4]^{[3]}\rvert=4^3=64$. Per a les injectives: el primer element pot
+anar a $4$ llocs, el segon a $3$ (tots menys l'ocupat), i el tercer a $2$:
+$4\cdot3\cdot2=24$. En l'altre sentit, de $[4]$ a $[3]$, hi ha $3^4=81$
+aplicacions, i cap no és injectiva, pel principi dels calaixos.
+\end{solucio}
+
+\begin{exercici}
+L'hotel de Hilbert és ple, i hi arriben tres viatgers. On els posem? Escriviu
+l'aplicació que fa servir el recepcionista, i digueu quin isomorfisme
+demostra.
+\end{exercici}
+
+\begin{solucio}
+Cada hoste passa de l'habitació $n$ a la $n+3$: l'aplicació és $s\circ s\circ
+s$. Queden lliures la $0$, la $1$ i la $2$, per als tres viatgers. L'aplicació
+$[3]+\N\to\N$ que envia el viatger $k$ a l'habitació $k$ i l'hoste $n$ a
+l'habitació $n+3$ és un isomorfisme: $3+\aleph_0=\aleph_0$. Es dedueix del
+teorema \ref{teo:N-suma}, aplicat tres vegades.
+\end{solucio}
+
+\begin{exercici}
+Sigui $A=\{a,b,c\}$, i $r\colon A\to\Parts(A)$ l'aplicació amb
+$r(a)=\{a,b\}$, $r(b)=\{c\}$ i $r(c)=\emptyset$. Trobeu la part diagonal $D$ i
+comproveu que no és cap dels tres valors de $r$.
+\end{exercici}
+
+\begin{solucio}
+$D$ és la part dels elements que no pertanyen a la seva imatge. $a$ pertany a
+$r(a)$: no és de $D$. $b$ no pertany a $r(b)=\{c\}$: és de $D$. $c$ no pertany
+a $r(c)=\emptyset$: és de $D$. Així $D=\{b,c\}$, que no és $\{a,b\}$ (difereixen
+en $a$), ni $\{c\}$ (difereixen en $b$), ni $\emptyset$ (difereixen en $c$).
+Cada vegada difereixen en l'element que fa de fila: és la diagonal.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}[Transferència]
+Sense comptar, com sabríeu si en un autobús hi ha tants passatgers com
+seients? I si n'hi ha més, o menys? Digueu en cada cas quina mena d'aplicació
+heu fet servir.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que en una festa amb $n\ge2$ persones n'hi ha dues que han donat la
+mà al mateix nombre de persones. \emph{Indicació:} els nombres possibles van
+de $0$ a $n-1$, però $0$ i $n-1$ no es poden donar alhora.
+\end{exercici}
+
+\begin{exercici}
+Sigui $n\ge1$. Demostreu que, entre $n+1$ nombres naturals qualssevol, n'hi
+ha dos que tenen el mateix residu en dividir per $n$. Què en podeu dir, de la seva diferència?
+\end{exercici}
+
+\begin{exercici}
+Quantes relacions hi ha en un conjunt de $2$ elements? Escriviu-les totes i
+digueu quantes són reflexives, quantes simètriques i quantes són relacions
+d'ordre.
+\end{exercici}
+
+\begin{exercici}
+Sigui $A$ un conjunt de $n$ elements. Quantes aplicacions $A\to\Dos$ hi ha?
+Quantes aplicacions $\Dos\to A$? Quantes d'aquestes últimes són injectives?
+Comproveu-ho amb $n=3$ escrivint-les totes.
+\end{exercici}
+
+\begin{exercici}
+Demostreu, amb un isomorfisme entre conjunts i sense comptar, que un conjunt
+de $n$ elements té tantes parts amb un nombre parell d'elements com amb un
+nombre senar ($n\ge1$). \emph{Indicació:} fixeu un element $a$, i a cada part
+feu-li correspondre la que s'obté posant-hi $a$ si no hi és i traient-lo si hi
+és.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que l'aplicació $\mathrm{dob}\colon\N\to\N$ és un monomorfisme que
+no és un isomorfisme. Quina part de $\N$ és equipotent a $\N$, segons això?
+\end{exercici}
+
+\begin{exercici}
+Si $A$ és infinit de Dedekind i $A\hookrightarrow B$, demostreu que $B$ és
+infinit de Dedekind. \emph{Indicació:} $B$ és la suma de $A$ i el seu
+complement; definiu l'aplicació per casos.
+\end{exercici}
+
+\begin{exercici}
+A l'hotel de Hilbert, ple, hi arriben \emph{tres} autocars infinits. Com els
+allotgeu? Escriviu l'isomorfisme $\N+\N+\N+\N\cong\N$ que en resulta, a partir
+del teorema \ref{teo:N-doble}.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que $\Dos^\N\times\Dos^\N\cong\Dos^\N$, fent servir les lleis dels
+conjunts d'aplicacions i el teorema \ref{teo:N-doble}. Què diu, en termes de
+llistes de zeros i uns?
+\end{exercici}
+
+\begin{exercici}
+Feu servir el dibuix de les diagonals per escriure els deu primers parells de
+$\N\times\N$ en l'ordre en què es recorren. En quin lloc surt el parell
+$(2,2)$? I el $(0,4)$?
+\end{exercici}
+
+\begin{exercici}[La diagonal, sense les parts]
+Sigui $B$ un conjunt amb una aplicació $t\colon B\to B$ que no deixa cap
+element global fix: $t(b)\neq b$ per a tot $b$. Demostreu que, per a tota
+aplicació $r\colon A\to B^A$, hi ha una aplicació $A\to B$ el nom de la qual
+no és $r(a)$ per a cap element global $a$. Quin és el cas $B=\Dos$? Deduïu-ne
+que $\N^\N$ no és numerable, prenent com a $t$ el successor.
+\end{exercici}
+
+\begin{exercici}
+Expliqueu per què no hi ha cap epimorfisme $A\to\Parts(A)$. Quin axioma heu
+fet servir? Es pot demostrar directament, amb el teorema de la diagonal, que
+cap aplicació $A\to\Parts(A)$ no arriba a tots els elements globals de
+$\Parts(A)$?
+\end{exercici}
+
+\begin{exercici}[Ampliació: Schröder--Bernstein]\label{exr:schroder-bernstein}
+En la lectura clàssica. Siguin $f\colon A\to B$ i $g\colon B\to A$ dues
+aplicacions injectives. Diem que un element de $A$ és \emph{d'origen $A$} si,
+anant enrere tant com es pugui (desfent $g$, després $f$, després $g$\dots),
+el camí s'acaba en un element de $A$ que no és imatge de res.
+\begin{enumerate}
+\item Feu un dibuix amb $A=B=\N$, $f(n)=n+1$ i $g(n)=n+1$. Quins elements de
+$A$ són d'origen $A$?
+\item Definiu $h\colon A\to B$ per casos: $h(a)=f(a)$ si $a$ és d'origen $A$,
+i $h(a)$ és l'únic $b$ amb $g(b)=a$ si no. Per què existeix aquest $b$?
+\item Demostreu que $h$ és injectiva i exhaustiva.
+\item En quin moment heu fet servir que \enquote{ser d'origen $A$} defineix
+una part de $A$? Amb quines eines dels capítols \ref{cap:quantificadors} i
+\ref{cap:naturals} es podria construir?
+\end{enumerate}
+\end{exercici}
+
+\begin{exercici}[Ampliació]
+Un conjunt $A$ conté \emph{una còpia de $\N$} si hi ha un monomorfisme
+$\N\hookrightarrow A$. Demostreu que, en aquest cas, $A$ és infinit de
+Dedekind. Recíprocament, si $u\colon A\hookrightarrow A$ és un monomorfisme i
+$a$ un element global que no és imatge de cap altre, considereu la successió
+$\rec(a,u)\colon\N\to A$: què caldria demostrar perquè fos un monomorfisme?
+\end{exercici}
+
+\begin{exercici}
+En quins resultats d'aquest capítol s'ha fet servir l'axioma d'elecció? I la
+separació global? Feu-ne una llista, i digueu per a cadascun si era
+l'enunciat o només la demostració triada el que en depenia.
+\end{exercici}
+
+\subsection*{Problemes de la lectura clàssica}
+
+\noindent\emph{Aquests problemes venen dels materials clàssics de batxillerat. Es
+resolen en la lectura clàssica, amb elements globals, i fan servir els nombres
+enters, racionals i reals de sempre.}
+
+\begin{exercici}
+Dels $30$ alumnes d'una classe, $15$ juguen a ping-pong i $20$ a tennis, i
+tots practiquen algun dels dos esports. Quants practiquen tots dos? Escriviu
+la fórmula general per a $\lvert m\cup n\rvert$ i justifiqueu-la.
+\end{exercici}
+
+\begin{exercici}
+En una batalla, almenys el $70\,\%$ dels combatents perden un ull; almenys el
+$75\,\%$, una orella; almenys el $80\,\%$, un braç; i almenys el $85\,\%$, una
+cama. Quants, com a mínim, han perdut les quatre coses?
+\resposta{El $10\,\%$: els qui conserven alguna de les quatre coses són, com
+a molt, el $30+25+20+15=90\,\%$.}
+\end{exercici}
+
+\begin{exercici}
+Si $\Dos^{A+\Dos^A}$ té $8$ elements, quants en té $A$? Compareu-ho amb
+l'enunciat clàssic: \enquote{si $\Parts(A\cup\Parts(A))$ té $8$ elements,
+quants en té $A$?}. Per què no són el mateix problema?
+\resposta{$\lvert A\rvert+2^{\lvert A\rvert}=3$, i per tant
+$\lvert A\rvert=1$. La unió clàssica pot identificar elements que els dos
+conjunts tinguin en comú, i això depèn de com estiguin fets; la suma no
+identifica mai res.}
+\end{exercici}

@@ -1,0 +1,735 @@
+\chapter{Productes i sumes}
+\label{cap:construccions}
+
+Fins ara hem treballat amb els conjunts que teníem. En aquest capítol aprendrem
+a construir-ne de nous a partir de dos de donats, de dues maneres: el
+\emph{producte} i la \emph{suma}.
+
+La teoria clàssica construeix el producte $A\times B$ mirant a dins: és el
+conjunt de tots els parells $(a,b)$, amb $a$ de $A$ i $b$ de $B$. Nosaltres
+farem com sempre. No direm de què està fet el producte, sinó com es relaciona
+amb els altres objectes per mitjà de fletxes, i els parells sortiran sols. La
+suma serà la construcció dual: la mateixa definició, amb les fletxes girades.
+
+Com al capítol anterior, les definicions valen en qualsevol món de fletxes, i
+per això hi parlarem de fletxes i d'objectes.
+
+\section{El producte}
+
+\subsection*{Un menú}
+
+La classe va de colònies. A l'alberg, el menú consisteix a triar un primer
+plat d'una llista $A$ i un segon plat d'una llista $B$. Per encarregar el menú
+de tota la classe $C$ cal dir, per a cada alumne, quin primer plat vol i quin
+segon plat vol. És a dir, cal donar \emph{dues} fletxes,
+\[
+f\colon C\to A\qquad\text{i}\qquad g\colon C\to B :
+\]
+un element de $A$ i un element de $B$, tots dos en l'estadi $C$.
+
+La cuinera, però, prefereix una sola llista: a cada alumne, un menú. Si
+anomenem $M$ el conjunt dels menús possibles, això és una sola fletxa
+$h\colon C\to M$, un element de $M$ en l'estadi $C$. Perquè les dues maneres
+d'encarregar siguin equivalents, $M$ ha de tenir dues fletxes, \enquote{el
+primer plat del menú}, $p_1\colon M\to A$, i \enquote{el segon plat del menú},
+$p_2\colon M\to B$, i cal que
+\begin{itemize}
+\item a partir de $h$ es recuperin $f$ i $g$: $p_1\circ h=f$ i $p_2\circ h=g$;
+\item per a cada $f$ i cada $g$ hi hagi \emph{una i només una} $h$ que ho faci.
+\end{itemize}
+La segona condició diu que un menú queda determinat pels seus dos plats, i que
+qualsevol combinació de plats és un menú. Ja tenim la definició, i no hem hagut
+de dir què és un parell.
+
+\subsection*{La definició}
+
+\begin{definicio}
+En un món de fletxes, un \textbf{producte} de dos objectes $A$ i $B$ és un
+objecte $P$ amb dues fletxes $p_1\colon P\to A$ i $p_2\colon P\to B$,
+anomenades \textbf{projeccions}, amb la propietat següent: per a tot objecte
+$X$ i totes les fletxes $f\colon X\to A$ i $g\colon X\to B$, hi ha una
+\emph{única} fletxa $h\colon X\to P$ tal que
+\[
+p_1\circ h=f\qquad\text{i}\qquad p_2\circ h=g .
+\]
+Aquesta fletxa l'escrivim $\parell{f}{g}$, i en diem la \textbf{parella} de $f$
+i $g$.
+\end{definicio}
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+& X \arrow[ld,"f"'] \arrow[d,dashed,"\parell{f}{g}"] \arrow[rd,"g"] & \\
+A & P \arrow[l,"p_1"] \arrow[r,"p_2"'] & B
+\end{tikzcd}
+\]
+Una condició d'aquesta forma, \enquote{per a tot objecte i totes les fletxes
+tals, hi ha una única fletxa que fa commutar el diagrama}, s'anomena una
+\textbf{propietat universal}. La de l'objecte terminal n'era una; en trobarem
+moltes més.
+
+Diguem-ho amb elements, que és com s'entén millor. Una fletxa $X\to P$ és un
+element de $P$ en l'estadi $X$. La definició diu:
+\begin{center}
+\emph{en cada estadi, donar un element del producte és el mateix que donar un
+element de $A$ i un element de $B$.}
+\end{center}
+
+\begin{exemple}[Productes en altres mons]\label{ex:productes-mons}
+\begin{itemize}
+\item \emph{Bosses.} El producte de dues bosses és una bossa de targetes: una
+targeta per a cada manera de combinar una cosa de la primera amb una cosa de
+la segona. Les projeccions llegeixen, de cada targeta, la primera cosa i la
+segona.
+\item \emph{Els nombres amb l'ordre.} Al capítol \ref{cap:fletxes} vam trobar
+un món on els objectes són els nombres naturals i hi ha una única fletxa de
+$m$ a $n$ quan $m\le n$. Allà, un producte de $a$ i $b$ és un nombre $p$ amb
+$p\le a$ i $p\le b$, i tal que tot nombre $x$ amb $x\le a$ i $x\le b$ compleix
+$x\le p$. És el més petit dels dos: el \emph{mínim}. En aquest món no hi ha
+parells enlloc, i tanmateix hi ha productes.
+\item \emph{Primer metro.} Qualsevol parada és un producte de dues parades
+qualssevol.
+\end{itemize}
+En altres mons pot no haver-hi productes. Tenir-ne és, com tenir objecte
+terminal, una propietat que uns mons tenen i uns altres no.
+\end{exemple}
+
+\subsection*{El producte és un objecte terminal}
+
+Com amb l'objecte terminal, la definició no diu quin objecte és el producte,
+sinó què ha de complir. Podria haver-n'hi més d'un. Veurem que tots són el
+mateix estructuralment, i que ho són d'una sola manera (observació
+\ref{obs:unic-iso}). La raó es veu millor amb un dibuix, i és bonica: el
+producte \emph{és} un objecte terminal, en un món de fletxes nou.
+
+Fixem $A$ i $B$. Anomenem \textbf{candidat} qualsevol objecte $X$ amb dues
+fletxes, una cap a $A$ i una cap a $B$:
+\[
+\begin{tikzcd}
+A & X \arrow[l,"f"'] \arrow[r,"g"] & B
+\end{tikzcd}
+\]
+La classe, amb el primer plat i el segon plat que ha triat cada alumne, és un
+candidat. El conjunt dels menús, amb les seves projeccions, n'és un altre.
+
+Els candidats són els objectes d'un món de fletxes nou. Una fletxa d'un
+candidat $(X,f,g)$ a un candidat $(X',f',g')$ és una fletxa
+$h\colon X\to X'$ que \emph{respecta} les dues fletxes cap a $A$ i cap a $B$:
+\[
+f'\circ h=f\qquad\text{i}\qquad g'\circ h=g .
+\]
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+& X \arrow[ld,"f"'] \arrow[d,"h"] \arrow[rd,"g"] & \\
+A & X' \arrow[l,"f'"] \arrow[r,"g'"'] & B
+\end{tikzcd}
+\]
+Per saber de quina fletxa del món nou parlem cal dir, a més de $h$, de quin
+candidat surt i a quin arriba. Es compleixen les regles del joc? Si $h$ respecta les fletxes i $h'$ també, la
+composició $h'\circ h$ les respecta: $f''\circ h'\circ h=f'\circ h=f$, i igual
+amb $g$. I la identitat de $X$ les respecta. L'associativitat i la neutralitat
+venen del món d'on hem sortit. Sí: és un món de fletxes.
+
+Mireu ara la definició de producte amb aquests ulls. Diu que $P$, amb $p_1$ i
+$p_2$, és un candidat, i que des de cada candidat $(X,f,g)$ hi ha \emph{una i
+només una} fletxa cap a ell que respecti les fletxes: la parella
+$\parell{f}{g}$. És a dir:
+\begin{center}
+\emph{un producte de $A$ i $B$ és un objecte terminal del món dels candidats.}
+\end{center}
+
+Ja sabem què passa amb els objectes terminals: dos de qualssevol són isomorfs
+per un únic isomorfisme (teorema \ref{teo:unicitat-terminal}). Aquell teorema
+es va demostrar per a qualsevol món de fletxes, i per tant val en el dels
+candidats. I un isomorfisme del món dels candidats és un isomorfisme que
+respecta les fletxes cap a $A$ i cap a $B$. Tenim, doncs, sense cap
+demostració nova:
+
+\begin{teorema}[Unicitat del producte]\label{teo:unicitat-producte}
+Si $P$, amb projeccions $p_1$ i $p_2$, i $Q$, amb projeccions $q_1$ i $q_2$,
+són productes de $A$ i $B$, hi ha un únic isomorfisme $u\colon P\to Q$ que
+respecta les projeccions: $q_1\circ u=p_1$ i $q_2\circ u=p_2$.
+\end{teorema}
+
+\begin{ideaclau}
+Ara es veu què vol dir \enquote{un únic isomorfisme}. Entre els objectes $P$ i
+$Q$ hi pot haver molts isomorfismes. Però un producte no és només l'objecte
+$P$: és $P$ \emph{amb} les seves dues projeccions. Entre candidats, les úniques
+fletxes que compten són les que respecten aquestes dues, i d'isomorfismes així
+només n'hi ha un. Per exemple, $A\times A$ té un isomorfisme amb ell mateix que
+intercanvia les components. En general, aquest isomorfisme no respecta les
+projeccions: intercanvia $p_1$ i $p_2$. Si les projeccions són diferents,
+tampoc no és la identitat. En canvi, l'únic isomorfisme d'un producte amb ell
+mateix que respecta les projeccions és la identitat.
+\end{ideaclau}
+
+El mateix argument dona un resultat que farem servir constantment.
+
+\begin{proposicio}[Les projeccions determinen]\label{prop:proj-determinen}
+Sigui $P$ un producte de $A$ i $B$, i siguin $u,v\colon X\to P$. Si
+$p_1\circ u=p_1\circ v$ i $p_2\circ u=p_2\circ v$, aleshores $u=v$.
+\end{proposicio}
+
+\begin{prova}
+Posem $f=p_1\circ u$ i $g=p_2\circ u$. Tant $u$ com $v$ són fletxes del
+candidat $(X,f,g)$ al producte, i de fletxes així només n'hi ha una.
+\end{prova}
+
+\subsection*{El producte de dos conjunts}
+
+\begin{axioma}[Productes]\label{ax:productes}
+En el món de les aplicacions, tot parell de conjunts té un producte.
+\end{axioma}
+
+Per a cada parell de conjunts $A$ i $B$ fixem un producte, que escrivim
+$A\times B$, amb les seves projeccions
+$p_1\colon A\times B\to A$ i $p_2\colon A\times B\to B$. Pel teorema anterior,
+tant se val quin triem: si en triéssim un altre, tot el que fem amb el primer
+es traslladaria al segon per l'únic isomorfisme que respecta les projeccions.
+
+Ara podem parlar de parells. Si $a\in_X A$ i $b\in_X B$ són dos elements en el
+mateix estadi, la seva parella $\parell{a}{b}$ és un element de $A\times B$ en
+aquell estadi. L'escriurem també $(a,b)$.
+
+\begin{teorema}[Parells]\label{teo:parells}
+Sigui $X$ un estadi qualsevol.
+\begin{enumerate}
+\item Tot element $c\in_X A\times B$ és un parell: $c=(a,b)$, amb
+$a=p_1\circ c$ i $b=p_2\circ c$.
+\item $(a,b)=(a',b')$ si i només si $a=a'$ i $b=b'$.
+\end{enumerate}
+\end{teorema}
+
+\begin{prova}
+(1) Els elements $c$ i $(p_1\circ c,p_2\circ c)$ tenen les mateixes
+projeccions, i per la proposició \ref{prop:proj-determinen} són iguals. (2) Si
+$(a,b)=(a',b')$, component amb $p_1$ obtenim $a=a'$, i component amb $p_2$,
+$b=b'$. El recíproc és evident.
+\end{prova}
+
+Els elements $a$ i $b$ s'anomenen les \textbf{components} del parell. El
+teorema diu el que tothom espera d'un parell: té dues components, i dos parells
+són iguals quan ho són component a component. Aquí no ha calgut cap
+construcció: és la propietat del producte, llegida amb elements.
+
+\begin{exemple}[Dues columnes d'una llista]\label{ex:dues-columnes}
+Prenem com a estadi la classe $C$. L'aplicació $t\colon C\to T$,
+\enquote{la taquilla de cada alumne}, és un element del conjunt de les
+taquilles en l'estadi $C$, i $m\colon C\to M$, \enquote{el mes de naixement},
+un element del conjunt dels mesos en el mateix estadi. La seva parella
+$(t,m)\colon C\to T\times M$ és la llista de classe amb dues columnes: a cada
+alumne, la seva taquilla i el seu mes. El teorema diu dues coses que sabem de
+les llistes: una llista de dues columnes no és res més que les seves dues
+columnes, i dues llistes són iguals quan ho són columna per columna.
+\end{exemple}
+
+\subsection*{Aplicacions de dues variables}
+
+Una aplicació que surt d'un producte, $h\colon A\times B\to C$, és una aplicació
+de \emph{dues variables}: el seu valor en el parell $(a,b)$ és
+\[
+h(a,b)\coloneqq h\circ\parell{a}{b} .
+\]
+Per exemple, la suma de nombres reals és una aplicació
+$+\colon\R\times\R\to\R$. Si tenim dues aplicacions $f,g\colon X\to\R$, la seva
+suma $f+g\colon X\to\R$ és la composició
+\[
+X\xrightarrow{\;\parell{f}{g}\;}\R\times\R\xrightarrow{\;+\;}\R .
+\]
+Aquest esquema, \enquote{formar la parella i després aplicar una operació de
+dues variables}, el farem servir sovint.
+
+Finalment, si $f\colon A\to A'$ i $g\colon B\to B'$, definim
+\[
+f\times g\coloneqq\parell{f\circ p_1}{g\circ p_2}\colon A\times B\longrightarrow A'\times B' ,
+\]
+que actua component a component: $(f\times g)(a,b)=(f(a),g(b))$.
+
+\begin{exemple}[El preu del menú]\label{ex:preu-menu}
+Al menú de l'alberg, $P$ és la llista dels primers plats i $S$ la dels segons.
+El preu d'un àpat depèn dels dos plats triats: és una aplicació de dues
+variables, $h\colon P\times S\to\R$. Si cada alumne tria un primer i un segon,
+tenim $p\colon C\to P$ i $s\colon C\to S$, i el que paga cadascú és la
+composició $h\circ\parell{p}{s}\colon C\to\R$: primer formem la parella, i
+després apliquem l'operació. I si la carta està en dues llengües, amb
+$f\colon P\to P'$ i $g\colon S\to S'$ les traduccions dels plats, $f\times g$
+tradueix un àpat sencer, plat per plat.
+\end{exemple}
+
+\subsection*{El graf d'una aplicació}
+
+Sigui $f\colon A\to B$. La parella de la identitat i de $f$ és una aplicació
+\[
+\gamma_f\coloneqq\parell{\id_A}{f}\colon A\longrightarrow A\times B ,
+\]
+que s'anomena el \textbf{graf} de $f$. A cada element $a$ de $A$ li fa
+correspondre el parell $(a,f(a))$.
+
+\begin{proposicio}\label{prop:graf-part}
+El graf de $f\colon A\to B$ és una part de $A\times B$.
+\end{proposicio}
+
+\begin{prova}
+Per la definició de parella, $p_1\circ\gamma_f=\id_A$. Per tant, $\gamma_f$ té
+retracció, i per la proposició \ref{prop:seccio-mono} és un monomorfisme.
+\end{prova}
+
+L'altra projecció ens torna l'aplicació:
+\[
+p_2\circ\gamma_f=f .
+\]
+L'aplicació $f$ es recupera, doncs, del seu graf. Aquesta igualtat lliga tres
+nocions: l'aplicació, el producte i la part.
+
+\begin{exemple}\label{ex:graf-mes}
+Per a l'aplicació $m\colon C\to M$, \enquote{mes de naixement}, el graf envia
+cada alumne al parell \enquote{alumne, mes}: l'Anna a (Anna, març), en Biel a
+(Biel, març), la Carla a (Carla, juliol). És la taula de dues columnes amb
+què escriuríem l'aplicació en un full. De tots els parells possibles de
+$C\times M$, que són molts més, el graf en tria un per a cada alumne: per
+això és una part del producte. I llegir-ne la segona columna, que és el que
+fa $p_2$, torna a donar $m$.
+\end{exemple}
+
+\section{La suma}
+
+\subsection*{Dues classes de sortida}
+
+Les classes de 1r A i 1r B fan una sortida conjunta. La professora prepara la
+llista d'assistents i hi anota de quin grup és cada alumne. Per decidir una
+cosa sobre cada assistent, per exemple l'hora de tornada, n'hi ha prou de
+decidir-la per als de 1r A i per als de 1r B: és una \emph{definició per
+casos}. Si $A$ i $B$ són les dues classes i $S$ la llista d'assistents, hi ha
+dues fletxes $i_1\colon A\to S$ i $i_2\colon B\to S$, que posen cada alumne a la
+llista, i per a cada parell de decisions $f\colon A\to T$ i $g\colon B\to T$ hi
+ha una única decisió $h\colon S\to T$ que les respecta: $h\circ i_1=f$ i
+$h\circ i_2=g$.
+
+Ara imagineu que, en lloc de dues classes, reunim l'equip de bàsquet i la
+coral, i que algun alumne és a tots dos grups. Si fem la llista
+\emph{conservant la procedència}, aquest alumne hi surt dues vegades: una com a
+jugador i una com a cantaire. Aquesta llista és la suma. Si l'anotéssim una
+sola vegada, ja no podríem decidir per casos sense ambigüitat: què fem si
+l'equip torna a les sis i la coral a les set?
+
+\subsection*{La definició}
+
+Mireu el que acabem d'escriure: és la definició de producte amb totes les
+fletxes girades. La suma és el \emph{dual} del producte.
+
+\begin{definicio}
+En un món de fletxes, una \textbf{suma} de dos objectes $A$ i $B$ és un objecte
+$S$ amb dues fletxes $i_1\colon A\to S$ i $i_2\colon B\to S$, anomenades
+\textbf{injeccions}, amb la propietat següent: per a tot objecte $T$ i totes
+les fletxes $f\colon A\to T$ i $g\colon B\to T$, hi ha una \emph{única} fletxa
+$h\colon S\to T$ tal que
+\[
+h\circ i_1=f\qquad\text{i}\qquad h\circ i_2=g .
+\]
+Aquesta fletxa l'escrivim $\copar{f}{g}$, i diem que està \textbf{definida per
+casos}.
+\end{definicio}
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+A \arrow[r,"i_1"] \arrow[rd,"f"'] & S \arrow[d,dashed,"\copar{f}{g}"] & B \arrow[l,"i_2"'] \arrow[ld,"g"]\\
+& T &
+\end{tikzcd}
+\]
+Les anomenem injeccions, però aquest nom no implica, en un món de fletxes
+qualsevol, que siguin monomorfismes.
+
+La lectura és aquesta: per donar una fletxa que \emph{surt} de la suma, n'hi ha
+prou de dir què fa amb el que ve de $A$ i què fa amb el que ve de $B$.
+
+\begin{exemple}[Sumes en altres mons]\label{ex:sumes-mons}
+\begin{itemize}
+\item \emph{Bosses.} La suma de dues bosses és la bossa on aboquem les coses
+de totes dues, amb una etiqueta a cada cosa que diu de quina bossa ve.
+\item \emph{Els nombres amb l'ordre.} Girant les desigualtats de l'exemple
+\ref{ex:productes-mons}, la suma de $a$ i $b$ és el més gran dels dos: el
+\emph{màxim}.
+\end{itemize}
+\end{exemple}
+
+Com que la suma és el dual del producte, tot el que hem dit es pot girar. Els
+\emph{candidats} són ara els objectes $T$ amb dues fletxes que hi
+\emph{arriben}, una des de $A$ i una des de $B$, i les fletxes entre candidats
+són les que les respecten. La definició diu que des de la suma hi ha una única
+fletxa cap a cada candidat:
+\begin{center}
+\emph{una suma de $A$ i $B$ és un objecte inicial del món dels seus candidats.}
+\end{center}
+Pel teorema \ref{teo:unicitat-inicial}, dos objectes inicials són isomorfs per
+un únic isomorfisme. Tenim, doncs, de franc els dos resultats duals.
+
+\begin{proposicio}[Les injeccions determinen]\label{prop:inj-determinen}
+Sigui $S$ una suma de $A$ i $B$, i siguin $h,k\colon S\to T$. Si
+$h\circ i_1=k\circ i_1$ i $h\circ i_2=k\circ i_2$, aleshores $h=k$. En
+particular, tota fletxa $h$ que surt de la suma està definida per casos:
+$h=\copar{h\circ i_1}{h\circ i_2}$.
+\end{proposicio}
+
+\begin{teorema}[Unicitat de la suma]\label{teo:unicitat-suma}
+Dues sumes de $A$ i $B$ són isomorfes per un únic isomorfisme compatible amb
+les injeccions.
+\end{teorema}
+
+\begin{prova}
+El teorema és la unicitat de l'objecte inicial, en el món dels candidats. La
+proposició es demostra com la proposició \ref{prop:proj-determinen}, amb les
+fletxes girades.
+\end{prova}
+
+\subsection*{La suma de dos conjunts}
+
+\begin{axioma}[Sumes]\label{ax:sumes}
+En el món de les aplicacions, tot parell de conjunts té una suma.
+\end{axioma}
+
+Per a cada parell de conjunts $A$ i $B$ fixem una suma, que escrivim $A+B$, amb
+les seves injeccions $i_1\colon A\to A+B$ i $i_2\colon B\to A+B$. Com amb el
+producte, tant se val quina triem: dues sumes s'identifiquen per un únic
+isomorfisme que respecta les injeccions.
+
+\begin{exemple}[El preu de l'entrada]\label{ex:preu}
+Un museu té una llista d'infants, $I$, i una d'adults, $D$. La llista de
+visitants és la suma $I+D$. El preu de l'entrada es defineix per casos:
+\[
+\copar{\,5\circ\bang_I\,}{\,12\circ\bang_D\,}\colon I+D\longrightarrow\R ,
+\]
+és a dir, $5$ euros per als infants i $12$ per als adults. La propietat de la
+suma garanteix que aquesta regla defineix una aplicació, i només una.
+\end{exemple}
+
+\begin{observacio}[El que encara no sabem de la suma]
+Del producte en coneixem els elements: són els parells. De la suma, no. El
+motiu és que la propietat del producte parla de les fletxes que hi
+\emph{arriben}, i els elements són fletxes que arriben. La propietat de la
+suma parla de les fletxes que en \emph{surten}, i no diu res de les que hi
+arriben. Amb els axiomes que tenim no podem assegurar, per exemple, que les
+injeccions siguin monomorfismes, ni que el que ve de $A$ i el que ve de $B$ no
+es barregin. En el món dels nombres amb l'ordre, la suma de $3$ i $5$ és $5$:
+el segon sumand es menja el primer. Que en el món de les aplicacions les dues
+còpies quedin separades ho demanarà un altre axioma (axioma
+\ref{ax:sumes-disj}).
+
+I un avís per a quan ho sapiguem. Ni tan sols aleshores podrem dir que tot
+element de $A+B$ ve d'un sol sumand. Un element en l'estadi \enquote{la
+classe} és una tria per a cada alumne, i uns alumnes poden triar coses que
+venen de $A$ i uns altres coses que venen de $B$. Només dels elements globals,
+que són una sola tria, podrem esperar que vinguin d'un sumand o de l'altre.
+\end{observacio}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\small\begin{tabular}{@{}p{0.42\textwidth}p{0.42\textwidth}@{}}
+\textbf{Producte} & \textbf{Suma}\\\hline
+projeccions $p_1$, $p_2$, que en surten & injeccions $i_1$, $i_2$, que hi arriben\\
+parella $\parell{f}{g}$, cap al producte & definició per casos $\copar{f}{g}$, des de la suma\\
+diu quines fletxes hi arriben & diu quines fletxes en surten\\
+els seus elements són els parells & dels seus elements encara no en sabem res
+\end{tabular}
+\end{center}
+
+\begin{ideaclau}
+Hem fet quatre vegades el mateix: amb l'objecte terminal i l'inicial, amb el
+producte i amb la suma. Cada vegada, la construcció ha resultat ser l'objecte
+terminal o l'objecte inicial d'un món de candidats, i per això ha quedat
+determinada llevat d'un únic isomorfisme compatible. És un patró que tornarem
+a trobar, i cada vegada ens estalviarà de demostrar de nou la
+unicitat.\footnotemark{}
+\end{ideaclau}
+\footnotetext{A \emph{Categories} aquest patró s'estudia
+en general, amb els noms de \emph{límit} i \emph{colímit}.}
+
+\section{El conjunt \texorpdfstring{$\Dos$}{2}}
+
+Amb la suma podem construir un conjunt especialment senzill de definir, que
+farà un paper molt gran.
+
+\begin{definicio}
+Definim $\Dos\coloneqq\Un+\Un$. Les seves dues injeccions són fletxes
+$\Un\to\Dos$, és a dir, dos elements globals de $\Dos$, que anomenem $\Vv$
+(\emph{vertader}) i $\Ff$ (\emph{fals}).
+\end{definicio}
+
+Són els dos \textbf{valors de veritat}.\footnote{A \emph{Conjunts} i a
+\emph{Categories} s'escriuen $1$ i $0$. Aquí en diem $\Vv$ i $\Ff$, com a les
+taules de veritat de batxillerat, i per no confondre'ls amb els nombres ni
+amb els conjunts $\Un$ i $\Zero$.}
+
+Com que són elements globals, $\Vv$ i $\Ff$ són monomorfismes (exemple
+\ref{ex:parts-extremes}): són dues parts de $\Dos$.
+
+La propietat de la suma, aplicada a $\Dos$, diu què són les aplicacions que en
+surten.
+
+\begin{proposicio}\label{prop:des-de-dos}
+Per a cada parell d'elements globals $a$ i $b$ d'un conjunt $A$ hi ha una única
+aplicació $h\colon\Dos\to A$ amb $h\circ\Vv=a$ i $h\circ\Ff=b$, que és
+$\copar{a}{b}$. I tota aplicació $h\colon\Dos\to A$ és d'aquesta forma:
+$h=\copar{h\circ\Vv}{h\circ\Ff}$.
+\end{proposicio}
+
+\begin{prova}
+És la definició de suma i la proposició \ref{prop:inj-determinen}, amb
+$\Dos=\Un+\Un$.
+\end{prova}
+
+Donar una aplicació $\Dos\to A$ és, doncs, donar dos elements globals de $A$,
+que poden ser iguals o diferents. En particular, prenent $A=\Dos$, $a=\Vv$ i
+$b=\Ff$,
+\[
+\copar{\Vv}{\Ff}=\id_\Dos ,
+\]
+perquè la identitat és una aplicació $\Dos\to\Dos$ amb $\id_\Dos\circ\Vv=\Vv$ i
+$\id_\Dos\circ\Ff=\Ff$, i només n'hi ha una.
+
+\begin{exemple}\label{ex:delegats}
+La classe tria un delegat i un sotsdelegat. Això és una aplicació
+$h\colon\Dos\to C$: el valor en $\Vv$ és el delegat, i el valor en $\Ff$, el
+sotsdelegat. La proposició diu que triar els dos càrrecs i donar una aplicació
+$\Dos\to C$ és el mateix. Res no impedeix que tots dos càrrecs recaiguin en la
+mateixa persona: aleshores $h$ és una aplicació constant.
+\end{exemple}
+
+\begin{observacio}[Són diferents, $\Vv$ i $\Ff$?]
+Ens agradaria dir que sí, però amb els axiomes que tenim no es pot demostrar.
+Hi ha mons que els compleixen tots i on $\Vv=\Ff$: en el món que només té els
+nombres $0$ i $1$, amb l'ordre, el terminal és $1$, l'inicial és $0$, i la
+suma $1+1$ és el màxim de $1$ i $1$, que és $1$ mateix. Allà, $\Dos$ és $\Un$,
+i les dues injeccions són la mateixa. És una altra cara del que dèiem de la
+suma: encara no sabem que les dues còpies quedin separades. L'axioma que ho
+assegurarà ens donarà també $\Vv\neq\Ff$.
+
+Per tant, el nom $\Dos$ no vol dir, de moment, que aquest conjunt tingui dos
+elements globals. És el nom de l'objecte $\Un+\Un$, i no el nombre dos: encara
+no sabem si $\Vv$ i $\Ff$ són diferents, ni si n'hi ha d'altres. Tot el que
+farem amb $\Dos$ en aquest capítol són construccions formals, que valen tant si
+$\Vv$ i $\Ff$ són diferents com si no.
+\end{observacio}
+
+El que sí que podem demostrar és que la pregunta està lligada als elements
+globals dels altres conjunts.
+
+\begin{proposicio}\label{prop:vf-diferents}
+Si algun conjunt té dos elements globals diferents, aleshores $\Vv\neq\Ff$.
+\end{proposicio}
+
+\begin{prova}
+Siguin $a$ i $b$ dos elements globals diferents d'un conjunt $A$, i sigui
+$h=\copar{a}{b}\colon\Dos\to A$. Si fos $\Vv=\Ff$, tindríem
+$a=h\circ\Vv=h\circ\Ff=b$, que és fals.
+\end{prova}
+
+Dit a l'inrevés: si $\Vv=\Ff$, cap conjunt no té dos elements globals
+diferents.
+
+\begin{exemple}[La negació]\label{ex:negacio}
+Sigui $\lnot\coloneqq\copar{\Ff}{\Vv}\colon\Dos\to\Dos$. Per la definició,
+$\lnot\circ\Vv=\Ff$ i $\lnot\circ\Ff=\Vv$. Feta dues vegades,
+\[
+(\lnot\circ\lnot)\circ\Vv=\lnot\circ\Ff=\Vv=\id_\Dos\circ\Vv ,\qquad
+(\lnot\circ\lnot)\circ\Ff=\lnot\circ\Vv=\Ff=\id_\Dos\circ\Ff .
+\]
+Com que les injeccions determinen, $\lnot\circ\lnot=\id_\Dos$. La negació és un
+isomorfisme, i és la seva pròpia inversa. Quan sapiguem que $\Vv\neq\Ff$,
+podrem dir que intercanvia els dos valors.
+\end{exemple}
+
+\begin{exemple}[De quin sumand ve]\label{ex:etiqueta}
+Per a dos conjunts $A$ i $B$, l'aplicació
+\[
+\copar{\,\Vv\circ\bang_A\,}{\,\Ff\circ\bang_B\,}\colon A+B\longrightarrow\Dos
+\]
+etiqueta amb $\Vv$ el primer sumand i amb $\Ff$ el segon. És l'etiqueta de què
+parlàvem amb les bosses. Quan sapiguem que $\Vv\neq\Ff$, les etiquetes
+distingiran els elements globals que venen dels dos sumands.
+\end{exemple}
+
+\begin{ideaclau}
+El conjunt $\Dos$ no és especial per com està fet, sinó pel paper que farà: les
+aplicacions $A\to\Dos$ ens permetran expressar \emph{propietats} dels elements
+de $A$. Al capítol \ref{cap:caracteristiques} establirem què ha de complir el
+món de les aplicacions perquè aquestes aplicacions representin totes les parts
+de $A$ (axioma \ref{ax:repr}).
+\end{ideaclau}
+
+\section{Lectura clàssica: parells i unió disjunta}
+
+En la teoria clàssica, el producte és el \emph{producte cartesià},
+$A\times B=\{(a,b):a\in A,\ b\in B\}$, i les projeccions són $p_1(a,b)=a$ i
+$p_2(a,b)=b$. Per poder-lo definir cal dir abans què és un parell, i es fa amb
+un artifici: el parell $(a,b)$ és el conjunt $\{\{a\},\{a,b\}\}$. Després cal
+demostrar que dos parells són iguals només si ho són component a component.
+Aquí aquesta propietat és el teorema \ref{teo:parells}, que val en tots els
+estadis; mirant només l'estadi $\Un$, diu que els elements globals de
+$A\times B$ són els parells d'un element global de $A$ i un de $B$.
+
+La suma és el que la teoria clàssica anomena \emph{unió disjunta}: es posa una
+còpia de $A$ al costat d'una còpia de $B$, sense que es barregin, encara que
+$A$ i $B$ tinguin elements en comú. Per fer-ho s'etiqueten els elements, i la
+definició per casos és
+\[
+\copar{f}{g}(x)=
+\begin{cases}
+f(x) & \text{si $x$ ve de $A$,}\\
+g(x) & \text{si $x$ ve de $B$.}
+\end{cases}
+\]
+En els conjunts de sempre, si $A$ té $m$ elements i $B$ en té $n$, el producte
+en té $m\cdot n$ i la suma en té $m+n$, i d'aquí venen els noms.
+
+Finalment, el graf. La teoria clàssica \emph{defineix} una funció de $A$ en
+$B$ com un subconjunt de $A\times B$, el dels parells $(a,f(a))$. Aquí
+l'aplicació és primer, i el seu graf $\gamma_f$ és una part del producte que es
+construeix a partir d'ella (proposició \ref{prop:graf-part}). L'aplicació i el
+seu graf són dues coses diferents.
+
+% ---------------------------------------------------------------------
+\section{Exercicis resolts}
+
+\begin{exercici}\label{exr:parell-comp}
+Siguin $f\colon X\to A$, $g\colon X\to B$ i $u\colon Y\to X$. Demostreu que
+$\parell{f}{g}\circ u=\parell{f\circ u}{g\circ u}$.
+\end{exercici}
+
+\begin{solucio}
+N'hi ha prou de veure que les dues fletxes tenen les mateixes projeccions
+(proposició \ref{prop:proj-determinen}). Les de $\parell{f\circ u}{g\circ u}$
+són $f\circ u$ i $g\circ u$, per definició. Les de l'altra,
+\[
+p_1\circ(\parell{f}{g}\circ u)=(p_1\circ\parell{f}{g})\circ u=f\circ u,\qquad
+p_2\circ(\parell{f}{g}\circ u)=g\circ u .
+\]
+Amb elements: canviar d'estadi un parell és canviar d'estadi les seves
+components.
+\end{solucio}
+
+\begin{exercici}
+Demostreu que $\parell{p_1}{p_2}=\id_{A\times B}$.
+\end{exercici}
+
+\begin{solucio}
+Totes dues són fletxes $A\times B\to A\times B$ amb projeccions $p_1$ i $p_2$:
+per a $\parell{p_1}{p_2}$ és la definició, i per a la identitat,
+$p_1\circ\id=p_1$ i $p_2\circ\id=p_2$. Per la proposició
+\ref{prop:proj-determinen}, són iguals.
+\end{solucio}
+
+\begin{exercici}\label{exr:producte-un}
+Demostreu que $A\times\Un\cong A$.
+\end{exercici}
+
+\begin{solucio}
+Considerem $p_1\colon A\times\Un\to A$ i
+$h=\parell{\id_A}{\bang_A}\colon A\to A\times\Un$. D'una banda,
+$p_1\circ h=\id_A$, per la definició de $h$. D'altra banda, $h\circ p_1$ i
+$\id_{A\times\Un}$ tenen la mateixa primera projecció,
+$p_1\circ h\circ p_1=p_1$, i la mateixa segona projecció, perquè totes dues són
+aplicacions cap a $\Un$, i només n'hi ha una. Per la proposició
+\ref{prop:proj-determinen}, $h\circ p_1=\id$. Per tant, $p_1$ és un
+isomorfisme.
+\end{solucio}
+
+\begin{exercici}
+Sigui $b$ un element global de $B$. Demostreu que la projecció
+$p_1\colon A\times B\to A$ té secció, i que per tant és un epimorfisme.
+\end{exercici}
+
+\begin{solucio}
+Sigui $s=\parell{\id_A}{b\circ\bang_A}\colon A\to A\times B$. Per la definició
+de parella, $p_1\circ s=\id_A$: $s$ és una secció de $p_1$. Per la proposició
+\ref{prop:seccio-mono}, $p_1$ és un epimorfisme. Amb elements: $s$ envia cada
+$a$ al parell $(a,b)$.
+\end{solucio}
+
+% ---------------------------------------------------------------------
+\section{Exercicis proposats}
+
+\begin{exercici}[Transferència]
+Reconeixeu l'estructura del menú en aquestes situacions, i digueu en cada cas
+qui fa el paper de $A$, $B$, $p_1$, $p_2$ i $\parell{f}{g}$: (a) les
+coordenades d'un punt del pla, $\R\times\R$; (b) un punt que es mou pel pla, descrit
+per dues funcions $x(t)$ i $y(t)$; (c) l'horari d'una classe, on cada sessió té
+un dia i una hora.
+\end{exercici}
+
+\begin{exercici}[Transferència]
+A la llista de la sortida conjunta de 1r A i 1r B, l'hora de tornada és
+\enquote{les sis} per a tots els alumnes. Escriviu aquesta aplicació en la
+forma $\copar{f}{g}$.
+\end{exercici}
+
+\begin{exercici}
+Demostreu que $A\times B\cong B\times A$. \emph{Indicació:} considereu
+$\parell{p_2}{p_1}$.
+\end{exercici}
+
+\begin{exercici}
+Escriviu els enunciats duals dels exercicis resolts \ref{exr:parell-comp} i
+\ref{exr:producte-un}, i demostreu-los. (El segon ha de dir que
+$A+\Zero\cong A$.)
+\end{exercici}
+
+\begin{exercici}
+Escriviu amb detall la demostració de la proposició
+\ref{prop:inj-determinen}, girant les fletxes de la de la proposició
+\ref{prop:proj-determinen}.
+\end{exercici}
+
+\begin{exercici}
+En el món dels nombres amb l'ordre, comproveu que el mínim de $a$ i $b$
+compleix la propietat del producte, i el màxim, la de la suma. Què diu allà
+el teorema \ref{teo:unicitat-producte}?
+\end{exercici}
+
+\begin{exercici}
+Si $A$ té $3$ elements globals i $B$ en té $4$, quants en té $A\times B$?
+Justifiqueu-ho amb el teorema \ref{teo:parells}. Per què no podem respondre
+encara la mateixa pregunta per a $A+B$?
+\end{exercici}
+
+\begin{exercici}
+Demostreu que la \emph{diagonal} $\parell{\id_A}{\id_A}\colon A\to A\times A$ és
+una part de $A\times A$. De quina aplicació és el graf?
+\end{exercici}
+
+\begin{exercici}
+Siguin $f,g\colon A\to B$ dues aplicacions, i $\gamma_f$ i $\gamma_g$ els seus
+grafs. Demostreu que si $\gamma_f=\gamma_g$, aleshores $f=g$.
+\end{exercici}
+
+\begin{exercici}
+Escriviu les aplicacions $\copar{\Vv}{\Vv}$, $\copar{\Vv}{\Ff}$,
+$\copar{\Ff}{\Vv}$ i $\copar{\Ff}{\Ff}$ de $\Dos$ en $\Dos$. Quines reconeixeu?
+Quines són isomorfismes? Discutiu separadament els casos $\Vv=\Ff$ i
+$\Vv\neq\Ff$. En quin dels dos casos podem assegurar que aquestes són totes
+les aplicacions de $\Dos$ en $\Dos$? Justifiqueu-ho.
+\end{exercici}
+
+\begin{exercici}
+Suposeu que $\Vv\neq\Ff$. Demostreu que l'element $\id_\Dos\in_\Dos\Dos$ no
+pertany ni a la part $\Vv$ ni a la part $\Ff$ de $\Dos$. \emph{Indicació:} si
+$\id_\Dos=\Vv\circ u$, componeu amb $\Ff$.
+\end{exercici}
+
+\begin{exercici}
+Siguin $f\colon X\to\R$ i $g\colon X\to\R$. Escriviu el producte $f\cdot g$ i
+la diferència $f-g$ com a composicions, imitant el que hem fet amb la suma.
+\end{exercici}
+
+\subsection*{Problemes de la lectura clàssica}
+
+\noindent\emph{Aquests problemes venen dels materials clàssics de batxillerat. Es
+resolen en la lectura clàssica, amb elements globals, i fan servir els nombres
+enters, racionals i reals de sempre.}
+
+% Ajust de paginació: que la resposta d'aquest exercici no quedi sola en una pàgina.
+\enlargethispage{2\baselineskip}
+\begin{exercici}
+Siguin $A=\{2,3,4,7,8\}$, $B=\{1,2,3,4,5,7,9\}$ i $f\colon A\to B$ definida per
+casos: $f(x)=x/2$ si $x$ és parell, i $f(x)=x$ si $x$ és senar. Descomponeu
+$A$ en suma de dues parts i escriviu $f$ com una aplicació
+$\copar{\cdot}{\cdot}$. És injectiva? És exhaustiva?
+\resposta{$A\cong\{2,4,8\}+\{3,7\}$, i $f$ és la definició per casos de
+\enquote{la meitat} i de la inclusió; és injectiva i no és exhaustiva.}
+\end{exercici}

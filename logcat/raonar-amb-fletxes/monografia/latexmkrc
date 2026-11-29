@@ -1,0 +1,7 @@
+# Configuració de latexmk per a «Raonar amb fletxes».
+# Compileu des d'aquest directori (monografia/), amb ../common/ al costat:
+#     latexmk main.tex
+$pdf_mode = 5;                       # XeLaTeX
+$xelatex  = 'xelatex -interaction=nonstopmode -halt-on-error %O %S';
+$max_repeat = 5;
+@default_files = ('main.tex');

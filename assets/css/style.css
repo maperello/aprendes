@@ -240,6 +240,14 @@ nav a:hover {
   }
 }
 
+/* A partir del tercer llibre els blocs passen a una segona fila de la graella:
+   se separen de les fitxes de la fila anterior. */
+@media (min-width: 701px) {
+  .material-grid > .material-group:nth-child(n + 3) {
+    margin-top: 44px;
+  }
+}
+
 .material-group-header h3 {
   margin: 0 0 6px;
   font-size: 1.35rem;

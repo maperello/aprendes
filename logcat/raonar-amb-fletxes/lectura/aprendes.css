@@ -87,3 +87,9 @@ html.aprendes-ready .ltx_page_content { min-width: 0; }
 .aprendes-toolbar .aprendes-notice a:hover { background: none; }
 .aprendes-toolbar .aprendes-notice-close { flex-shrink: 0; min-width: 2.2rem; padding: .2rem .5rem; background: transparent; border-color: #e3c98a; line-height: 1.2; }
 @media (max-width: 900px) { .aprendes-toolbar .aprendes-notice { font-size: .82em; } .aprendes-toolbar .aprendes-notice-close { min-width: 44px; } }
+
+/* W2.5: la marca sola a l'esquerra i tots els controls a la dreta. */
+@media (min-width: 1051px) {
+ .aprendes-toolbar .aprendes-brand { order: -1; margin: 0 auto 0 .4rem; }
+}
+@media (max-width: 1050px) { .aprendes-toolbar { justify-content: flex-end; } }

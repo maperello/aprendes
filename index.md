@@ -5,7 +5,8 @@ title: Mathematics
 
 <section class="hero">
   <p class="site-kicker"><strong>aprendes</strong> · Miquel A. Perelló</p>
-  <h1>Mathematics, from high school to research in foundations and logic</h1>
+  <h1>Mathematics</h1>
+  <p class="hero-subtitle">From high school to research in foundations and logic</p>
   <p>
     Textbooks, monographs and research articles, free to read and open to
     corrections. Each work is published in English and Catalan, in HTML, PDF and TeX.

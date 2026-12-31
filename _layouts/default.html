@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ca">
+<html lang="{{ page.lang | default: 'en' }}">
 <head>
   <meta charset="utf-8">
   <title>{{ page.title }} | {{ site.title }}</title>
@@ -14,18 +14,19 @@
       <span>aprendes</span>
     </a>
     <nav>
-  <a href="{{ site.baseurl }}/batxillerat/">Batxillerat</a>
-  <a href="{{ site.baseurl }}/universitat/">Universitat</a>
-  <a href="{{ site.baseurl }}/logcat/">Fonaments i lògica</a>
-  <a href="{{ site.baseurl }}/collabora/">Col·labora</a>
-  <a href="https://github.com/maperello/aprendes">GitHub</a>
+      <a href="{{ site.baseurl }}/batxillerat/">High school</a>
+      <a href="{{ site.baseurl }}/universitat/">University</a>
+      <a href="{{ site.baseurl }}/logcat/">Foundations and logic</a>
+      <a href="https://maperello.github.io/research-articles/">Research</a>
+      <a href="{{ site.baseurl }}/collabora/">Contribute</a>
+      <a href="https://github.com/maperello/aprendes">GitHub</a>
     </nav>
   </header>
   <main class="page">
     {{ content }}
   </main>
   <footer class="site-footer">
-    <p><strong>aprendes</strong>: materials educatius de matemàtiques, fonaments i lògica.</p>
+    <p><strong>aprendes</strong>: mathematics textbooks, monographs and research articles by Miquel A. Perelló.</p>
   </footer>
 </body>
 </html>

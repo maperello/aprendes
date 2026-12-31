@@ -1,53 +1,39 @@
-# Materials de Batxillerat Aprendes
+# High school mathematics
 
-Material de suport per a l'alumnat i el professorat de Batxillerat.
+Textbook units for students and teachers of Batxillerat, the last two years of secondary school in Catalonia. The units are written in LaTeX, with theory, worked examples, solved and proposed exercises, and interactive tests in PDF. They are currently available in Catalan.
 
-El projecte conté apunts en LaTeX amb teoria, exemples, exercicis resolts, exercicis proposats i tests d'autoavaluació interactius en PDF.
+## Contents
 
-## Contingut
+- `logica/`: logic, reasoning and proof.
+- `conjunts/`: sets, relations and functions.
+- `nombres/`: natural numbers and integers.
+- `racionals/`: rational numbers.
+- `reals/`: real numbers.
+- `complexos/`: complex numbers.
+- `polinomis/`: polynomials.
+- `common/`: shared preamble, macros, environments, interactive tests and the aprendes style.
 
-- `batxillerat/logica/`: apunts de lògica, raonament i demostració.
-- `batxillerat/conjunts/`: apunts de conjunts, relacions i aplicacions.
-- `batxillerat/nombres/`: Nombres naturals i enters.
-- `batxillerat/racionals/`: Nombres racionals.
-- `batxillerat/reals/`: Nombres reals.
-- `batxillerat/complexos/`: Nombres complexos.
-- `batxillerat/polinomis/`: Polinomis.
-- `batxillerat/common/`: preàmbul, macros, entorns, tests interactius i estil Aprendes compartits.
+Each unit has this basic structure:
 
-Cada projecte té aquesta estructura bàsica:
+- `main.tex`: main document.
+- `caps/`: theory, worked practice and exercises.
+- `tests/`: interactive tests.
+- `img/`: images, where the unit uses any.
+- `main.pdf`: compiled document.
 
-- `main.tex`: document principal.
-- `caps/`: teoria, pràctica i exercicis.
-- `tests/`: tests interactius.
-- `img/`: imatges utilitzades pel document.
-- `main.pdf`: versió compilada del document.
+**Interactive tests.** The interactive tests in some PDF files work best in **Adobe Acrobat Reader**. PDF viewers built into web browsers may not run them correctly, so we recommend downloading the PDF and opening it in Acrobat Reader.
 
-**Nota sobre els tests interactius.**
-Els tests interactius inclosos en alguns documents PDF funcionen millor amb **Adobe Acrobat Reader**. Alguns visualitzadors de PDF integrats als navegadors —com Chrome, Edge, Firefox o Safari— poden no executar correctament les funcions interactives. Per aquest motiu, es recomana descarregar el PDF i obrir-lo amb Acrobat Reader.
+## Building
 
-## Compilació
-
-Per generar el PDF cal tenir una distribució LaTeX instal·lada. Des de l'arrel del projecte:
+You need a LaTeX distribution. From the root of the repository, for example:
 
 ```bash
 cd batxillerat/logica
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-o bé:
+The result is `main.pdf` in the same folder. Some units need XeLaTeX. See the `README.md` of each unit.
 
-```bash
-cd batxillerat/conjunts
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-```
+## License
 
-El fitxer generat és `main.pdf` dins del directori corresponent.
-
-## Ús educatiu
-
-Aquest material està pensat per ser reutilitzat, adaptat i millorat per la comunitat educativa. Si hi detecteu errades, ambigüitats o propostes de millora, podeu obrir una incidència o enviar una proposta de canvi.
-
-## Llicència
-
-El contingut educatiu es publica sota la llicència Creative Commons Reconeixement-CompartirIgual 4.0 Internacional. Vegeu el fitxer de llicència corresponent de cada projecte.
+The units are published under the Creative Commons Attribution-ShareAlike 4.0 International license, as stated in the license file of each unit. The folder `complexos` does not state a license yet.

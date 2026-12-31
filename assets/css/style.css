@@ -275,3 +275,9 @@ nav a:hover {
   font-style: italic;
   margin-top: 8px;
 }
+
+/* Home page */
+.page > section + section { margin-top: 56px; }
+.material-card.feature { min-height: 0; border-left: 5px solid var(--primary); }
+.material-card.feature h3 { font-size: 1.5rem; }
+.card-actions { flex-wrap: wrap; }

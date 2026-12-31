@@ -1,41 +1,38 @@
 ---
 layout: default
-title: Col·labora
+title: Contribute
 ---
 
-# Col·labora amb **aprendes**
+# Contribute to **aprendes**
 
-**aprendes** és un projecte obert de materials docents de matemàtiques per a Batxillerat i Universitat.
+**aprendes** is open to corrections and suggestions. The documents are written in LaTeX and can be improved through GitHub. You may write in English or Catalan.
 
-Els documents estan escrits en LaTeX i es poden millorar mitjançant GitHub.
+## If you are a student
 
-## Si ets alumne
+You can help by pointing out:
 
-Pots ajudar indicant:
+- typographical errors;
+- steps that are hard to follow;
+- exercises with incorrect solutions;
+- explanations that need more examples.
 
-- errors tipogràfics;
-- exercicis que no s’entenen;
-- passos massa ràpids;
-- solucions incorrectes;
-- apartats on caldrien més exemples.
+You do not need to know LaTeX to report an error or suggest an improvement.
 
-No cal saber LaTeX per informar d’un error o proposar una millora.
+## If you are a teacher
 
-## Si ets professor
+You can contribute by suggesting:
 
-Pots contribuir proposant:
+- teaching improvements;
+- new exercises;
+- mathematical corrections;
+- changes in the order of presentation;
+- adaptations to the curriculum;
+- comments on the level of difficulty.
 
-- millores didàctiques;
-- nous exercicis;
-- correccions matemàtiques;
-- canvis en l’ordre d’exposició;
-- adaptacions al currículum;
-- observacions sobre el nivell de dificultat.
+## If you know LaTeX
 
-## Si coneixes LaTeX
+You can also edit the `.tex` files directly and open a pull request.
 
-També pots contribuir directament modificant els fitxers `.tex` i enviant una pull request.
+Proposals, errors and improvements are managed in the GitHub repository.
 
-El repositori de GitHub és l’espai on es gestionen les propostes, errors i millores dels documents.
-
-[Anar al repositori de GitHub](https://github.com/maperello/aprendes)
+[Go to the GitHub repository](https://github.com/maperello/aprendes)

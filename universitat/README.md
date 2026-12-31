@@ -1,11 +1,5 @@
-# Universitat
+# University mathematics
 
-Materials universitaris de matemàtiques del projecte **aprendes**.
+University textbook units of the **aprendes** project, currently available in Catalan.
 
-## Àrees
-
-- `alglin/`: Àlgebra lineal.
-
-## Materials publicats
-
-- `universitat/alglin/espvec/`: Espais vectorials.
+- `alglin/espvec/`: Linear algebra, *Vector spaces*.

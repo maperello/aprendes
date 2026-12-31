@@ -1,146 +1,72 @@
 # aprendes
 
-**aprendes** és un repositori de materials acadèmics de matemàtiques per a
-Batxillerat i Universitat, i dels llibres del projecte **logcat** sobre els
-fonaments de la matemàtica i la lògica categòrica.
+Mathematics textbooks, monographs and research articles by Miquel A. Perelló, from high school to research in foundations and logic.
 
-El projecte té un doble objectiu:
+Website: <https://aprendes.com>
 
-1. oferir documents en PDF clars, rigorosos i útils per a l’estudi de les matemàtiques;
-2. facilitar que alumnes, professors i altres col·laboradors puguin ajudar a millorar aquests documents mitjançant GitHub.
+The website is in English. New works are published in English and Catalan. The books and units in this repository are currently available in Catalan.
 
-Els materials estan escrits principalment en **LaTeX** i es publiquen a la web:
+## Collections
 
-<https://aprendes.com>
+| Collection | Contents | Language |
+|---|---|---|
+| [Research articles](https://github.com/maperello/research-articles) (separate repository) | Article I, *The Category of Categories in First-Order Logic* | English and Catalan |
+| [Foundations and logic](https://aprendes.com/logcat/) | Three books and monographs | Catalan |
+| [University mathematics](https://aprendes.com/universitat/) | One unit | Catalan |
+| [High school mathematics](https://aprendes.com/batxillerat/) | Seven units | Catalan |
 
-## Estructura del repositori
+### Foundations and logic
 
-El repositori s’organitza en tres grans apartats:
-
-```
-batxillerat/
-universitat/
-logcat/
-```
-
-`batxillerat/` i `universitat/` contenen materials organitzats per àrees
-matemàtiques. Per exemple:
-
-```
-batxillerat/
-  analisi-calcul/
-  algebra/
-  geometria/
-  probabilitat-estadistica/
-
-universitat/
-  algebra-lineal/
-  calcul/
-  analisi/
-  probabilitat-estadistica/
-```
-
-`logcat/` conté els llibres del projecte **Fonaments i lògica**, cadascun en
-una carpeta pròpia amb les fonts LaTeX, el PDF i un `README.md` amb les
-instruccions de compilació:
-
-```
-logcat/
-  categories/     Una introducció a la teoria de categories (versió 1.7, llibre complet)
-```
-
-La web pública mostra els materials d’una manera ordenada i accessible, mentre que GitHub permet consultar el codi font, proposar canvis i participar en la millora dels documents.
-
-## Fonaments i lògica (logcat)
-
-El projecte **logcat** és una col·lecció de llibres sobre els fonaments de la
-matemàtica i la lògica categòrica:
-
-| Llibre | Estat |
+| Book | Status |
 |---|---|
-| **Una introducció a la teoria de categories** · *Formació prèvia per aprendre lògica categòrica* | Publicat, versió 1.7: [PDF](https://aprendes.com/logcat/categories/main.pdf) · [PDF per imprimir](https://aprendes.com/logcat/categories/imprimible.pdf) · [fonts](logcat/categories) |
-| Lògica categòrica | En preparació |
-| Teoria de conjunts | En preparació |
-| Filosofia de la matemàtica | En elaboració |
+| *Reasoning with Arrows* (*Raonar amb fletxes*) | Version 1.2: [HTML](https://aprendes.com/logcat/raonar-amb-fletxes/lectura/index.html) · [PDF](https://aprendes.com/logcat/raonar-amb-fletxes/main.pdf) · [print PDF](https://aprendes.com/logcat/raonar-amb-fletxes/imprimible.pdf) · [sources](logcat/raonar-amb-fletxes) |
+| *Set Theory* (*Teoria de conjunts*) | Version 1.7.1: [PDF](https://aprendes.com/logcat/conjunts/main.pdf) · [print PDF](https://aprendes.com/logcat/conjunts/imprimible.pdf) · [sources](logcat/conjunts) |
+| *An Introduction to Category Theory* (*Una introducció a la teoria de categories*) | Version 1.8: [PDF](https://aprendes.com/logcat/categories/main.pdf) · [print PDF](https://aprendes.com/logcat/categories/imprimible.pdf) · [sources](logcat/categories) |
+| *Categorical Logic* | In preparation |
+| *Philosophy of Mathematics* | In preparation |
 
-Pàgina del projecte: <https://aprendes.com/logcat/>
+## Repository structure
 
-## Tipus de materials
+```
+batxillerat/   high school units: logica, conjunts, nombres, racionals, reals, complexos, polinomis
+universitat/   university units: alglin/espvec
+logcat/        books on foundations and logic: raonar-amb-fletxes, conjunts, categories
+```
 
-Els documents d’**aprendes** poden incloure:
+Each book or unit has its own folder with the LaTeX sources, the PDF and a `README.md` with build instructions.
 
-- teoria;
-- exemples;
-- exercicis resolts;
-- exercicis proposats;
-- materials de pràctica;
-- tests o activitats d’autoavaluació.
+**Interactive tests.** The interactive tests in some PDF files work best in **Adobe Acrobat Reader**. PDF viewers built into web browsers may not run them correctly, so we recommend downloading the PDF and opening it in Acrobat Reader. In the books on foundations and logic, the answers and explanations for all tests are also in a final appendix, and there is a print edition.
 
-L’objectiu no és només oferir apunts, sinó construir materials docents revisables, ampliables i millorables.
+## Contributing
 
-## Web del projecte
+Use [issues](https://github.com/maperello/aprendes/issues) to report errors or suggest improvements, and pull requests to send corrections to the LaTeX sources. For books, please give the title, version and page. You may write in English or Catalan. Before contributing, check the `README.md` and `CONTRIBUTING.md` files in the relevant folder.
 
-La web principal del projecte és:
+### If you are a student
 
-<https://aprendes.com>
+You can help by pointing out:
 
-Des de la web es pot accedir progressivament als PDFs publicats i als diferents nivells, àrees i llibres.
+- typographical errors;
+- steps that are hard to follow;
+- exercises with incorrect solutions;
+- explanations that need more examples.
 
-**Nota sobre els tests interactius.** Els tests interactius inclosos en alguns documents PDF funcionen millor amb **Adobe Acrobat Reader**. Alguns visualitzadors de PDF integrats als navegadors —com Chrome, Edge, Firefox o Safari— poden no executar correctament les funcions interactives. Per aquest motiu, es recomana descarregar el PDF i obrir-lo amb Acrobat Reader. Als llibres de logcat, les respostes i les justificacions de tots els tests també es troben en un apèndix final, i hi ha una edició per imprimir.
+You do not need to know LaTeX to report an error or suggest an improvement.
 
-## Col·laboració
+### If you are a teacher
 
-**aprendes** és un projecte obert a la col·laboració.
+You can contribute by suggesting:
 
-Hi ha diverses maneres de participar.
+- teaching improvements;
+- new exercises;
+- mathematical corrections;
+- changes in the order of presentation;
+- adaptations to the curriculum;
+- comments on the level of difficulty.
 
-### Si ets alumne
+### If you know LaTeX
 
-Pots ajudar indicant:
+You can also edit the `.tex` files directly and open a pull request.
 
-- errors tipogràfics;
-- passos que no s’entenen;
-- exercicis amb solucions incorrectes;
-- explicacions que necessiten més exemples;
-- parts que resulten massa difícils o massa ràpides.
+## License
 
-No cal saber LaTeX per informar d’un error o proposar una millora.
-
-### Si ets professor
-
-Pots contribuir proposant:
-
-- millores didàctiques;
-- nous exercicis;
-- correccions matemàtiques;
-- canvis en l’ordre d’exposició;
-- adaptacions al currículum;
-- observacions sobre el nivell de dificultat.
-
-### Si coneixes LaTeX
-
-També pots contribuir directament modificant els fitxers `.tex` i enviant una pull request.
-
-## Com proposar canvis
-
-Les millores es poden proposar mitjançant:
-
-- **Issues**, per informar d’errors o suggerir millores;
-- **Pull requests**, per enviar correccions directament al codi LaTeX;
-- comentaris o revisions sobre documents concrets.
-
-Abans d’enviar una contribució, és recomanable revisar les instruccions específiques de cada carpeta, especialment els fitxers `README.md` i `CONTRIBUTING.md` que hi pugui haver dins de cada nivell o document. Per als llibres de logcat, indiqueu a la issue el llibre, la versió i la pàgina.
-
-## Estat del projecte
-
-El projecte està en desenvolupament.
-
-Els materials de Batxillerat i Universitat s’estan actualitzant. Alguns materials poden estar en fase d’esborrany, revisió o ampliació. Per això, les aportacions d’alumnes i professors són especialment valuoses.
-
-## Llicència
-
-Els llibres de **logcat** es distribueixen amb la llicència
-[Creative Commons Reconeixement-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.ca),
-indicada al fitxer `LICENSE` de cada llibre.
-
-Per a la resta de materials, la llicència s’indicarà en aquest repositori. Fins que no s’especifiqui una llicència concreta, cal demanar autorització abans de reutilitzar, redistribuir o modificar substancialment els materials fora del marc de col·laboració del repositori.
+The books and units are distributed under the [Creative Commons Attribution-ShareAlike 4.0 International license](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0), as stated in the license file in each folder. The exception is `batxillerat/complexos`, whose folder does not state a license yet. Please ask for permission before reusing it. Research articles have their own licenses in their repository.

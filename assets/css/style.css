@@ -281,3 +281,5 @@ nav a:hover {
 .material-card.feature { min-height: 0; border-left: 5px solid var(--primary); }
 .material-card.feature h3 { font-size: 1.5rem; }
 .card-actions { flex-wrap: wrap; }
+
+.site-footer a { color: inherit; }

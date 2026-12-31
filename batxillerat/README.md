@@ -1,6 +1,6 @@
-# High school mathematics
+# High school mathematics: earlier editions in Catalan
 
-Textbook units for students and teachers of Batxillerat, the last two years of secondary school in Catalonia. The units are written in LaTeX, with theory, worked examples, solved and proposed exercises, and interactive tests in PDF. They are currently available in Catalan.
+Textbook units for students and teachers of Batxillerat, the last two years of secondary school in Catalonia. The units are written in LaTeX, with theory, worked examples, solved and proposed exercises, and interactive tests in PDF. They exist only in Catalan. New editions in English and Catalan are in preparation.
 
 ## Contents
 

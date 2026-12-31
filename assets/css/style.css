@@ -81,9 +81,10 @@ nav a:hover {
 }
 
 .hero h1 {
-  max-width: 720px;
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
-  line-height: 1.08;
+  max-width: none;
+  font-size: clamp(0.9rem, 4.7vw, 2.3rem);
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 .hero p,

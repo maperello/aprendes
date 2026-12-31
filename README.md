@@ -4,28 +4,30 @@ Mathematics textbooks, monographs and research articles by Miquel A. Perelló, f
 
 Website: <https://aprendes.com>
 
-The website is in English. New works are published in English and Catalan. The books and units in this repository are currently available in Catalan.
+Each work is published in English and Catalan, in HTML, PDF and TeX.
 
 ## Collections
 
-| Collection | Contents | Language |
-|---|---|---|
-| [Research articles](https://github.com/maperello/research-articles) (separate repository) | Article I, *The Category of Categories in First-Order Logic* | English and Catalan |
-| [Foundations and logic](https://aprendes.com/logcat/) | Three books and monographs | Catalan |
-| [University mathematics](https://aprendes.com/universitat/) | One unit | Catalan |
-| [High school mathematics](https://aprendes.com/batxillerat/) | Seven units | Catalan |
+| Collection | Status |
+|---|---|
+| [Research articles](https://github.com/maperello/research-articles) (separate repository) | Article I published, *The Category of Categories in First-Order Logic* |
+| [Foundations and logic](https://aprendes.com/logcat/) | In preparation |
+| [University mathematics](https://aprendes.com/universitat/) | In preparation |
+| [High school mathematics](https://aprendes.com/batxillerat/) | In preparation |
+
+## Earlier editions in Catalan
+
+This repository also keeps the books and units published before the project became bilingual. They exist only in Catalan and remain available at their original addresses. See the [full list](https://aprendes.com/earlier-editions/).
 
 ### Foundations and logic
 
-| Book | Status |
+| Book | Edition |
 |---|---|
 | *Reasoning with Arrows* (*Raonar amb fletxes*) | Version 1.2: [HTML](https://aprendes.com/logcat/raonar-amb-fletxes/lectura/index.html) · [PDF](https://aprendes.com/logcat/raonar-amb-fletxes/main.pdf) · [print PDF](https://aprendes.com/logcat/raonar-amb-fletxes/imprimible.pdf) · [sources](logcat/raonar-amb-fletxes) |
 | *Set Theory* (*Teoria de conjunts*) | Version 1.7.1: [PDF](https://aprendes.com/logcat/conjunts/main.pdf) · [print PDF](https://aprendes.com/logcat/conjunts/imprimible.pdf) · [sources](logcat/conjunts) |
 | *An Introduction to Category Theory* (*Una introducció a la teoria de categories*) | Version 1.8: [PDF](https://aprendes.com/logcat/categories/main.pdf) · [print PDF](https://aprendes.com/logcat/categories/imprimible.pdf) · [sources](logcat/categories) |
-| *Categorical Logic* | In preparation |
-| *Philosophy of Mathematics* | In preparation |
 
-## Repository structure
+### Repository structure
 
 ```
 batxillerat/   high school units: logica, conjunts, nombres, racionals, reals, complexos, polinomis
@@ -69,4 +71,4 @@ You can also edit the `.tex` files directly and open a pull request.
 
 ## License
 
-The books and units are distributed under the [Creative Commons Attribution-ShareAlike 4.0 International license](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0), as stated in the license file in each folder. The exception is `batxillerat/complexos`, whose folder does not state a license yet. Please ask for permission before reusing it. Research articles have their own licenses in their repository.
+The earlier editions are distributed under the [Creative Commons Attribution-ShareAlike 4.0 International license](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0), as stated in the license file in each folder. The exception is `batxillerat/complexos`, whose folder does not state a license yet. Please ask for permission before reusing it. Research articles have their own licenses in their repository.

@@ -12,7 +12,7 @@ title: Mathematics
     corrections. Each work is published in English and Catalan, in HTML, PDF and TeX.
   </p>
   <div class="hero-actions">
-    <a class="button large" href="https://maperello.github.io/research-articles/article-I/English/article-I-categories-en.html">Read the latest article</a>
+    <a class="button large" href="https://maperello.github.io/research-articles/article-II/English/article-II-logica-en.html">Read the latest article</a>
     <a class="button secondary large" href="#collections">Browse the collections</a>
   </div>
 </section>
@@ -20,13 +20,13 @@ title: Mathematics
 <section>
   <h2>Latest publication</h2>
   <article class="material-card feature">
-    <p class="eyebrow">Research article · 31 December 2026</p>
-    <h3>The Category of Categories in First-Order Logic</h3>
-    <p>Independence of Thirteen Axiom Blocks and Reconstruction with Eight Named Constants. With a Lean supplement.</p>
+    <p class="eyebrow">Research article · 1 January 2027</p>
+    <h3>Admissibility and the Limits of Definable Returns in Three First-Order Foundations</h3>
+    <p>Which sentences transfer between the theories of sets, maps, and categories and functors, and where the returns between them cannot be defined. With a Lean supplement.</p>
     <div class="card-actions">
-      <a class="button" href="https://maperello.github.io/research-articles/article-I/English/article-I-categories-en.html">English</a>
-      <a class="button secondary" href="https://maperello.github.io/research-articles/article-I/Catala/article-I-categories.html">Catalan</a>
-      <a class="button secondary" href="https://maperello.github.io/research-articles/article-I/English/article-I-categories-en.pdf">PDF</a>
+      <a class="button" href="https://maperello.github.io/research-articles/article-II/English/article-II-logica-en.html">English</a>
+      <a class="button secondary" href="https://maperello.github.io/research-articles/article-II/Catala/article-II-logica.html">Catalan</a>
+      <a class="button secondary" href="https://maperello.github.io/research-articles/article-II/English/article-II-logica-en.pdf">PDF</a>
     </div>
   </article>
 </section>
@@ -35,7 +35,7 @@ title: Mathematics
   <h2>Collections</h2>
   <div class="grid">
     <article class="area-card">
-      <div><p class="eyebrow">1 article · English and Catalan</p>
+      <div><p class="eyebrow">2 articles · English and Catalan</p>
       <h3>Research articles</h3>
       <p>Articles on current topics, with sources and supplementary material.</p></div>
       <div class="card-actions"><a class="button" href="https://maperello.github.io/research-articles/">Browse</a></div>

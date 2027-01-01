@@ -10,7 +10,7 @@ Each work is published in English and Catalan, in HTML, PDF and TeX.
 
 | Collection | Status |
 |---|---|
-| [Research articles](https://github.com/maperello/research-articles) (separate repository) | Article I published, *The Category of Categories in First-Order Logic* |
+| [Research articles](https://github.com/maperello/research-articles) (separate repository) | Articles I and II published. The latest is *Admissibility and the Limits of Definable Returns in Three First-Order Foundations* |
 | [Foundations and logic](https://aprendes.com/logcat/) | In preparation |
 | [University mathematics](https://aprendes.com/universitat/) | In preparation |
 | [High school mathematics](https://aprendes.com/batxillerat/) | In preparation |
